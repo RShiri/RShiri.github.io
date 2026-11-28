@@ -21,25 +21,6 @@
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
   if (LINKEDIN_URL) $$("[data-linkedin]").forEach(function (a) { a.href = LINKEDIN_URL; });
 
-  /* ---- theme toggle (dark by default; choice saved per visitor) ---- */
-  var themeBtn = $("#themeToggle");
-  var setThemeIcon = function () {
-    var dark = document.documentElement.getAttribute("data-theme") !== "light";
-    if (themeBtn) {
-      themeBtn.textContent = dark ? "☀️" : "🌙";
-      themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    }
-  };
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
-      var toLight = document.documentElement.getAttribute("data-theme") !== "light";
-      document.documentElement.setAttribute("data-theme", toLight ? "light" : "dark");
-      try { localStorage.setItem("theme", toLight ? "light" : "dark"); } catch (e) {}
-      setThemeIcon();
-    });
-    setThemeIcon();
-  }
-
   /* ---- sticky nav shadow ---- */
   var nav = $("#nav");
   var onScroll = function () { if (nav) nav.classList.toggle("scrolled", window.scrollY > 8); };
