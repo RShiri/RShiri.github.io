@@ -72,6 +72,19 @@ LATEST = max(SEASONS)
 AGE_OFFSET = 1                        # EA FC 24 is 2023/24; snapshot is 2024/25
 SHRINK_K = 900.0                      # minutes at which stats get 50% of the weight
 
+# A player's league comes from FBref when he was matched there and from the FIFA 22
+# club map otherwise, and the two corpora name the same five competitions
+# differently. Left alone, the Premier League splits into "Premier League" (488
+# matched players) and "English Premier League" (341 unmatched ones), which are then
+# scored as two separate competitions of different strength. Fold them together.
+CANON_LEAGUE = {
+    "English Premier League": "Premier League",
+    "Spain Primera Division": "La Liga",
+    "Italian Serie A":        "Serie A",
+    "German 1. Bundesliga":   "Bundesliga",
+    "French Ligue 1":         "Ligue 1",
+}
+
 
 def fetch(url, name):
     path = os.path.join(CACHE, name)
@@ -638,6 +651,8 @@ def main():
 
     df = pd.DataFrame(out)
     df = df[df.ag.notna() & (df.ag >= 15) & (df.ag <= 45)]
+
+    df["l"] = df.l.replace(CANON_LEAGUE)
 
     # League strength, derived from the data itself rather than a third-party
     # coefficient: the median squad valuation of each competition, percentile-
