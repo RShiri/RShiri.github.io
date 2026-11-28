@@ -60,8 +60,20 @@ p{ margin:0; }
 
 .wrap{ max-width:var(--wide); margin:0 auto; padding:0 28px; }
 .prose{ max-width:var(--col); margin:0 auto; padding:0 28px; }
-section{ position:relative; padding:96px 0; }
-section.tight{ padding:64px 0; }
+section{ position:relative; padding:62px 0; }
+section.tight{ padding:44px 0; }
+/* two-column: the narrative on the left, the table or figure it describes on the right */
+.prose.pair{ max-width:var(--wide); display:grid; align-items:start;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:18px 48px; }
+.prose.pair > div{ min-width:0; }
+.prose.pair > .full{ grid-column:1 / -1; }
+.prose.pair .tbl-scroll{ margin-top:0; }
+@media (max-width:900px){ .prose.pair{ grid-template-columns:1fr; gap:22px; } }
+/* hero: the lede and the 20-second summary side by side */
+.hero-pair{ margin-top:26px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:28px 46px; align-items:start; max-width:1010px; }
+.hero-pair .hero-sub, .hero-pair .tldr{ margin-top:0; max-width:none; }
+@media (max-width:860px){ .hero-pair{ grid-template-columns:1fr; gap:22px; } }
 .eyebrow{
   font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
   color:var(--floodlight); margin-bottom:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
@@ -78,8 +90,39 @@ section.tight{ padding:64px 0; }
   *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
 }
 
+
+/* --------------------------------------------- plain-words definitions */
+.defs{ background:var(--panel); border:1px solid var(--line-soft); border-radius:var(--r-lg);
+  padding:18px 20px 20px; margin-top:24px; }
+.defs > .t{ font-family:var(--mono); font-size:11.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--floodlight); margin-bottom:14px; }
+.defs dl{ margin:0; columns:3 290px; column-gap:32px; }
+.defs dt{ font-family:var(--display); font-weight:700; font-size:16.5px; color:var(--paper);
+  letter-spacing:.01em; margin-top:15px; break-after:avoid; }
+.defs dl > dt:first-child{ margin-top:0; }
+.defs dd{ margin:4px 0 0; font-size:13.4px; line-height:1.55; color:var(--paper-dim);
+  break-inside:avoid; }
+.defs dd .mono, .defs dt .mono{ color:var(--paper); }
+
+/* ------------------------------------------------- cross-links to the rest */
+.siblings{ border-top:1px solid var(--line-soft); padding:40px 0 46px; }
+.siblings .st{ font-family:var(--mono); font-size:12px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--paper-faint); margin-bottom:16px; }
+.sib-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+@media (max-width:820px){ .sib-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px){ .sib-grid{ grid-template-columns:1fr; } }
+.sib{ display:block; text-decoration:none; background:var(--panel-2);
+  border:1px solid var(--line-soft); border-radius:var(--r-lg); padding:14px 16px;
+  transition:border-color .2s ease, transform .2s ease; }
+.sib:hover{ border-color:var(--floodlight-dim); transform:translateY(-2px); }
+.sib b{ display:block; font-family:var(--display); font-weight:900; font-size:17px;
+  letter-spacing:.01em; color:var(--paper); }
+.sib span{ display:block; margin-top:5px; font-size:13.2px; line-height:1.5; color:var(--paper-dim); }
+.sib.here{ border-color:var(--floodlight); }
+.sib.here b{ color:var(--floodlight); }
+
 /* ----------------------------------------------------------------- HERO */
-.hero{ padding:110px 0 90px; border-bottom:1px solid var(--line-soft); overflow:hidden; position:relative; }
+.hero{ padding:74px 0 54px; border-bottom:1px solid var(--line-soft); overflow:hidden; position:relative; }
 .hero-glow{
   position:absolute; inset:-20% -10% auto -10%; height:520px;
   background:radial-gradient(closest-side, var(--floodlight-wash), transparent 70%);
@@ -196,8 +239,9 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
 <div class="hero">
   <div class="hero-glow"></div>
   <div class="wrap">
-    <div class="eyebrow">XEPL &middot; XLALIGA &middot; XWORLDCUPTWIT &middot; live-pipeline &mdash; how the win-prob model was trained</div>
+    <div class="eyebrow"><a href="../" style="color:inherit;text-decoration:none">&larr; Ram Shiri</a> &middot; XEPL &middot; XLALIGA &middot; XWORLDCUPTWIT &mdash; how the win-prob model was trained</div>
     <h1>One model,<br><span class="num">four</span> sites</h1>
+    <div class="hero-pair">
     <p class="hero-sub">The in-play win-probability model behind the live pipeline and all three
       dashboards was trained on every match I have ever scraped: <b style="color:var(--paper)">3,272
       matches and 82,310 shots</b> &mdash; four seasons of the EPL and La Liga, plus the World Cups
@@ -214,6 +258,7 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
           World Cup dashboards all read the <b>same numbers</b>.</li>
       </ul>
     </div>
+    </div>
     <div class="hero-meta">
       <div><b>3,272</b> matches</div>
       <div><b>82,310</b> shots</div>
@@ -224,7 +269,8 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
 </div>
 
 <section class="tight">
-  <div class="prose">
+  <div class="prose pair">
+    <div>
     <div class="eyebrow"><span class="stage-no">01</span> the data</div>
     <h2 style="font-size:34px;">Five corpora, one schema</h2>
     <p class="body-note">
@@ -235,6 +281,8 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
       <b>minute</b> and an <b>xG value</b> (from
       <a href="../xg-model/">my own xG model, explained in this page's sibling</a>).
     </p>
+    </div>
+    <div>
     <div class="tbl-scroll">
       <table class="data" aria-label="Training corpus: matches and shots per competition">
         <thead>
@@ -256,6 +304,7 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
       <a href="https://github.com/RShiri/XWORLDCUPTWIT" rel="noopener">github.com/RShiri/XWORLDCUPTWIT</a>
       (WC 2018 and 2022 live under <span class="mono">editions/</span> inside the 2026 dashboard).
     </p>
+    </div>
   </div>
 </section>
 
@@ -318,6 +367,70 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
 </section>
 
 <section class="tight">
+  <div class="wrap">
+    <div class="defs">
+      <div class="t">Every word on this page, in plain English</div>
+      <dl>
+        <dt>Goals rate <span class="mono">&mu;</span></dt>
+        <dd>How many goals a team is expected to score in a match, before anything about this
+          particular game is known. Everything downstream is built on it, and each competition
+          gets its own: a goal is harder to come by in a World Cup knockout than in the EPL.</dd>
+
+        <dt>Attack / defence rate</dt>
+        <dd>Two numbers per team, both centred on 1. An attack of <span class="mono">1.42</span>
+          means this side scores 42% more than its competition's average; a defence of
+          <span class="mono">0.57</span> means it concedes 43% less. Multiply the two sides
+          together and you have the goals you expect in that specific fixture.</dd>
+
+        <dt>Dixon-Coles</dt>
+        <dd>The standard academic recipe for football scorelines &mdash; published in 1997 and
+          still the baseline everyone starts from. Each team gets an attack and a defence rate,
+          goals are treated as a <i>Poisson</i> process, and recent matches count for more than
+          old ones. &ldquo;Lite&rdquo; here means the full version's low-score correction term
+          is left out.</dd>
+
+        <dt>Poisson</dt>
+        <dd>The maths of counting rare, independent events over a fixed period &mdash; goals in
+          90 minutes, exactly like calls arriving at a switchboard. Give it one number, the rate,
+          and it hands back the chance of 0, 1, 2, 3&hellip; goals. Laying the home team's
+          distribution against the away team's gives a grid of every possible scoreline, and the
+          1X2 prices are just three sums over that grid.</dd>
+
+        <dt>Shrinkage (empirical Bayes)</dt>
+        <dd>A team seen three times has a rate you should not believe. Shrinkage pulls every
+          team's rate partway back toward its competition's average, and pulls it harder the
+          less you have seen. The strength is set by <span class="mono">k</span>, counted in
+          <b>pseudo-matches</b>: <span class="mono">k&nbsp;=&nbsp;1</span> means the average is
+          mixed in as if it were one extra match. That is why T&uuml;rkiye's 2.14 from three
+          games sits beside Liverpool's 1.94 from 152 without being taken as seriously.</dd>
+
+        <dt>1X2</dt>
+        <dd>The bookmakers' name for the three-way market: 1 = home win, X = draw, 2 = away win.
+          Pricing it means putting a probability on each, adding to 1.</dd>
+
+        <dt>Brier score</dt>
+        <dd>How far the quoted probabilities landed from what actually happened, averaged over
+          every match &mdash; square the miss on each of the three outcomes and take the mean.
+          <span class="mono">0</span> is perfect, and lower is always better. Quoting the
+          long-run base rates and nothing else scores about
+          <span class="mono">0.645</span>; this model opens at
+          <span class="mono">0.618</span> and falls as the match reveals itself.</dd>
+
+        <dt>Blind / held-out test</dt>
+        <dd>The 864 matches the fit was never allowed to look at. Scoring a model on matches it
+          trained on measures memory, not skill, so those seasons are locked away until the
+          numbers are final.</dd>
+
+        <dt>Momentum weight <span class="mono">w</span></dt>
+        <dd>How much of the in-play rate comes from the last fifteen minutes of xG rather than
+          from the pre-match fit. <span class="mono">w&nbsp;=&nbsp;0</span> ignores momentum
+          entirely; <span class="mono">w&nbsp;=&nbsp;0.35</span> is what ships.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0;">
   <div class="prose">
     <div class="eyebrow"><span class="stage-no">03</span> the method</div>
     <h2 style="font-size:34px;">Six decisions, step by step</h2>
@@ -421,7 +534,8 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
 </section>
 
 <section class="tight">
-  <div class="prose">
+  <div class="prose pair">
+    <div>
     <div class="eyebrow"><span class="stage-no">05</span> the honest benchmark</div>
     <h2 style="font-size:34px;">Tested blind on 864 matches it never saw</h2>
     <p class="body-note">
@@ -430,13 +544,16 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
       World Cup 2026). Brier score against the 90-minute result, checked at seven points in the
       match &mdash; lower is better.
     </p>
+    </div>
+    <div>
     <div class="tbl-scroll">
       <table class="data" aria-label="Mean Brier score by checkpoint minute for the momentum model, the no-momentum baseline and a constant base-rate quote" style="min-width:560px;">
         <thead><tr id="brier-head"><th>variant</th></tr></thead>
         <tbody id="brier-body"><tr><td>loading&hellip;</td></tr></tbody>
       </table>
     </div>
-    <p class="body-note">
+    </div>
+    <p class="body-note full">
       Both model variants beat always quoting the base rates, at every checkpoint. And the honest
       part: <b>the no-momentum variant (w&nbsp;=&nbsp;0) edges out the momentum blend</b> at this
       scale. Fifteen minutes of xG is a noisy signal &mdash; a team can look dominant for a quarter
@@ -479,6 +596,20 @@ footer .fnote{ margin-top:18px; font-size:13.5px; color:var(--paper-dim); max-wi
     </div>
   </div>
 </section>
+
+<div class="siblings">
+  <div class="wrap">
+    <div class="st">The rest of the work</div>
+    <div class="sib-grid">
+      <a class="sib here" href="./"><b>Win probability</b><span>One model, four sites, back-tested blind on 864 matches.</span></a>
+      <a class="sib" href="../xg-model/"><b>The xG model</b><span>How 23 facts about a shot become one number.</span></a>
+      <a class="sib" href="../live-pipeline/"><b>Live pipeline</b><span>A match feed priced in real time over a message queue.</span></a>
+      <a class="sib" href="../models/fee/"><b>Transfer fees</b><span>What a club will actually pay, tested on deals the model never saw.</span></a>
+      <a class="sib" href="../models/scouting/"><b>Scouting layer</b><span>16,163 players from six sources, queried in plain language.</span></a>
+      <a class="sib" href="../leagues/"><b>League platform</b><span>The same system across three competitions.</span></a>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">

@@ -34,23 +34,36 @@
 
   <section>
     <h2>Why the valuation is the opponent, not the answer</h2>
+    <div class="narrative">
     <div class="plain"><p>Every player already carries a public price tag. Copying it is not a model
       &mdash; so that tag became the thing to beat.</p></div>
     <p>Transfermarkt publishes a market value for virtually every professional footballer, built from
       crowd judgement. A recruitment department does not need another estimate of what a player is
       worth; it needs to know <strong>what he will cost</strong>, and whether the public number is
       wrong in a direction it can use. So the valuation is not the target here. It is fed in as one
-      input, and then used as the baseline the model has to beat.</p>
+      input, and then used as the baseline the model has to beat.</p></div>
+    <div class="evidence"><div class="defs">
+      <b>Two words you will meet below</b>
+      <dl>
+        <dt>Gradient-boosted model</dt>
+        <dd>The learner used here. It builds hundreds of small decision trees one after another, each
+          trained on the mistakes the previous ones made. Nothing about football is hard-coded into
+          it; it only sees the columns it is given.</dd>
+        <dt>Baseline</dt>
+        <dd>A deliberately simple method the model must beat before it is worth anything. Three are
+          used here, and the toughest is the market's own published valuation.</dd>
+      </dl>
+    </div></div>
   </section>
 
   <section>
     <h2>The test had to be the future, not a shuffle</h2>
-    <div class="plain"><p>Fees inflate every year, and the same player appears in several rows.
+    <div class="narrative"><div class="plain"><p>Fees inflate every year, and the same player appears in several rows.
       Shuffling the data at random would let the model peek at the future.</p></div>
     <p>So the split is by date. Everything before January 2024 trains the model; everything after is
       held back and never touched until the end. That is a harder test than a random split, and the
-      only one whose result means anything.</p>
-    <div class="split">
+      only one whose result means anything.</p></div>
+    <div class="evidence"><div class="split">
       <div class="split-bar">
         <div class="split-train">Train &mdash; 59,652 transfers</div>
         <div class="split-test">Test &mdash; 4,526</div>
@@ -60,9 +73,10 @@
     <p style="margin-top:18px">Every feature is something you could know the day before the deal.
       Club strength is measured only from training-set transfers; the player's valuation trend is
       joined backwards in time, so no row can see a revision published after it happened.</p>
+    </div>
   </section>
 
-  <section>
+  <section class="wide">
     <h2>The result, on transfers it never saw</h2>
     <table class="res">
       <thead><tr><th>Model</th><th>Within 50% of fee</th><th>Median error</th><th>R&sup2; (log)</th></tr></thead>
@@ -73,12 +87,40 @@
         <tr class="win"><td>This model</td><td class="best">57.4%</td><td class="best">&euro;520k</td><td class="best">0.777</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:16px"><strong>Within 50%</strong> means the predicted fee landed inside half
-      the real one &mdash; the practical question of whether you would have walked into the room with
-      roughly the right number.</p>
+    <div class="defs">
+      <b>What each column means</b>
+      <dl>
+        <dt>Within 50% of fee</dt>
+        <dd>The share of transfers where the predicted price landed inside half the real one &mdash;
+          the practical question of whether you would have walked into the room with roughly the
+          right number. <em>Higher is better.</em></dd>
+        <dt>Median error</dt>
+        <dd>Line up all 4,526 misses from smallest to largest and take the one in the middle. A
+          median is used rather than an average because a single catastrophic miss on a &euro;145m
+          transfer would drag an average upwards and hide how the model does on the ordinary deal.
+          The median describes the <em>typical</em> transfer. <em>Lower is better.</em></dd>
+        <dt>R&sup2;</dt>
+        <dd>How much of the variation in fees the model accounts for. <em>1.0</em> would be a perfect
+          fit; <em>0</em> would mean doing no better than always guessing the same number; a negative
+          value means actively worse than that. <em>Higher is better.</em></dd>
+        <dt>&hellip;(log)</dt>
+        <dd>The R&sup2; is measured on the <em>logarithm</em> of the fee rather than the fee itself.
+          Why that matters is below.</dd>
+      </dl>
+    </div>
+
+    <div class="why">
+      <b>Why measure on a logarithm at all?</b>
+      <p>Fees in this dataset run from &euro;50,000 to &euro;145 million &mdash; a range of almost
+        three thousand to one. On the raw euro scale, being &euro;5m wrong about a &euro;100m signing
+        and &euro;5m wrong about a &euro;6m signing look like identical mistakes, when the first is
+        rounding error and the second is a catastrophe. Taking logarithms turns the question into
+        &ldquo;how far off were you in percentage terms&rdquo;, which is how a recruitment department
+        actually thinks about price. It is also why the model is trained on log fees, not raw ones.</p>
+    </div>
   </section>
 
-  <section>
+  <section class="wide">
     <h2>Where the edge actually is</h2>
     <div class="plain"><p>The model does not beat the market everywhere. It beats it in the part of
       the market where most business is done, and loses on the deals that make headlines.</p></div>
@@ -99,13 +141,30 @@
         <span class="pct dn">&minus;9.0%</span></div>
     </div>
     <div class="band-axis"><span>&larr; worse than the market</span><span>better &rarr;</span></div>
+    <div class="defs">
+      <b>How to read that chart</b>
+      <dl>
+        <dt>The vertical line down the middle</dt>
+        <dd>Parity &mdash; the model and the market being equally wrong. A bar growing to the right
+          means the model's typical miss was smaller than the market's; a bar to the left means it
+          was bigger.</dd>
+        <dt>The percentages</dt>
+        <dd>How much smaller or larger the model's median error was in that band. <em>+41.9%</em> on
+          sub-&euro;1m deals means the typical miss was about two-fifths smaller than the market's.</dd>
+        <dt>Why split by deal size at all</dt>
+        <dd>A single headline accuracy number averages the easy deals and the hard ones together and
+          hides where a model is actually useful. Breaking it apart was what turned a modest overall
+          result into a specific, usable claim.</dd>
+      </dl>
+    </div>
+
     <p style="margin-top:20px">That shape makes sense. A &euro;60m transfer is argued over by every
       newspaper and sporting director in Europe, so the public number is already good. The thousands
       of small deals that actually fill a squad get almost no attention &mdash; and that is where a
       model can see something the consensus does not.</p>
   </section>
 
-  <section>
+  <section class="wide">
     <h2>What the model leans on</h2>
     <p>Half the decision is the valuation, as you would expect. The interesting part is the other
       half: who is buying, how old he is, and whether it is a summer or a winter window.</p>
@@ -117,9 +176,25 @@
       <div class="feat"><b>Valuation trend</b><div class="track"><div class="fill" style="width:6.7%"></div></div><em>0.03</em></div>
       <div class="feat"><b>Years since first move</b><div class="track"><div class="fill" style="width:6.5%"></div></div><em>0.03</em></div>
     </div>
+    <div class="defs">
+      <b>What these numbers are</b>
+      <dl>
+        <dt>Importance</dt>
+        <dd>Each value is that column's share of the model's decision-making, and all nineteen of them
+          add up to 1. Valuation at <em>0.52</em> means a little over half of what the model does is
+          read the public price tag &mdash; and the remaining half is where it earns its keep.</dd>
+        <dt>Buying club tier</dt>
+        <dd>How much the purchasing club has historically paid, measured only from transfers in the
+          training period so that no future information leaks in. Rich buyers pay premiums, and the
+          model learns that.</dd>
+        <dt>Valuation trend</dt>
+        <dd>Whether the player's public valuation has been climbing or falling over the previous
+          eighteen months. A rising player costs more than his current tag suggests.</dd>
+      </dl>
+    </div>
   </section>
 
-  <section>
+  <section class="wide">
     <h2>What this does not prove</h2>
     <p>The model flags deals priced far above what a player's statistical comparables support &mdash;
       Isak to Liverpool at &euro;145m against a modelled &euro;105m, Wirtz at &euro;125m against
@@ -128,10 +203,23 @@
       <b>The model under-predicts at the top of the market.</b>
       <p>Its weakest band is exactly the one those deals sit in, so a large gap there is partly the
         model's own bias. Read the list as a prompt for a human to look &mdash; not a verdict. The
-        headline accuracy figure also improves only marginally on mean absolute error, because that
-        measure is dominated by a handful of enormous transfers where everyone is wrong together.</p>
+        headline accuracy figure also improves only marginally on <em>mean absolute error</em> &mdash;
+        the plain average size of the miss in euros &mdash; because that measure is dominated by a
+        handful of enormous transfers where everyone is wrong together.</p>
     </div>
   </section>
+
+  <nav class="siblings">
+    <b>The rest of the work</b>
+    <div class="sib-grid">
+      <a class="sib here" href="./"><b>Transfer fees</b><span>What a club will actually pay, tested on deals the model never saw.</span></a>
+      <a class="sib" href="../scouting/"><b>Scouting layer</b><span>16,163 players from six sources, queried in plain language.</span></a>
+      <a class="sib" href="../../live-pipeline/"><b>Live pipeline</b><span>A match feed priced in real time over a message queue.</span></a>
+      <a class="sib" href="../../winprob-model/"><b>Win probability</b><span>One model, four sites, back-tested blind on 864 matches.</span></a>
+      <a class="sib" href="../../xg-model/"><b>The xG model</b><span>How 23 facts about a shot become one number.</span></a>
+      <a class="sib" href="../../leagues/"><b>League platform</b><span>The same system across three competitions.</span></a>
+    </div>
+  </nav>
 
   <div class="doc-foot">
     Method, code and full results:
