@@ -1,0 +1,100 @@
+{
+ "generated": "2026-11-28",
+ "split": "2024-01-01",
+ "n_train": 59652,
+ "n_test": 4526,
+ "results": [
+  {
+   "model": "Baseline: Transfermarkt valuation",
+   "MAE_eur_m": 1.82,
+   "median_abs_err_eur_m": 0.6,
+   "within_50pct": 51.0,
+   "r2_log": 0.696
+  },
+  {
+   "model": "Baseline: train median fee",
+   "MAE_eur_m": 4.19,
+   "median_abs_err_eur_m": 0.866,
+   "within_50pct": 21.8,
+   "r2_log": -0.028
+  },
+  {
+   "model": "Baseline: linear on valuation",
+   "MAE_eur_m": 2.51,
+   "median_abs_err_eur_m": 0.54,
+   "within_50pct": 51.1,
+   "r2_log": 0.702
+  },
+  {
+   "model": "XGBoost (19 features)",
+   "MAE_eur_m": 1.81,
+   "median_abs_err_eur_m": 0.52,
+   "within_50pct": 57.4,
+   "r2_log": 0.777
+  }
+ ],
+ "by_band": [
+  {
+   "band": "0.05-1m",
+   "n": 1987,
+   "market": 0.27,
+   "model": 0.157,
+   "better_by_pct": 41.9
+  },
+  {
+   "band": "1-5m",
+   "n": 1511,
+   "market": 0.9,
+   "model": 0.812,
+   "better_by_pct": 9.8
+  },
+  {
+   "band": "5-20m",
+   "n": 754,
+   "market": 3.0,
+   "model": 3.399,
+   "better_by_pct": -13.3
+  },
+  {
+   "band": "20m+",
+   "n": 274,
+   "market": 7.5,
+   "model": 8.173,
+   "better_by_pct": -9.0
+  }
+ ],
+ "top_features": [
+  [
+   "log_mv",
+   0.5173107981681824
+  ],
+  [
+   "to_tier",
+   0.07133212685585022
+  ],
+  [
+   "age",
+   0.05599921569228172
+  ],
+  [
+   "window",
+   0.03960629180073738
+  ],
+  [
+   "mom_18m",
+   0.03462842479348183
+  ],
+  [
+   "yrs_since_first_move",
+   0.03350800275802612
+  ],
+  [
+   "n_revisions",
+   0.02816062793135643
+  ],
+  [
+   "step_up",
+   0.02712969295680523
+  ]
+ ]
+}
