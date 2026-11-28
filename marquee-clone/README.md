@@ -8,7 +8,7 @@ A working, dependency-free re-creation of the idea behind
 [Marquee (themarquee.ai)](https://www.themarquee.ai/) — the AI "decision layer" for soccer
 scouting and recruitment that raised a $4M seed in July 2026.
 
-Built on **16,161 real players** across **59 competitions** and **707 clubs**, with ratings
+Built on **16,163 real players** across **54 competitions** and **2,335 clubs**, with ratings
 derived from real match statistics wherever public event data exists.
 
 > **Disclaimer:** an independent **educational study project**. Original design, copy and code.

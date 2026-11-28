@@ -118,9 +118,9 @@ Cross-league comparison is the quiet trap in scouting data: a 75 in League Two i
 Premier League. Touchline derives a **league strength index** from the data itself — the median
 squad valuation of each competition, percentile-ranked — rather than importing a third-party
 coefficient. Thinly-covered leagues only have their stars valued, which inflates their median
-(Ukraine had 27 valued players against Ligue 1's 400 and initially outranked it), so each league is
-shrunk toward the global median in proportion to how little of it we can see. The result reads
-Premier League 100, Serie A 98, Bundesliga 95, Ligue 1 93, La Liga 91. It surfaces as its own
+(Ukraine has 27 valued players against the Premier League's 720 and initially outranked Ligue 1), so
+each league is shrunk toward the global median in proportion to how little of it we can see. The result reads
+Premier League 100, Bundesliga 97, Ligue 1 95, La Liga 92, Serie A 89. It surfaces as its own
 **Level** module so the UI can say out loud that output in a weak league does not translate 1:1.
 
 ## 6c. Deliberately excluded
@@ -148,6 +148,13 @@ profile is worse than no cap count.
   SkillCorner tracking data; this clone has no equivalent.
 - **Defensive volume misreads elite centre-backs.** Players who prevent situations record fewer
   actions. Blending in duel-success rate helps, but a positional CB can still under-rate.
+- **Two corpora, two names for the same league.** A player's competition comes from FBref when he
+  was matched there and from the FIFA 22 club map otherwise, and the two spell the big five
+  differently. Until this was folded together, the Premier League existed twice — 488 matched
+  players at strength 100 and 341 unmatched ones at 86 — so the Level module scored the same
+  competition two different ways depending on whether a player happened to have event data. The
+  five pairs are now canonicalised before league strength is computed, which is why the count is
+  54 competitions rather than 59.
 - **Joins are name-based.** Players sharing a name are separated by club, position and age
   agreement, but roughly 1.8% of names are shared and some matches will be wrong.
 - **Market values cover 64% of the database.** 10,307 of 16,163 players carry a real Transfermarkt
