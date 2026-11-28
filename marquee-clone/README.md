@@ -8,7 +8,7 @@ A working, dependency-free re-creation of the idea behind
 [Marquee (themarquee.ai)](https://www.themarquee.ai/) — the AI "decision layer" for soccer
 scouting and recruitment that raised a $4M seed in July 2026.
 
-Built on **16,163 real players** across **54 competitions** and **2,335 clubs**, with ratings
+Built on **15,733 real players** across **51 competitions** and **2,334 clubs**, with ratings
 derived from real match statistics wherever public event data exists.
 
 > **Disclaimer:** an independent **educational study project**. Original design, copy and code.
@@ -53,8 +53,8 @@ Attributes for matched players are re-derived as **percentile ranks against posi
 then blended over the prior with **minutes-weighted shrinkage** so small samples don't dominate.
 
 Each player is badged by data confidence: **verified** (1,575), **partial** (786), or
-**baseline** (13,802 — no public event data for their league). **10,601** carry a real market value
-and **9,502** a contract expiry date; where a valuation is missing it is shown as absent and the
+**baseline** (13,372 — no public event data for their league). **10,601** carry a real market value
+and **9,500** a contract expiry date; where a valuation is missing it is shown as absent and the
 market model stays neutral rather than inventing a number.
 
 Regenerate the database with:

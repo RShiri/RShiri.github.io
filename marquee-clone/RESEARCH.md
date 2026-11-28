@@ -74,7 +74,7 @@ raises the hit rate of recruitment decisions pays for itself on a single avoided
 
 | Marquee concept | Clone implementation |
 | --- | --- |
-| NL query → ranked shortlist | Rule-based parser over **16,163 real players**, scored and ranked in `engine.js` |
+| NL query → ranked shortlist | Rule-based parser over **15,733 real players**, scored and ranked in `engine.js` |
 | 360° scout report | Per-player prose: performance, physical, technical, trajectory, synergy vs. a real squad, ending in a verdict |
 | Club DNA / tactical fit | Pick any real club as "your" squad; game model reweights every score |
 | Squad synergy | Computed against that club's actual squad — line quality, incumbent competition, missing left foot |
@@ -110,7 +110,7 @@ Every player carries a confidence tier, surfaced as a badge in the UI:
 
 - **Verified** (1,575) — a full Big-5 season behind the ratings
 - **Partial** (786) — matched, but a small minutes sample
-- **Baseline** (13,802) — EA FC 24 prior only; the league has no public event data
+- **Baseline** (13,372) — EA FC 24 prior only; the league has no public event data
 
 ## 6b. League strength
 
@@ -120,7 +120,7 @@ squad valuation of each competition, percentile-ranked — rather than importing
 coefficient. Thinly-covered leagues only have their stars valued, which inflates their median
 (Ukraine has 27 valued players against the Premier League's 720 and initially outranked Ligue 1), so
 each league is shrunk toward the global median in proportion to how little of it we can see. The result reads
-Premier League 100, Bundesliga 97, Ligue 1 95, La Liga 92, Serie A 89. It surfaces as its own
+Premier League 100, Bundesliga 97, Serie A 94, Ligue 1 91, La Liga 88. It surfaces as its own
 **Level** module so the UI can say out loud that output in a weak league does not translate 1:1.
 
 ## 6c. Deliberately excluded
@@ -148,17 +148,27 @@ profile is worse than no cap count.
   SkillCorner tracking data; this clone has no equivalent.
 - **Defensive volume misreads elite centre-backs.** Players who prevent situations record fewer
   actions. Blending in duel-success rate helps, but a positional CB can still under-rate.
+- **Club and league came from different years, and the pair was impossible.** A baseline
+  player's club is refreshed to Transfermarkt's Sept-2025 value, but his league still came from the
+  EA FC 24 (2023/24) prior — so anyone who moved in between was filed under a competition his club
+  does not play in. Benzema at Al-Ittihad "in La Liga"; 4,623 players, 29% of the database, and
+  1,116 clubs listed in more than one league at once. Every score built on league strength
+  inherited it. The fix: a label counts only when club and league share one vintage, those rows
+  vote on their club's league, movers take that answer, and where no team-mate can vouch for the
+  new club the league is **Unknown league** with no strength score — 3,178 players. 430 retired
+  players are dropped and 634 free agents are labelled **Without club** rather than being left in
+  a league. Clubs listed in more than one league: 1,116 → 37.
 - **Two corpora, two names for the same league.** A player's competition comes from FBref when he
   was matched there and from the FIFA 22 club map otherwise, and the two spell the big five
   differently. Until this was folded together, the Premier League existed twice — 488 matched
   players at strength 100 and 341 unmatched ones at 86 — so the Level module scored the same
   competition two different ways depending on whether a player happened to have event data. The
   five pairs are now canonicalised before league strength is computed, which is why the count is
-  54 competitions rather than 59.
+  51 competitions rather than 59.
 - **Joins are name-based.** Players sharing a name are separated by club, position and age
   agreement, but roughly 1.8% of names are shared and some matches will be wrong.
-- **Market values cover 66% of the database.** 10,601 of 16,163 players carry a real Transfermarkt
-  valuation and 9,502 a contract expiry. The rest show no fee at all and the market model returns a
+- **Market values cover 66% of the database.** 10,601 of 15,733 players carry a real Transfermarkt
+  valuation and 9,500 a contract expiry. The rest show no fee at all and the market model returns a
   neutral score rather than guessing — a missing value is never imputed.
 - **Valuations are a single Sept 2025 snapshot.** They are Transfermarkt's community-driven estimates,
   not transfer fees, and they are not re-dated per season.

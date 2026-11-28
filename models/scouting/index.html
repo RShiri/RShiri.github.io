@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scouting 16,163 players you cannot watch — Ram Shiri</title>
+<title>Scouting 15,733 players you cannot watch — Ram Shiri</title>
 <meta name="description" content="Six public datasets folded into one player database, where a game's judgement of a player gets corrected by what he actually did on the pitch — and says out loud how much it knows.">
 <meta name="theme-color" content="#0c0d10">
 <link rel="stylesheet" href="../model-base.css">
@@ -15,7 +15,7 @@
   <header class="doc-top">
     <a class="doc-back" href="../../">&larr; Ram Shiri</a>
     <h1>Scouting the players <em>you cannot watch</em></h1>
-    <p class="one-line">No club can watch every league on earth. This is a database of 16,163
+    <p class="one-line">No club can watch every league on earth. This is a database of 15,733
       professional footballers in which a video game's opinion of each one gets corrected by what
       he actually did on the pitch &mdash; and which says out loud, player by player, how much it
       really knows.</p>
@@ -24,12 +24,12 @@
   <div class="spine">
     <div class="sp"><b>What goes in</b><span class="big">6 sources</span>
       <span class="txt">Game ratings for a global baseline, three seasons of match data, a
-        valuation dump, and 1.1m transfers &mdash; joined on 16,163 players in 54 competitions.</span></div>
+        valuation dump, and 1.1m transfers &mdash; joined on 15,733 players in 51 competitions.</span></div>
     <div class="sp"><b>What it does</b><span class="big">13 attributes</span>
       <span class="txt">Each one re-estimated from observed output where the data exists, then
         blended over the baseline in proportion to how many minutes back it.</span></div>
     <div class="sp"><b>What comes out</b><span class="big">3 tiers</span>
-      <span class="txt">1,575 verified, 786 partial, 13,802 baseline-only. The badge is on every
+      <span class="txt">1,575 verified, 786 partial, 13,372 baseline-only. The badge is on every
         player, because a rating nobody checked should not look like one that was.</span></div>
   </div>
 
@@ -40,7 +40,7 @@
         there &mdash; and neither does the transfer market.</p></div>
       <p>Detailed event data &mdash; every pass, every shot, every duel &mdash; is published for
         the Premier League, La Liga, Serie A, the Bundesliga and Ligue 1. That is roughly 2,400 of
-        the 16,163 players here. For everyone else, the Championship, the Eredivisie, MLS, the
+        the 15,733 players here. For everyone else, the Championship, the Eredivisie, MLS, the
         Argentine Primera, there is no public record of what they did on a pitch.</p>
       <p>Pretending otherwise is the usual failure. A database that quietly rates a Bolivian
         midfielder on the same scale as Rodri, without saying where that number came from, is
@@ -94,7 +94,7 @@
         <dl>
           <dt>Scale</dt>
           <dd>Rows in the source, not players kept. The transfer and appearance dumps cover
-            everybody Transfermarkt has ever listed; only the 16,163 who survive the join reach
+            everybody Transfermarkt has ever listed; only the 15,733 who survive the join reach
             the database.</dd>
           <dt>Club &rarr; league</dt>
           <dd>The game ratings name a club but not its competition. A second dataset supplies
@@ -166,17 +166,60 @@
       <tbody>
         <tr class="win"><td>Verified</td><td class="best">1,575</td><td>A full big-5 season, 900+ minutes of observed output</td></tr>
         <tr><td>Partial</td><td>786</td><td>Matched to match data, but a sample too small to lean on</td></tr>
-        <tr><td>Baseline</td><td>13,802</td><td>The game's rating, uncorrected &mdash; his league has no public event data</td></tr>
+        <tr><td>Baseline</td><td>13,372</td><td>The game's rating, uncorrected &mdash; his league has no public event data</td></tr>
       </tbody>
     </table>
     <div class="why">
-      <b>Why ship 13,802 players the model cannot really rate?</b>
+      <b>Why ship 13,372 players the model cannot really rate?</b>
       <p>Because their <em>careers</em> are real even when their ratings are not. The appearance,
-        injury, transfer and valuation data is global: for a Championship or MLS player, 6,267 of
-        the 12,064 outside the big five, the database knows his real minutes, his real contract,
+        injury, transfer and valuation data is global: for a Championship or MLS player, 6,814 of
+        the 12,509 outside the big five, the database knows his real minutes, his real contract,
         his real fee history and his real valuation trend &mdash; everything except a statistical
         read on his technique. That is still most of a scouting profile, and it is honest to ship
         it as long as the badge says which half is missing.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The bug that two sources will always give you</h2>
+    <div class="narrative">
+      <div class="plain"><p>The club came from one year and the league from another, so the
+        database confidently placed Benzema at Al-Ittihad &mdash; in La Liga.</p></div>
+      <p>Each player's club was refreshed to Transfermarkt's September 2025 value, because a
+        current club is worth more to a scout than a stale one. His <em>league</em>, though, still
+        came from the game ratings, which are a 2023/24 snapshot. Anyone who transferred in between
+        ended up with a club from one year and a competition from another: 4,623 players, 29% of
+        the database, asserting a pair that cannot exist.</p>
+      <p>Nothing in the interface would have shown this. The league looked plausible on its own,
+        the club looked plausible on its own, and every score built on league strength quietly
+        inherited the error.</p>
+    </div>
+    <div class="evidence">
+      <table class="res">
+        <thead><tr><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Benzema &middot; Al-Ittihad</td><td>La&nbsp;Liga &rarr; unknown</td></tr>
+          <tr><td>Osimhen &middot; Galatasaray</td><td>Serie&nbsp;A &rarr; S&uuml;per&nbsp;Lig</td></tr>
+          <tr><td>En-Nesyri &middot; Fenerbahce</td><td>La&nbsp;Liga &rarr; S&uuml;per&nbsp;Lig</td></tr>
+          <tr class="win"><td>Clubs in two leagues at once</td><td class="best">1,116 &rarr; 37</td></tr>
+        </tbody>
+      </table>
+      <div class="defs">
+        <b>How it was settled</b>
+        <dl>
+          <dt>Who gets a vote</dt>
+          <dd>A label is believable only when the club and the league were read from the same
+            year. That is true of every verified player, and of any baseline player who has not
+            moved since the snapshot. Those rows vote on what league their club plays in.</dd>
+          <dt>What movers get</dt>
+          <dd>The answer their team-mates voted for. Osimhen's Galatasaray team-mates had not
+            moved, so they could place him correctly.</dd>
+          <dt>When nobody can vouch</dt>
+          <dd>The league is set to <em>unknown</em> and the player loses his league-strength
+            score. That is 3,178 players &mdash; a fifth of the database &mdash; and it replaces
+            3,178 confident false statements. A wrong league is worse than no league.</dd>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -188,9 +231,9 @@
       <p>Each competition is scored by the median squad valuation of its players, percentile-ranked
         against every other competition. The market is far from perfect, but it is the one measure
         that exists for leagues that share no fixtures and no data feed.</p>
-      <p>It does not reach everywhere. Thirty-eight of the 54 competitions have the twenty valued
-        players a median needs; the other sixteen get no strength score at all rather than one
-        invented for them.</p>
+      <p>It does not reach everywhere. Thirty-two of the 51 competitions have the twenty valued
+        players a median needs; the rest get no strength score at all rather than one invented
+        for them.</p>
       <p>The first attempt was wrong in a way worth keeping: thin leagues only have their stars
         valued, which inflates the median. Ukraine, with 27 valued players, outranked Ligue 1. So
         each league is pulled toward the global median in proportion to how little of it is
@@ -200,12 +243,12 @@
       <div class="feats">
         <div class="feat"><b>Premier League</b><div class="track"><div class="fill" style="width:100%"></div></div><em>100</em></div>
         <div class="feat"><b>Bundesliga</b><div class="track"><div class="fill" style="width:97%"></div></div><em>97</em></div>
-        <div class="feat"><b>Ligue 1</b><div class="track"><div class="fill" style="width:95%"></div></div><em>95</em></div>
-        <div class="feat"><b>La Liga</b><div class="track"><div class="fill" style="width:92%"></div></div><em>92</em></div>
-        <div class="feat"><b>Serie A</b><div class="track"><div class="fill" style="width:89%"></div></div><em>89</em></div>
-        <div class="feat"><b>Eredivisie</b><div class="track"><div class="fill" style="width:74%"></div></div><em>74</em></div>
-        <div class="feat"><b>MLS</b><div class="track"><div class="fill" style="width:63%"></div></div><em>63</em></div>
-        <div class="feat"><b>Championship</b><div class="track"><div class="fill" style="width:39%"></div></div><em>39</em></div>
+        <div class="feat"><b>Serie A</b><div class="track"><div class="fill" style="width:94%"></div></div><em>94</em></div>
+        <div class="feat"><b>Ligue 1</b><div class="track"><div class="fill" style="width:91%"></div></div><em>91</em></div>
+        <div class="feat"><b>La Liga</b><div class="track"><div class="fill" style="width:88%"></div></div><em>88</em></div>
+        <div class="feat"><b>Eredivisie</b><div class="track"><div class="fill" style="width:69%"></div></div><em>69</em></div>
+        <div class="feat"><b>MLS</b><div class="track"><div class="fill" style="width:66%"></div></div><em>66</em></div>
+        <div class="feat"><b>Championship</b><div class="track"><div class="fill" style="width:53%"></div></div><em>53</em></div>
       </div>
       <div class="defs">
         <b>Why a median, and why shrink it</b>
@@ -236,7 +279,7 @@
         own valuation. Three further limits are worth stating: positioning, composure and off-ball
         movement are not measurable from event data and stay at their prior forever; joins are
         name-based, and about 1.8% of names are shared, so some matches will be wrong; and
-        valuations cover 10,601 of 16,163 players, with the rest returning no market score at all
+        valuations cover 10,601 of 15,733 players, with the rest returning no market score at all
         rather than a guessed one.</p>
     </div>
   </section>
@@ -244,7 +287,7 @@
   <nav class="siblings">
     <b>The rest of the work</b>
     <div class="sib-grid">
-      <a class="sib here" href="./"><b>Scouting layer</b><span>16,163 players from six sources, queried in plain language.</span></a>
+      <a class="sib here" href="./"><b>Scouting layer</b><span>15,733 players from six sources, queried in plain language.</span></a>
       <a class="sib" href="../fee/"><b>Transfer fees</b><span>What a club will actually pay, tested on deals the model never saw.</span></a>
       <a class="sib" href="../../live-pipeline/"><b>Live pipeline</b><span>A match feed priced in real time over a message queue.</span></a>
       <a class="sib" href="../../winprob-model/"><b>Win probability</b><span>One model, four sites, back-tested blind on 864 matches.</span></a>
