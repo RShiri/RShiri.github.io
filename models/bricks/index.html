@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is this LEGO set actually worth? — Ram Shiri</title>
+<meta name="description" content="Three marketplaces scraped into one price, with the confidence tiered by how many real sales stand behind it, and the asking prices deliberately discounted.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="stylesheet" href="../model-base.css">
+<link rel="stylesheet" href="../model.css">
+</head>
+<body>
+<div class="doc">
+
+  <header class="doc-top">
+    <a class="doc-back" href="../../">&larr; Ram Shiri</a>
+    <h1>What is this set <em>actually worth?</em></h1>
+    <p class="one-line">A marketplace will tell you what sellers are asking. That is not a price
+      &mdash; it is a wish. This pipeline scrapes three of them and works out what the thing
+      actually changes hands for, saying out loud how much evidence is behind each answer.</p>
+  </header>
+
+  <div class="spine">
+    <div class="sp"><b>What goes in</b><span class="big">3 marketplaces</span>
+      <span class="txt">BrickLink, eBay and BrickOwl, scraped for live listings and completed
+        sales, cached locally and stored in SQLite.</span></div>
+    <div class="sp"><b>What it does</b><span class="big">Sales first</span>
+      <span class="txt">Cleans out the junk listings, then weights what actually sold over what
+        is merely on offer &mdash; by how much of each it can see.</span></div>
+    <div class="sp"><b>What comes out</b><span class="big">3 tiers</span>
+      <span class="txt">High, medium or low confidence, plus part-out value and underpriced
+        listings, in a Streamlit dashboard.</span></div>
+  </div>
+
+  <section>
+    <h2>The same problem as scouting, in a different market</h2>
+    <div class="narrative">
+      <div class="plain"><p>An asking price is an opinion. A completed sale is a fact. Most price
+        tools quietly average the two.</p></div>
+      <p>Anyone can read the cheapest listing off a marketplace. The hard part is that listings
+        are self-reported, unverified and systematically optimistic &mdash; a seller loses nothing
+        by asking double and waiting. Sales data is honest but sparse: for most items there are a
+        handful of them, and for many there are none at all.</p>
+      <p>So the problem is the same shape as rating a footballer nobody has event data for: you
+        have a weak signal you can always get, a strong signal you can rarely get, and the real
+        work is combining them in proportion to how much of the strong one exists.</p>
+    </div>
+    <div class="evidence"><div class="defs">
+      <b>Before we start &mdash; three words you will meet below</b>
+      <dl>
+        <dt>Listing vs. sale</dt>
+        <dd>A <em>listing</em> is an item on offer at an asking price, which nobody has agreed to.
+          A <em>sale</em> is a completed transaction. Only the second is evidence of value.</dd>
+        <dt>Part-out value</dt>
+        <dd>What a set is worth broken into its individual pieces and minifigures, priced
+          separately. It is routinely higher than the set's own price, which is the whole basis of
+          the trade.</dd>
+        <dt>Scraping</dt>
+        <dd>Reading data from pages built for humans, because no API offers it. Done here with a
+          headless browser for pages that need JavaScript, and an HTML parser for those that do
+          not.</dd>
+      </dl>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Throwing away the listings that would poison the average</h2>
+    <div class="narrative">
+      <div class="plain"><p>Before any price is computed, two filters remove the listings that
+        are not really the item you asked about.</p></div>
+      <p>The first is a <strong>wording filter</strong>. Listings described as
+        <em>incomplete</em>, <em>no minifigs</em> or <em>box only</em> are not the set &mdash;
+        they are a fraction of it at a fraction of the price, and including them drags the
+        average down towards nothing.</p>
+      <p>The second is a <strong>price floor</strong>. Anything below 60% of the item's own median
+        price is dropped, which catches the partial lots and bait listings that the wording filter
+        misses because they were not described honestly. Sets released in the current year are
+        exempted, because a thin early market has no reliable median to measure against.</p>
+    </div>
+    <div class="evidence"><div class="defs">
+      <b>Why a median, and why 60%</b>
+      <dl>
+        <dt>Median</dt>
+        <dd>Line every listing up by price and take the middle one. An average would be dragged
+          by a single absurd asking price; the median describes the ordinary listing, which is
+          what a floor should be measured against.</dd>
+        <dt>The 60% line</dt>
+        <dd>Low enough to keep a genuine bargain, which is the whole point of the tool, but high
+          enough to cut the listings that are cheap because they are not the complete item.</dd>
+        <dt>Why the current year is exempt</dt>
+        <dd>A set released weeks ago has too few listings for its median to mean anything, so a
+          floor derived from it would reject real data. The filter waits until there is a market
+          to measure.</dd>
+      </dl>
+    </div></div>
+  </section>
+
+  <section class="wide">
+    <h2>How much to trust what sold</h2>
+    <p>With the junk gone, the question is how much weight the completed sales deserve against the
+      asking prices. That depends entirely on how many sales there are &mdash; so the rule changes
+      with the evidence, and the answer carries the tier it was computed under.</p>
+    <table class="res">
+      <thead><tr><th>Completed sales</th><th>How the price is computed</th><th>Confidence</th></tr></thead>
+      <tbody>
+        <tr class="win"><td>10 or more</td><td>70% sold average + 30% asking anchor</td><td class="best">High</td></tr>
+        <tr><td>1 to 9</td><td>100% sold average &mdash; asking prices ignored entirely</td><td>Medium</td></tr>
+        <tr><td>None</td><td>100% asking anchor, because there is nothing else</td><td>Low</td></tr>
+      </tbody>
+    </table>
+    <div class="defs">
+      <b>Reading that table</b>
+      <dl>
+        <dt>Why asking prices come back at 10+ sales</dt>
+        <dd>It looks backwards &mdash; more evidence, yet the weaker signal returns. But sales are
+          historical and listings are current, so once there are enough sales to be stable, the
+          asking side is what carries today's movement. Below that threshold it is pure noise and
+          is dropped.</dd>
+        <dt>Asking anchor</dt>
+        <dd>Not the average asking price. Only the <em>cheapest 35%</em> of listings are averaged,
+          because those are the ones that will actually sell. The expensive tail is sellers
+          waiting for a buyer who may never arrive, and averaging it in prices the item at what
+          nobody pays.</dd>
+        <dt>What the tier is for</dt>
+        <dd>The same job as the confidence badge in the scouting app: a number computed from one
+          sale should not look identical to a number computed from two hundred.</dd>
+      </dl>
+    </div>
+    <div class="why">
+      <b>Why the cheapest 35%, rather than the single cheapest?</b>
+      <p>The lowest listing is the one most likely to be a mistake, a damaged item or a scam, and
+        anchoring to it would make every set look cheaper than it is. Taking the bottom third
+        keeps the realistic, sellable end of the market while needing several sellers to agree
+        before the anchor moves.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the pipeline is made of</h2>
+    <div class="narrative">
+      <div class="plain"><p>A scraper, a store, a pricing engine and a dashboard &mdash; kept as
+        four separate things so any one can be re-run without the others.</p></div>
+      <p>Collection and analysis are deliberately split. The scraper's only job is to fetch and
+        cache; the pricing engine reads from the database and never touches the network. That
+        means the valuation logic can be changed and re-run over months of history without
+        re-scraping a single page, and a failed scrape never corrupts the stored data.</p>
+      <p>Caching matters more than it sounds: these sites are being read politely, one item at a
+        time, and the cache is what makes it possible to iterate on the pricing rules at all.</p>
+    </div>
+    <div class="evidence">
+      <table class="res">
+        <thead><tr><th>Stage</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td>Scraper</td><td>Headless browser + HTML parsing</td></tr>
+          <tr><td>Database</td><td>SQLite, one row per observation</td></tr>
+          <tr><td>Pricing engine</td><td>Cleaning, tiering, part-out</td></tr>
+          <tr><td>Dashboard</td><td>Streamlit, sortable, drill-down</td></tr>
+        </tbody>
+      </table>
+      <div class="defs">
+        <b>Two outputs worth naming</b>
+        <dl>
+          <dt>Part-out value</dt>
+          <dd>Every piece and minifigure in a set, priced individually and summed. Computing it
+            needs the set's full inventory and a price for each component &mdash; the valuation
+            problem again, several hundred times per set.</dd>
+          <dt>Underpriced listings</dt>
+          <dd>Listings sitting far below the computed market value. This is the only output that
+            is actionable rather than descriptive, and it is only as good as the tier behind the
+            valuation &mdash; a &ldquo;bargain&rdquo; against a low-confidence price is not a
+            bargain, it is an unknown.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>What this does not prove</h2>
+    <p>The pricing logic is a set of hand-built rules informed by looking at a lot of listings. It
+      is not a learned model and it has not been validated against held-out future sales.</p>
+    <div class="caveat">
+      <b>Nothing here is back-tested.</b>
+      <p>The thresholds &mdash; 60%, 35%, the ten-sale cutoff, the 70/30 split &mdash; are
+        reasoned choices, not fitted ones, and no test set says they beat a simpler rule. Doing
+        that properly would mean holding back later sales and scoring the prediction against them,
+        which is exactly what the
+        <a href="../fee/">transfer-fee model</a> does and this does not. Treat the tiers as a
+        statement about how much data was available, not about how accurate the answer turned out
+        to be. The scrapers also break whenever the sites change their markup, which is the
+        standing tax on getting data this way.</p>
+    </div>
+  </section>
+
+  <nav class="siblings">
+    <b>The rest of the work</b>
+    <div class="sib-grid">
+      <a class="sib" href="../../leagues/"><b>League platform</b><span>The same system across three competitions.</span></a>
+      <a class="sib" href="../../xg-model/"><b>The xG model</b><span>How 23 facts about a shot become one number.</span></a>
+      <a class="sib" href="../../winprob-model/"><b>Win probability</b><span>One model, four sites, back-tested blind on 864 matches.</span></a>
+      <a class="sib" href="../../live-pipeline/"><b>Live pipeline</b><span>A match feed priced in real time over a message queue.</span></a>
+      <a class="sib" href="../../models/fee/"><b>Transfer fees</b><span>What a club will actually pay, tested on deals the model never saw.</span></a>
+      <a class="sib" href="../../models/scouting/"><b>Scouting layer</b><span>15,733 players from six sources, queried in plain language.</span></a>
+      <a class="sib" href="../../models/search/"><b>Wikipedia search</b><span>An inverted index over every article, ranked by BM25.</span></a>
+      <a class="sib here" href="./"><b>LEGO market</b><span>Three marketplaces scraped into one confidence-tiered price.</span></a>
+    </div>
+  </nav>
+
+  <div class="doc-foot">
+    Code: <a href="https://github.com/RShiri/BRICKONOMY">BRICKONOMY</a>
+    &middot; <a href="../../">back to the portfolio</a>
+  </div>
+
+</div>
+</body>
+</html>
