@@ -157,8 +157,8 @@ profile is worse than no cap count.
   54 competitions rather than 59.
 - **Joins are name-based.** Players sharing a name are separated by club, position and age
   agreement, but roughly 1.8% of names are shared and some matches will be wrong.
-- **Market values cover 64% of the database.** 10,307 of 16,163 players carry a real Transfermarkt
-  valuation and 9,286 a contract expiry. The rest show no fee at all and the market model returns a
+- **Market values cover 66% of the database.** 10,601 of 16,163 players carry a real Transfermarkt
+  valuation and 9,502 a contract expiry. The rest show no fee at all and the market model returns a
   neutral score rather than guessing — a missing value is never imputed.
 - **Valuations are a single Sept 2025 snapshot.** They are Transfermarkt's community-driven estimates,
   not transfer fees, and they are not re-dated per season.

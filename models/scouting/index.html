@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scouting 16,163 players you cannot watch — Ram Shiri</title>
+<meta name="description" content="Six public datasets folded into one player database, where a game's judgement of a player gets corrected by what he actually did on the pitch — and says out loud how much it knows.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="stylesheet" href="../model-base.css">
+<link rel="stylesheet" href="../model.css">
+</head>
+<body>
+<div class="doc">
+
+  <header class="doc-top">
+    <a class="doc-back" href="../../">&larr; Ram Shiri</a>
+    <h1>Scouting the players <em>you cannot watch</em></h1>
+    <p class="one-line">No club can watch every league on earth. This is a database of 16,163
+      professional footballers in which a video game's opinion of each one gets corrected by what
+      he actually did on the pitch &mdash; and which says out loud, player by player, how much it
+      really knows.</p>
+  </header>
+
+  <div class="spine">
+    <div class="sp"><b>What goes in</b><span class="big">6 sources</span>
+      <span class="txt">Game ratings for a global baseline, three seasons of match data, a
+        valuation dump, and 1.1m transfers &mdash; joined on 16,163 players in 54 competitions.</span></div>
+    <div class="sp"><b>What it does</b><span class="big">13 attributes</span>
+      <span class="txt">Each one re-estimated from observed output where the data exists, then
+        blended over the baseline in proportion to how many minutes back it.</span></div>
+    <div class="sp"><b>What comes out</b><span class="big">3 tiers</span>
+      <span class="txt">1,575 verified, 786 partial, 13,802 baseline-only. The badge is on every
+        player, because a rating nobody checked should not look like one that was.</span></div>
+  </div>
+
+  <section>
+    <h2>The problem: scouting data stops at five leagues</h2>
+    <div class="narrative">
+      <div class="plain"><p>Public match data covers Europe's big five. Football does not stop
+        there &mdash; and neither does the transfer market.</p></div>
+      <p>Detailed event data &mdash; every pass, every shot, every duel &mdash; is published for
+        the Premier League, La Liga, Serie A, the Bundesliga and Ligue 1. That is roughly 2,400 of
+        the 16,163 players here. For everyone else, the Championship, the Eredivisie, MLS, the
+        Argentine Primera, there is no public record of what they did on a pitch.</p>
+      <p>Pretending otherwise is the usual failure. A database that quietly rates a Bolivian
+        midfielder on the same scale as Rodri, without saying where that number came from, is
+        worse than one that admits the gap.</p>
+    </div>
+    <div class="evidence"><div class="defs">
+      <b>Before we start &mdash; three words you will meet below</b>
+      <dl>
+        <dt>Attribute</dt>
+        <dd>One of the thirteen 0&ndash;99 scores a player carries here &mdash; finishing, pace,
+          passing, defending and so on. Familiar from football games, and used for the same
+          reason: they are comparable across players who never share a pitch.</dd>
+        <dt>Prior</dt>
+        <dd>The starting estimate, before this project's own evidence is taken into account.
+          Here the prior is the game's rating: a reasonable first guess, assembled by people who
+          do watch these leagues, and the only thing available at all outside the big five.</dd>
+        <dt>Event data</dt>
+        <dd>A row for every action in a match &mdash; who touched the ball, where, what happened
+          next. It is what makes a statistical rating possible, and it is exactly what does not
+          exist for most of the world's footballers.</dd>
+      </dl>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Six sources, one row per player</h2>
+    <div class="narrative">
+      <div class="plain"><p>No single public dataset covers the world. Six of them, joined
+        carefully, nearly do.</p></div>
+      <p>Each source answers something the others cannot. The game ratings reach every league but
+        have no idea what happened last season; the match data knows exactly what happened but only
+        in five countries; the valuation dump knows the money and the contracts but nothing about
+        play. The join is what makes a global, current, priced database possible at all.</p>
+      <p>All six are static public files. Nothing here is scraped live, and nothing is behind a
+        paywall or a licence.</p>
+    </div>
+    <div class="evidence">
+      <table class="res">
+        <thead><tr><th>Source</th><th>Scale</th><th>What it alone gives</th></tr></thead>
+        <tbody>
+          <tr><td>EA FC 24 ratings</td><td>15,846</td><td>Global baseline</td></tr>
+          <tr><td>FBref Big-5 stats</td><td>8,117</td><td>Observed output</td></tr>
+          <tr><td>FIFA 22 dataset</td><td>55</td><td>Club &rarr; league</td></tr>
+          <tr><td>Transfermarkt values</td><td>33,590</td><td>Price &amp; contract</td></tr>
+          <tr><td>Transfer history</td><td>1.10m</td><td>Career path &amp; fees</td></tr>
+          <tr><td>Appearances &amp; injuries</td><td>1.88m</td><td>Availability, worldwide</td></tr>
+        </tbody>
+      </table>
+      <div class="defs">
+        <b>How to read that table</b>
+        <dl>
+          <dt>Scale</dt>
+          <dd>Rows in the source, not players kept. The transfer and appearance dumps cover
+            everybody Transfermarkt has ever listed; only the 16,163 who survive the join reach
+            the database.</dd>
+          <dt>Club &rarr; league</dt>
+          <dd>The game ratings name a club but not its competition. A second dataset supplies
+            that mapping, which is the only thing it is used for.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Correcting a guess with evidence, in proportion to the evidence</h2>
+    <div class="narrative">
+      <div class="plain"><p>Two hundred minutes should barely move a rating. Three thousand
+        should decide it.</p></div>
+      <p>Where a player has match data, each attribute is re-estimated from what he actually
+        produced &mdash; finishing from non-penalty expected goals and goals over expectation,
+        creativity from expected assists and key passes, dribbling from take-ons and progressive
+        carries, defending from a blend of action volume and duel success.</p>
+      <p>That estimate then has to be combined with the prior, and the weight it gets depends on
+        how much football is behind it. The rule is one line:
+        <strong>w = minutes / (minutes + 900)</strong>. At 900 minutes &mdash; ten full matches
+        &mdash; evidence and prior count equally. At 200 minutes the evidence gets 18% of the say.
+        At 3,000 it gets 77%.</p>
+    </div>
+    <div class="evidence">
+      <div class="feats">
+        <div class="feat"><b>200 minutes</b><div class="track"><div class="fill" style="width:18.2%"></div></div><em>0.18</em></div>
+        <div class="feat"><b>500 minutes</b><div class="track"><div class="fill" style="width:35.7%"></div></div><em>0.36</em></div>
+        <div class="feat"><b>900 minutes</b><div class="track"><div class="fill" style="width:50%"></div></div><em>0.50</em></div>
+        <div class="feat"><b>1,800 minutes</b><div class="track"><div class="fill" style="width:66.7%"></div></div><em>0.67</em></div>
+        <div class="feat"><b>3,000 minutes</b><div class="track"><div class="fill" style="width:76.9%"></div></div><em>0.77</em></div>
+      </div>
+      <div class="defs">
+        <b>The words in that paragraph</b>
+        <dl>
+          <dt>Percentile rank</dt>
+          <dd>Where a player sits among others in his position, as a number from 0 to 100. A
+            finishing percentile of 91 means he out-produced 91% of comparable forwards. Ranking
+            against <em>positional peers</em> matters: a centre-back and a striker cannot be
+            compared on shots.</dd>
+          <dt>Per 90</dt>
+          <dd>Everything is measured per ninety minutes played, so a substitute and an ever-present
+            are compared on rate rather than on opportunity.</dd>
+          <dt>npxG</dt>
+          <dd>Non-penalty expected goals &mdash; the quality of chances a player got himself into,
+            with penalties stripped out so a designated taker is not credited for the job.</dd>
+          <dt>xAG</dt>
+          <dd>Expected assisted goals: the chance quality a player's passes created, whether or
+            not the teammate finished. It scores the pass rather than the striker's day.</dd>
+          <dt>Shrinkage (empirical Bayes)</dt>
+          <dd>The formal name for that blend. A small sample is pulled back toward the prior, and
+            pulled harder the smaller it is, so a hot cameo never outranks a full season.</dd>
+          <dt>w</dt>
+          <dd>The weight the evidence gets, from 0 (prior only) to 1 (evidence only). The 900 in
+            the formula is the half-way point, chosen as ten full matches.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>Saying out loud how much is actually known</h2>
+    <p>Every player carries a confidence tier, and the UI shows it as a badge next to the rating.
+      It is the single most important thing on the page, because the three tiers are not small
+      variations on each other &mdash; a verified rating and a baseline one are different kinds of
+      claim.</p>
+    <table class="res">
+      <thead><tr><th>Tier</th><th>Players</th><th>What the rating actually rests on</th></tr></thead>
+      <tbody>
+        <tr class="win"><td>Verified</td><td class="best">1,575</td><td>A full big-5 season, 900+ minutes of observed output</td></tr>
+        <tr><td>Partial</td><td>786</td><td>Matched to match data, but a sample too small to lean on</td></tr>
+        <tr><td>Baseline</td><td>13,802</td><td>The game's rating, uncorrected &mdash; his league has no public event data</td></tr>
+      </tbody>
+    </table>
+    <div class="why">
+      <b>Why ship 13,802 players the model cannot really rate?</b>
+      <p>Because their <em>careers</em> are real even when their ratings are not. The appearance,
+        injury, transfer and valuation data is global: for a Championship or MLS player, 6,267 of
+        the 12,064 outside the big five, the database knows his real minutes, his real contract,
+        his real fee history and his real valuation trend &mdash; everything except a statistical
+        read on his technique. That is still most of a scouting profile, and it is honest to ship
+        it as long as the badge says which half is missing.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>A 75 in League Two is not a 75 in the Premier League</h2>
+    <div class="narrative">
+      <div class="plain"><p>Cross-league comparison is the quiet trap. The database derives its
+        own league strength rather than importing somebody's coefficient.</p></div>
+      <p>Each competition is scored by the median squad valuation of its players, percentile-ranked
+        against every other competition. The market is far from perfect, but it is the one measure
+        that exists for leagues that share no fixtures and no data feed.</p>
+      <p>It does not reach everywhere. Thirty-eight of the 54 competitions have the twenty valued
+        players a median needs; the other sixteen get no strength score at all rather than one
+        invented for them.</p>
+      <p>The first attempt was wrong in a way worth keeping: thin leagues only have their stars
+        valued, which inflates the median. Ukraine, with 27 valued players, outranked Ligue 1. So
+        each league is pulled toward the global median in proportion to how little of it is
+        visible &mdash; the same shrinkage idea as the attributes, applied one level up.</p>
+    </div>
+    <div class="evidence">
+      <div class="feats">
+        <div class="feat"><b>Premier League</b><div class="track"><div class="fill" style="width:100%"></div></div><em>100</em></div>
+        <div class="feat"><b>Bundesliga</b><div class="track"><div class="fill" style="width:97%"></div></div><em>97</em></div>
+        <div class="feat"><b>Ligue 1</b><div class="track"><div class="fill" style="width:95%"></div></div><em>95</em></div>
+        <div class="feat"><b>La Liga</b><div class="track"><div class="fill" style="width:92%"></div></div><em>92</em></div>
+        <div class="feat"><b>Serie A</b><div class="track"><div class="fill" style="width:89%"></div></div><em>89</em></div>
+        <div class="feat"><b>Eredivisie</b><div class="track"><div class="fill" style="width:74%"></div></div><em>74</em></div>
+        <div class="feat"><b>MLS</b><div class="track"><div class="fill" style="width:63%"></div></div><em>63</em></div>
+        <div class="feat"><b>Championship</b><div class="track"><div class="fill" style="width:39%"></div></div><em>39</em></div>
+      </div>
+      <div class="defs">
+        <b>Why a median, and why shrink it</b>
+        <dl>
+          <dt>Median</dt>
+          <dd>Line a league's players up by value and take the middle one. An average would let a
+            single &euro;200m superstar speak for a whole division; the median describes the
+            ordinary player in it, which is what strength should mean.</dd>
+          <dt>Shrinkage, again</dt>
+          <dd>Each league's median is mixed with the global median as though 60 average players
+            had been added to it. A league with 720 valued players barely moves; one with 27 moves
+            most of the way back.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>What this does not do</h2>
+    <p>The database answers questions in plain language and ranks players against a club's own
+      profile, which is the part that demos well. The part worth being careful about is what the
+      ratings are and are not.</p>
+    <div class="caveat">
+      <b>These are arithmetic, not learned models.</b>
+      <p>Percentiles and weighted averages, not transformers over match sequences. The one
+        genuinely learned, validated model in this collection is the
+        <a href="../fee/">transfer-fee model</a>, which is scored out of time against the market's
+        own valuation. Three further limits are worth stating: positioning, composure and off-ball
+        movement are not measurable from event data and stay at their prior forever; joins are
+        name-based, and about 1.8% of names are shared, so some matches will be wrong; and
+        valuations cover 10,601 of 16,163 players, with the rest returning no market score at all
+        rather than a guessed one.</p>
+    </div>
+  </section>
+
+  <nav class="siblings">
+    <b>The rest of the work</b>
+    <div class="sib-grid">
+      <a class="sib here" href="./"><b>Scouting layer</b><span>16,163 players from six sources, queried in plain language.</span></a>
+      <a class="sib" href="../fee/"><b>Transfer fees</b><span>What a club will actually pay, tested on deals the model never saw.</span></a>
+      <a class="sib" href="../../live-pipeline/"><b>Live pipeline</b><span>A match feed priced in real time over a message queue.</span></a>
+      <a class="sib" href="../../winprob-model/"><b>Win probability</b><span>One model, four sites, back-tested blind on 864 matches.</span></a>
+      <a class="sib" href="../../xg-model/"><b>The xG model</b><span>How 23 facts about a shot become one number.</span></a>
+      <a class="sib" href="../../leagues/"><b>League platform</b><span>The same system across three competitions.</span></a>
+    </div>
+  </nav>
+
+  <div class="doc-foot">
+    Sources, method and the full list of limitations:
+    <a href="../../marquee-clone/RESEARCH.md">RESEARCH.md</a>
+    &middot; <a href="../../marquee-clone/">open the app</a>
+    &middot; <a href="../../">back to the portfolio</a>
+  </div>
+
+</div>
+</body>
+</html>

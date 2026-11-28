@@ -53,3 +53,20 @@
 .hub-foot{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
   font-size:13.5px;color:var(--muted-2)}
 .hub-foot a{color:var(--muted)}
+
+/* ---- cross-links: the hub carries the model write-ups it depends on ---- */
+.siblings{margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
+.siblings > b{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;
+  letter-spacing:.13em;font-size:10.5px;color:var(--muted-2);display:block;margin-bottom:12px}
+.sib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.sib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.sib-grid{grid-template-columns:1fr}}
+.sib{display:block;background:var(--well);padding:12px 14px;text-decoration:none;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);
+  transition:transform .16s cubic-bezier(.22,.61,.36,1)}
+.sib:hover{transform:translateY(-2px)}
+.sib b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;
+  color:var(--text);text-transform:uppercase;letter-spacing:.02em;margin-bottom:3px}
+.sib span{display:block;font-size:12.8px;color:var(--muted);line-height:1.45}
+.sib.here{outline:1px solid var(--accent);outline-offset:-1px}
+.sib.here b{color:var(--accent)}
