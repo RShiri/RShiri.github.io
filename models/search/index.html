@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A search engine over all of Wikipedia — Ram Shiri</title>
+<meta name="description" content="An inverted index over the full English Wikipedia, held in cloud storage and read by byte offset, ranked by BM25 blended with title match and PageRank.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="stylesheet" href="../model-base.css">
+<link rel="stylesheet" href="../model.css">
+</head>
+<body>
+<div class="doc">
+
+  <header class="doc-top">
+    <a class="doc-back" href="../../">&larr; Ram Shiri</a>
+    <h1>Searching <em>all of Wikipedia</em> from a laptop</h1>
+    <p class="one-line">You cannot hold the English Wikipedia in memory, and you cannot read it
+      from disk for every query. This is the data structure that makes the question answerable in
+      milliseconds &mdash; and the ranking that decides which of the millions of matching pages
+      you actually get.</p>
+  </header>
+
+  <div class="spine">
+    <div class="sp"><b>What goes in</b><span class="big">Every article</span>
+      <span class="txt">The whole English Wikipedia corpus, indexed offline into cloud storage
+        rather than queried live.</span></div>
+    <div class="sp"><b>What it does</b><span class="big">BM25</span>
+      <span class="txt">Scores every document containing a query word, then blends that with
+        title match and PageRank to produce the final ranking.</span></div>
+    <div class="sp"><b>What comes out</b><span class="big">Top 100</span>
+      <span class="txt">Returned as JSON over HTTP, in the time it takes to read a few
+        posting lists.</span></div>
+  </div>
+
+  <section>
+    <h2>Why you cannot just search the text</h2>
+    <div class="narrative">
+      <div class="plain"><p>Scanning every article for every query is the obvious approach, and
+        it is hopeless. The index turns the question inside out.</p></div>
+      <p>Reading millions of articles to answer one query would take minutes. So the corpus is
+        processed once, offline, into an <strong>inverted index</strong>: instead of
+        article&nbsp;&rarr;&nbsp;words, it stores word&nbsp;&rarr;&nbsp;articles. Answering a query
+        then means reading one short list per query word, never the corpus.</p>
+      <p>That index is built in advance on cloud infrastructure and parked in object storage. The
+        server that answers queries does no indexing at all &mdash; it loads the lookup table and
+        reads from storage on demand.</p>
+    </div>
+    <div class="evidence"><div class="defs">
+      <b>Before we start &mdash; three words you will meet below</b>
+      <dl>
+        <dt>Inverted index</dt>
+        <dd>A dictionary from a word to every document containing it, with how often. It is
+          &ldquo;inverted&rdquo; because the natural direction is document&nbsp;&rarr;&nbsp;words,
+          and searching needs the opposite.</dd>
+        <dt>Posting list</dt>
+        <dd>One word's entry in that dictionary &mdash; the list of
+          <em>(document, count)</em> pairs. Common words have enormous ones; rare words have tiny
+          ones, which is exactly why rare words are informative.</dd>
+        <dt>Term frequency &amp; document frequency</dt>
+        <dd><em>Term frequency</em> is how often a word appears in one document. <em>Document
+          frequency</em> is how many documents contain it at all. Nearly every ranking idea in
+          search is some argument about these two numbers.</dd>
+      </dl>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Six bytes per entry, read by seeking to an offset</h2>
+    <div class="narrative">
+      <div class="plain"><p>The posting lists are far too large to load. So they are never loaded
+        &mdash; they are seeked into.</p></div>
+      <p>Each entry is packed into exactly <strong>six bytes</strong>: four for the document id,
+        two for the term frequency. No delimiters, no JSON, no field names &mdash; the record is
+        fixed-width, so entry <em>n</em> is always at byte <em>6n</em>.</p>
+      <p>The index keeps, for every word, which file its list lives in and at which byte it starts.
+        Reading a word's postings is then: open the file, seek to the offset, read
+        <em>document&nbsp;frequency&nbsp;&times;&nbsp;6</em> bytes, and unpack. Nothing else in the
+        file is touched. That is the whole trick &mdash; a query reads kilobytes out of gigabytes.</p>
+    </div>
+    <div class="evidence">
+      <div class="feats">
+        <div class="feat"><b>Document id</b><div class="track"><div class="fill" style="width:66.7%"></div></div><em>4 B</em></div>
+        <div class="feat"><b>Term frequency</b><div class="track"><div class="fill" style="width:33.3%"></div></div><em>2 B</em></div>
+      </div>
+      <div class="defs">
+        <b>Why fixed-width matters</b>
+        <dl>
+          <dt>Seek, don't scan</dt>
+          <dd>Because every record is the same size, the position of any entry is arithmetic
+            rather than a search. Variable-length records would force reading from the start of
+            the list to find the end of each one.</dd>
+          <dt>Two bytes for a count</dt>
+          <dd>A term frequency is capped at 65,535 &mdash; far beyond how often any word appears
+            in a single article. Spending four bytes on it would make the index half as large
+            again for nothing.</dd>
+          <dt>Why it lives in object storage</dt>
+          <dd>The index is built once by a distributed job and read many times by a small server.
+            Separating the two means the expensive machine is rented only while indexing, and the
+            cheap one serves queries.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>BM25: rewarding rare words and forgiving long articles</h2>
+    <p>Counting matches is a bad ranking. An article that says &ldquo;the&rdquo; two hundred times
+      is not about &ldquo;the&rdquo;, and a long article will out-count a short one on every word
+      simply by being long. BM25 is the standard answer to both, and it is what scores every
+      document here.</p>
+    <div class="defs">
+      <b>The three things BM25 does to a raw count</b>
+      <dl>
+        <dt>Rare words count for more</dt>
+        <dd>A word's weight rises as fewer documents contain it. Matching
+          &ldquo;photosynthesis&rdquo; tells you far more than matching &ldquo;system&rdquo;, so
+          the rare word dominates the score. This is the <em>inverse document frequency</em>.</dd>
+        <dt>Repetition saturates</dt>
+        <dd>The tenth mention of a word adds much less than the second. A raw count would let one
+          keyword-stuffed page beat a genuinely relevant one; BM25 bends the curve so extra
+          repetitions stop helping. The bend is set by <em>k&#8321;&nbsp;=&nbsp;1.5</em>.</dd>
+        <dt>Length is normalised</dt>
+        <dd>Each document's score is divided down in proportion to how much longer it is than the
+          average. <em>b&nbsp;=&nbsp;0.75</em> applies most, but not all, of that correction &mdash;
+          because a longer article genuinely is a bit more likely to be relevant, just not
+          proportionally so.</dd>
+      </dl>
+    </div>
+    <div class="why">
+      <b>Why not just use BM25 on its own?</b>
+      <p>Because it only reads the body text. It has no idea that an article <em>titled</em>
+        &ldquo;Photosynthesis&rdquo; is almost certainly the right answer to
+        <em>photosynthesis</em>, and no idea that one of two equally-matching pages is linked from
+        ten thousand others while the other is linked from two. Those are different kinds of
+        evidence, and the ranking below mixes all three.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three kinds of evidence, one ranking</h2>
+    <div class="narrative">
+      <div class="plain"><p>Body text says what a page contains. The title says what it is
+        about. PageRank says whether anyone considers it worth linking to.</p></div>
+      <p>Each document's BM25 score is divided by the best score in the result set, so the top
+        match is 1 and everything else is a fraction of it. That makes the three signals
+        comparable, and they are then combined with fixed weights.</p>
+      <p>The title signal is simply the share of query words appearing in the title &mdash; match
+        both words of a two-word query and it is 1. PageRank enters last and smallest: enough to
+        break ties between pages the text cannot separate, not enough to drown a better textual
+        match.</p>
+    </div>
+    <div class="evidence">
+      <div class="feats">
+        <div class="feat"><b>BM25 on the body</b><div class="track"><div class="fill" style="width:100%"></div></div><em>0.50</em></div>
+        <div class="feat"><b>Title match</b><div class="track"><div class="fill" style="width:80%"></div></div><em>0.40</em></div>
+        <div class="feat"><b>PageRank</b><div class="track"><div class="fill" style="width:20%"></div></div><em>0.10</em></div>
+      </div>
+      <div class="defs">
+        <b>The words in that chart</b>
+        <dl>
+          <dt>PageRank</dt>
+          <dd>A score for how well-connected a page is in the link graph, computed once over the
+            whole corpus. A page is important if important pages link to it &mdash; a definition
+            that sounds circular and is resolved by solving it as a fixed point.</dd>
+          <dt>Normalisation</dt>
+          <dd>Dividing each score by the maximum in the result set. BM25 has no natural upper
+            bound, so without this step its raw magnitude would decide the blend instead of the
+            weights doing it.</dd>
+          <dt>Why 50 / 40 / 10</dt>
+          <dd>Hand-set, not learned. The title is weighted nearly as heavily as the body because
+            on an encyclopedia the title is an unusually honest description of the contents
+            &mdash; which would not be true of the open web.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>What this does not do</h2>
+    <p>The engine is a faithful implementation of classical retrieval, and classical retrieval has
+      known limits that no amount of tuning removes.</p>
+    <div class="caveat">
+      <b>It matches words, not meaning.</b>
+      <p>A query for <em>car</em> will not find a page that only ever says <em>automobile</em>.
+        There are no embeddings and no semantic matching &mdash; the tokeniser lowercases and
+        splits on word characters, and two words either match or they do not. The weights are set
+        by hand rather than learned from click data, there is no spelling correction and no query
+        expansion, and PageRank is computed once over a static snapshot rather than maintained.
+        Built with Orian Rashti for an Information Retrieval course.</p>
+    </div>
+  </section>
+
+  <nav class="siblings">
+    <b>The rest of the work</b>
+    <div class="sib-grid">
+      <a class="sib" href="../../leagues/"><b>League platform</b><span>The same system across three competitions.</span></a>
+      <a class="sib" href="../../xg-model/"><b>The xG model</b><span>How 23 facts about a shot become one number.</span></a>
+      <a class="sib" href="../../winprob-model/"><b>Win probability</b><span>One model, four sites, back-tested blind on 864 matches.</span></a>
+      <a class="sib" href="../../live-pipeline/"><b>Live pipeline</b><span>A match feed priced in real time over a message queue.</span></a>
+      <a class="sib" href="../../models/fee/"><b>Transfer fees</b><span>What a club will actually pay, tested on deals the model never saw.</span></a>
+      <a class="sib" href="../../models/scouting/"><b>Scouting layer</b><span>15,733 players from six sources, queried in plain language.</span></a>
+      <a class="sib here" href="./"><b>Wikipedia search</b><span>An inverted index over every article, ranked by BM25.</span></a>
+      <a class="sib" href="../../models/bricks/"><b>LEGO market</b><span>Three marketplaces scraped into one confidence-tiered price.</span></a>
+    </div>
+  </nav>
+
+  <div class="doc-foot">
+    Code: <a href="https://github.com/RShiri/Information-Retrieval-Project">Information-Retrieval-Project</a>
+    &middot; <a href="../../">back to the portfolio</a>
+  </div>
+
+</div>
+</body>
+</html>
