@@ -53,8 +53,8 @@ Attributes for matched players are re-derived as **percentile ranks against posi
 then blended over the prior with **minutes-weighted shrinkage** so small samples don't dominate.
 
 Each player is badged by data confidence: **verified** (1,575), **partial** (786), or
-**baseline** (13,802 — no public event data for their league). **10,307** carry a real market value
-and **9,286** a contract expiry date; where a valuation is missing it is shown as absent and the
+**baseline** (13,802 — no public event data for their league). **10,601** carry a real market value
+and **9,502** a contract expiry date; where a valuation is missing it is shown as absent and the
 market model stays neutral rather than inventing a number.
 
 Regenerate the database with:
