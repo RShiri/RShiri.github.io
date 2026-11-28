@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What will a club actually pay? — Ram Shiri</title>
+<meta name="description" content="A transfer-fee model validated out of time on 64,178 real transfers, benchmarked against the market's own valuation.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="stylesheet" href="../model-base.css">
+<link rel="stylesheet" href="../model.css">
+</head>
+<body>
+<div class="doc">
+
+  <header class="doc-top">
+    <a class="doc-back" href="../../">&larr; Ram Shiri</a>
+    <h1>What will a club <em>actually pay?</em></h1>
+    <p class="one-line">The market already publishes an opinion of what every footballer is worth.
+      This model asks a harder question &mdash; what a buying club will really hand over &mdash; and
+      is scored against that market opinion on transfers it had never seen.</p>
+  </header>
+
+  <div class="spine">
+    <div class="sp"><b>What goes in</b><span class="big">64,178</span>
+      <span class="txt">real transfers since 2014, each with the fee that was paid, the player's
+        valuation at the time, his age, his last two seasons and who was buying.</span></div>
+    <div class="sp"><b>What it does</b><span class="big">19 features</span>
+      <span class="txt">A gradient-boosted model learns how those facts turn into a price, trained
+        only on transfers that happened before 2024.</span></div>
+    <div class="sp"><b>What comes out</b><span class="big">57.4%</span>
+      <span class="txt">of unseen deals priced within half the real fee &mdash; against 51.0% for the
+        market's own valuation.</span></div>
+  </div>
+
+  <section>
+    <h2>Why the valuation is the opponent, not the answer</h2>
+    <div class="plain"><p>Every player already carries a public price tag. Copying it is not a model
+      &mdash; so that tag became the thing to beat.</p></div>
+    <p>Transfermarkt publishes a market value for virtually every professional footballer, built from
+      crowd judgement. A recruitment department does not need another estimate of what a player is
+      worth; it needs to know <strong>what he will cost</strong>, and whether the public number is
+      wrong in a direction it can use. So the valuation is not the target here. It is fed in as one
+      input, and then used as the baseline the model has to beat.</p>
+  </section>
+
+  <section>
+    <h2>The test had to be the future, not a shuffle</h2>
+    <div class="plain"><p>Fees inflate every year, and the same player appears in several rows.
+      Shuffling the data at random would let the model peek at the future.</p></div>
+    <p>So the split is by date. Everything before January 2024 trains the model; everything after is
+      held back and never touched until the end. That is a harder test than a random split, and the
+      only one whose result means anything.</p>
+    <div class="split">
+      <div class="split-bar">
+        <div class="split-train">Train &mdash; 59,652 transfers</div>
+        <div class="split-test">Test &mdash; 4,526</div>
+      </div>
+      <div class="split-axis"><span>2014</span><span>Jan 2024</span><span>2026</span></div>
+    </div>
+    <p style="margin-top:18px">Every feature is something you could know the day before the deal.
+      Club strength is measured only from training-set transfers; the player's valuation trend is
+      joined backwards in time, so no row can see a revision published after it happened.</p>
+  </section>
+
+  <section>
+    <h2>The result, on transfers it never saw</h2>
+    <table class="res">
+      <thead><tr><th>Model</th><th>Within 50% of fee</th><th>Median error</th><th>R&sup2; (log)</th></tr></thead>
+      <tbody>
+        <tr><td>Market valuation</td><td>51.0%</td><td>&euro;600k</td><td>0.696</td></tr>
+        <tr><td>Flat median fee</td><td>21.8%</td><td>&euro;866k</td><td>&minus;0.03</td></tr>
+        <tr><td>Straight line on valuation</td><td>51.1%</td><td>&euro;540k</td><td>0.702</td></tr>
+        <tr class="win"><td>This model</td><td class="best">57.4%</td><td class="best">&euro;520k</td><td class="best">0.777</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:16px"><strong>Within 50%</strong> means the predicted fee landed inside half
+      the real one &mdash; the practical question of whether you would have walked into the room with
+      roughly the right number.</p>
+  </section>
+
+  <section>
+    <h2>Where the edge actually is</h2>
+    <div class="plain"><p>The model does not beat the market everywhere. It beats it in the part of
+      the market where most business is done, and loses on the deals that make headlines.</p></div>
+    <p>Splitting the error by deal size tells the real story. Below &euro;1m the model is dramatically
+      sharper. Above &euro;20m it is worse than simply reading the valuation.</p>
+    <div class="bands">
+      <div class="band"><span class="lbl">&euro;0.05&ndash;1m</span>
+        <div class="track"><div class="mid"></div><div class="fill" style="left:50%;width:21%"></div></div>
+        <span class="pct up">+41.9%</span></div>
+      <div class="band"><span class="lbl">&euro;1&ndash;5m</span>
+        <div class="track"><div class="mid"></div><div class="fill" style="left:50%;width:4.9%"></div></div>
+        <span class="pct up">+9.8%</span></div>
+      <div class="band"><span class="lbl">&euro;5&ndash;20m</span>
+        <div class="track"><div class="mid"></div><div class="fill worse" style="left:43.4%;width:6.6%"></div></div>
+        <span class="pct dn">&minus;13.3%</span></div>
+      <div class="band"><span class="lbl">&euro;20m+</span>
+        <div class="track"><div class="mid"></div><div class="fill worse" style="left:45.5%;width:4.5%"></div></div>
+        <span class="pct dn">&minus;9.0%</span></div>
+    </div>
+    <div class="band-axis"><span>&larr; worse than the market</span><span>better &rarr;</span></div>
+    <p style="margin-top:20px">That shape makes sense. A &euro;60m transfer is argued over by every
+      newspaper and sporting director in Europe, so the public number is already good. The thousands
+      of small deals that actually fill a squad get almost no attention &mdash; and that is where a
+      model can see something the consensus does not.</p>
+  </section>
+
+  <section>
+    <h2>What the model leans on</h2>
+    <p>Half the decision is the valuation, as you would expect. The interesting part is the other
+      half: who is buying, how old he is, and whether it is a summer or a winter window.</p>
+    <div class="feats">
+      <div class="feat"><b>Market valuation</b><div class="track"><div class="fill" style="width:100%"></div></div><em>0.52</em></div>
+      <div class="feat"><b>Buying club tier</b><div class="track"><div class="fill" style="width:13.8%"></div></div><em>0.07</em></div>
+      <div class="feat"><b>Age</b><div class="track"><div class="fill" style="width:10.8%"></div></div><em>0.06</em></div>
+      <div class="feat"><b>Transfer window</b><div class="track"><div class="fill" style="width:7.7%"></div></div><em>0.04</em></div>
+      <div class="feat"><b>Valuation trend</b><div class="track"><div class="fill" style="width:6.7%"></div></div><em>0.03</em></div>
+      <div class="feat"><b>Years since first move</b><div class="track"><div class="fill" style="width:6.5%"></div></div><em>0.03</em></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this does not prove</h2>
+    <p>The model flags deals priced far above what a player's statistical comparables support &mdash;
+      Isak to Liverpool at &euro;145m against a modelled &euro;105m, Wirtz at &euro;125m against
+      &euro;82.8m. It is tempting to call those overpayments. That would be wrong.</p>
+    <div class="caveat">
+      <b>The model under-predicts at the top of the market.</b>
+      <p>Its weakest band is exactly the one those deals sit in, so a large gap there is partly the
+        model's own bias. Read the list as a prompt for a human to look &mdash; not a verdict. The
+        headline accuracy figure also improves only marginally on mean absolute error, because that
+        measure is dominated by a handful of enormous transfers where everyone is wrong together.</p>
+    </div>
+  </section>
+
+  <div class="doc-foot">
+    Method, code and full results:
+    <a href="https://github.com/RShiri/RShiri.github.io/blob/main/marquee-clone/FEE_MODEL.md">FEE_MODEL.md</a>
+    &middot; <a href="../../">back to the portfolio</a>
+  </div>
+
+</div>
+</body>
+</html>
