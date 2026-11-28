@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Intelligence Platform — Ram Shiri</title>
+<meta name="description" content="One analytics system, three competitions: La Liga, the Premier League and the Champions League. Scraped, modelled and published end to end.">
+<meta name="theme-color" content="#0c0d10">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <h1 class="title">Football<span>Intelligence</span></h1>
+      <div class="sub">one system · three competitions</div>
+    </div>
+  </div>
+</header>
+
+<main class="hub">
+
+  <p class="hub-lede">
+    These are not three dashboards. They are <strong>one analytics platform</strong> that scrapes
+    every match in a competition, runs its own expected-goals model over every shot, and publishes
+    the result as a site you can explore. The same codebase drives all three — so a column means the
+    same thing in Madrid as it does in Manchester — and each competition carries its own colour so
+    you always know where you are.
+  </p>
+
+  <section class="hub-sec">
+    <h2>Pick a competition</h2>
+    <p>Every one of them opens on the same nine screens, with the same statistics in the same places.</p>
+    <div class="comps">
+
+      <a class="comp" href="https://rshiri.github.io/XLALIGA/" style="--c:#d7ff3a;--c-dim:#96b328">
+        <div class="comp-mark"></div>
+        <h3>La<em>Liga</em></h3>
+        <span class="where">Spain · 20 clubs</span>
+        <p>The reference build. Every fixture since 2022/23, a player lab for each squad, and a
+           season projection simulated to the final whistle.</p>
+        <span class="go">Open LaLiga →</span>
+      </a>
+
+      <a class="comp" href="https://rshiri.github.io/XEPL/" style="--c:#a855f7;--c-dim:#7e22ce">
+        <div class="comp-mark"></div>
+        <h3>X<em>EPL</em></h3>
+        <span class="where">England · 20 clubs</span>
+        <p>The Premier League on the same engine, plus a live win-probability chart that updates as
+           a match plays out.</p>
+        <span class="go">Open XEPL →</span>
+      </a>
+
+      <a class="comp" href="https://rshiri.github.io/XUCL/" style="--c:#3b82f6;--c-dim:#1d4ed8">
+        <div class="comp-mark"></div>
+        <h3>X<em>UCL</em></h3>
+        <span class="where">Europe · 36 clubs</span>
+        <p>The Champions League, where the league phase puts 36 clubs in a single table and the
+           projection has to model who survives it.</p>
+        <span class="go">Open XUCL →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="hub-sec">
+    <h2>What is on every screen</h2>
+    <p>Nine views, identical across all three competitions. If you learn one site you have learned all of them.</p>
+    <div class="screens">
+      <div class="screen"><b>Standings</b><span>The table, plus PPDA — how many passes a side lets the
+        opposition make before it challenges. A low number means a team that presses hard.</span></div>
+      <div class="screen"><b>Matches</b><span>Every fixture by matchday, each with a bar showing whether
+        the score flattered the performance or hid it.</span></div>
+      <div class="screen"><b>Players</b><span>Goals, assists and the gap between what a player scored and
+        what his chances were actually worth.</span></div>
+      <div class="screen"><b>Standouts</b><span>Every player as one dot against the league average, so the
+        outliers find you instead of the other way round.</span></div>
+      <div class="screen"><b>Team Lab</b><span>One club at a time: season totals with their league rank
+        beside them, because a number without a rank says nothing.</span></div>
+      <div class="screen"><b>Player Lab</b><span>One player, one season — shot maps, take-on maps and the
+        percentile he sits in for each skill.</span></div>
+      <div class="screen"><b>xG Analysis</b><span>Which sides are scoring more than their chances deserve,
+        and which are being let down by their finishing.</span></div>
+      <div class="screen"><b>Data</b><span>The full fixture database, with my expected-goals figure
+        alongside FotMob's and Understat's so you can see where three models disagree.</span></div>
+      <div class="screen"><b>Projection</b><span>The rest of the season simulated ten thousand times:
+        title odds, European places and relegation.</span></div>
+    </div>
+  </section>
+
+  <section class="hub-sec">
+    <h2>How a match becomes a number</h2>
+    <p>Nothing here is bought in. The whole path from a finished match to a chart on screen is mine.</p>
+    <div class="flow">
+      <div class="step"><b>1 · Scrape</b><span>Each finished match is pulled with its full shot list —
+        where every attempt was taken from, with which body part, under what pressure.</span></div>
+      <div class="step"><b>2 · Model</b><span>My expected-goals model reads 23 features per shot and
+        returns the probability that an average player scores it.</span></div>
+      <div class="step"><b>3 · Aggregate</b><span>Shots roll up into matches, matches into seasons, and
+        seasons into the tables, maps and percentiles you see.</span></div>
+      <div class="step"><b>4 · Publish</b><span>The site is rebuilt as static files, so it loads instantly
+        and keeps working whether or not any upstream service is up.</span></div>
+    </div>
+    <p style="margin-top:18px">
+      Want the model itself rather than the output?
+      <a href="../xg-model/">See how it decides what a shot is worth</a> — it walks through the
+      features, the calibration curve and a live calculator you can try on any shot.
+    </p>
+  </section>
+
+  <div class="hub-foot">
+    Built by Ram Shiri · <a href="../">back to the portfolio</a>
+  </div>
+
+</main>
+</body>
+</html>
