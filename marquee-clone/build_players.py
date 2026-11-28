@@ -34,7 +34,7 @@ Every player carries a `conf` tier so the UI can be honest about data quality:
 
 Run:  python3 build_players.py
 """
-import io, json, os, re, sys, unicodedata, urllib.request
+import collections, io, json, os, re, sys, unicodedata, urllib.request
 import numpy as np
 import pandas as pd
 
@@ -71,6 +71,7 @@ SEASONS = [2023, 2024, 2025]
 LATEST = max(SEASONS)
 AGE_OFFSET = 1                        # EA FC 24 is 2023/24; snapshot is 2024/25
 SHRINK_K = 900.0                      # minutes at which stats get 50% of the weight
+FC24_SQUAD_DATE = "2023-07"           # EA FC 24 squads; a move in/after this stales the league
 
 # A player's league comes from FBref when he was matched there and from the FIFA 22
 # club map otherwise, and the two corpora name the same five competitions
@@ -654,11 +655,57 @@ def main():
 
     df["l"] = df.l.replace(CANON_LEAGUE)
 
+    # A baseline player's club is refreshed to Transfermarkt's Sept-2025 value
+    # above, but his league still comes from the EA FC 24 (2023/24) prior. Any
+    # player who moved in between therefore carries an impossible pair — Benzema
+    # at Al-Ittihad "in La Liga". Verified/partial players are fine: their club
+    # and league are read from the same FBref season.
+    #
+    # So: a label is believable only when club and league share one vintage.
+    # Those vote for what league their club plays in; movers take the answer, and
+    # where no team-mate can vouch for the new club the league is marked unknown
+    # rather than asserting a stale one.
+    df = df[df.c != "Retired"].copy()            # retired players are not scoutable
+    df.loc[df.c.isin(["Without Club", "Career break"]), "l"] = "Without club"
+
+    def moved_since_snapshot(car):
+        if not car: return False
+        d0 = (car[0][0] or "")
+        return bool(re.fullmatch(r"\d{4}-\d{2}", d0)) and d0 >= FC24_SQUAD_DATE
+
+    believable = (df.cf > 0) | ~df.car.map(moved_since_snapshot)
+    SOFT = {"Unknown league", "Without club", "Other league"}
+    votes = collections.defaultdict(collections.Counter)
+    for club, lg, cf in zip(df.c[believable], df.l[believable], df.cf[believable]):
+        if lg and lg not in SOFT:
+            votes[club][lg] += 3 if cf else 1
+    new_l = []
+    for club, lg, ok in zip(df.c, df.l, believable):
+        if lg == "Without club" or ok:
+            new_l.append(lg)
+        elif votes.get(club):
+            new_l.append(votes[club].most_common(1)[0][0])
+        else:
+            new_l.append("Unknown league")
+    df["l"] = new_l
+
+    # a club plays in exactly one league: where a squad is big enough to vote and
+    # one league holds a strict majority, the stragglers are join errors
+    tally = collections.defaultdict(collections.Counter)
+    for club, lg in zip(df.c, df.l):
+        if lg not in SOFT: tally[club][lg] += 1
+    def settle(club, lg):
+        if lg in SOFT: return lg
+        t = tally[club]; n = sum(t.values())
+        top, c = t.most_common(1)[0]
+        return top if n >= 5 and c > n / 2 else lg
+    df["l"] = [settle(c_, l_) for c_, l_ in zip(df.c, df.l)]
+
     # League strength, derived from the data itself rather than a third-party
     # coefficient: the median squad valuation of each competition, percentile-
     # ranked. A 75-rated player in League Two is not a 75 in the Premier League,
     # and this is what lets the UI say so out loud.
-    valued = df[df.val.notna() & (df.l != "Other league")]
+    valued = df[df.val.notna() & ~df.l.isin(SOFT)]
     med = valued.groupby("l").val.median()
     counts = valued.groupby("l").val.size()
     med, counts = med[counts >= 20], counts[counts >= 20]
