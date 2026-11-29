@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0c0d10",
-  "theme_color": "#0c0d10",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
   "categories": [
     "sports",
     "productivity"
