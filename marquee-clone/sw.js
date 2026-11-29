@@ -4,7 +4,7 @@
    everything on install and then runs fully offline. Bump CACHE when you
    regenerate players.json — old caches are dropped on activate.
    =========================================================================== */
-const CACHE = "touchline-v5";
+const CACHE = "touchline-v6";
 
 const SHELL = [
   "./",
@@ -19,10 +19,6 @@ const SHELL = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/maskable-512.png",
-  "fonts/barlow-condensed-700-latin.woff2",
-  "fonts/barlow-condensed-400-latin.woff2",
-  "fonts/barlow-700-latin.woff2",
-  "fonts/barlow-400-latin.woff2",
 ];
 
 self.addEventListener("install", (e) => {

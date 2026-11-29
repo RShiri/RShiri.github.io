@@ -18,10 +18,13 @@
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://rshiri.github.io/" />
-<meta name="theme-color" content="#0c0d10" />
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-700-latin.woff2" crossorigin />
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-400-latin.woff2" crossorigin />
-<link rel="stylesheet" href="styles.css?v=18" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>/* theme before CSS paints (no flash): dark is the default */
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -37,6 +40,7 @@
       <a href="#contact">Contact</a>
       <a class="btn btn--sm" href="assets/Ram_Shiri_CV.pdf" download>Download CV</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">☀️</button>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
@@ -113,12 +117,12 @@
         <svg id="shotmap" viewBox="0 0 680 520" role="img" aria-label="Lamine Yamal shot map">
           <defs>
             <linearGradient id="goalDot" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d7ff3a"/><stop offset="1" stop-color="#96b328"/>
+              <stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#c8154f"/>
             </linearGradient>
           </defs>
-          <rect x="4" y="4" width="672" height="512" fill="#090a0d"/>
+          <rect x="4" y="4" width="672" height="512" rx="12" fill="#0f1626"/>
           <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2">
-            <rect x="20" y="30" width="640" height="470"/>
+            <rect x="20" y="30" width="640" height="470" rx="4"/>
             <rect x="164" y="30" width="352" height="141"/>
             <rect x="260" y="30" width="160" height="47"/>
             <path d="M276,171 A79 79 0 0 0 404,171"/>
@@ -160,12 +164,12 @@
         <svg id="takeonmap" viewBox="0 0 700 440" role="img" aria-label="Lamine Yamal take-on map">
           <defs>
             <marker id="tkArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" fill="#d7ff3a"/>
+              <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
             </marker>
           </defs>
-          <rect x="4" y="4" width="692" height="432" fill="#090a0d"/>
+          <rect x="4" y="4" width="692" height="432" rx="12" fill="#0f1626"/>
           <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2">
-            <rect x="18" y="18" width="664" height="404"/>
+            <rect x="18" y="18" width="664" height="404" rx="4"/>
             <line x1="350" y1="18" x2="350" y2="422"/>
             <circle cx="350" cy="220" r="54"/>
             <rect x="18" y="100" width="104" height="240"/>
@@ -208,9 +212,9 @@
       <h4 class="mc-subhead">Shot map <span>· dot size = xG · hover for details</span></h4>
       <div class="pitch-wrap">
         <svg id="mcShotmap" viewBox="0 0 700 440" role="img" aria-label="Argentina vs Algeria shot map">
-          <rect x="4" y="4" width="692" height="432" fill="#090a0d"/>
+          <rect x="4" y="4" width="692" height="432" rx="12" fill="#0f1626"/>
           <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2">
-            <rect x="18" y="18" width="664" height="404"/>
+            <rect x="18" y="18" width="664" height="404" rx="4"/>
             <line x1="350" y1="18" x2="350" y2="422"/>
             <circle cx="350" cy="220" r="54"/>
             <rect x="18" y="100" width="104" height="240"/>
@@ -242,15 +246,15 @@
         <svg id="mcReplay" viewBox="0 0 700 452" role="img" aria-label="Goal replay">
           <defs>
             <marker id="mcArrPass" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" fill="#cfd6e0"/>
+              <path d="M0,0 L10,5 L0,10 z" fill="#cfe0ff"/>
             </marker>
             <marker id="mcArrShot" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
-              <path d="M0,0 L10,5 L0,10 z" fill="#ff2a4d"/>
+              <path d="M0,0 L10,5 L0,10 z" fill="#ff6b81"/>
             </marker>
           </defs>
-          <rect x="4" y="4" width="692" height="444" fill="#090a0d"/>
+          <rect x="4" y="4" width="692" height="444" rx="12" fill="#0f1626"/>
           <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2">
-            <rect x="18" y="18" width="664" height="404"/>
+            <rect x="18" y="18" width="664" height="404" rx="4"/>
             <line x1="350" y1="18" x2="350" y2="422"/>
             <circle cx="350" cy="220" r="54"/>
             <rect x="18" y="100" width="104" height="240"/>
@@ -494,6 +498,6 @@
 </footer>
 
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="main.js?v=16" defer></script>
+<script src="main.js?v=17" defer></script>
 </body>
 </html>
