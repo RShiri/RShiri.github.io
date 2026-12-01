@@ -76,8 +76,13 @@ TL.load = async function () {
     };
   });
 
-  /* league + club indexes for filtering and the club picker */
-  TL.leagues = [...new Set(TL.players.map(p => p.league))].sort();
+  /* league + club indexes for filtering and the club picker.
+     "Unknown league", "Without club" and "Other league" are placeholders, not
+     competitions — a player carries one when we refuse to guess where he plays,
+     so they must never be counted or offered as somewhere to scout. */
+  TL.NON_LEAGUES = new Set(["Unknown league", "Without club", "Other league"]);
+  TL.leagues = [...new Set(TL.players.map(p => p.league))]
+    .filter(l => l && !TL.NON_LEAGUES.has(l)).sort();
   const byClub = {};
   for (const p of TL.players) (byClub[p.club] = byClub[p.club] || []).push(p);
   TL.clubsIndex = byClub;
