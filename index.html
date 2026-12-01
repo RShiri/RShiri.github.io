@@ -70,7 +70,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
     <div class="readouts">
       <div><b>77,627</b><span>Shots modelled</span></div>
       <div><b>2.4M</b><span>Passes modelled</span></div>
-      <div><b>11</b><span>Live builds</span></div>
+      <div><b>17</b><span>Live builds</span></div>
     </div>
     <div class="actions">
       <a class="btn btn--solid" href="#work">View work</a>
@@ -399,6 +399,60 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Data</dt><dd>Every FC Barcelona fixture of 2025/26 across all competitions, scraped match by match.</dd></div>
         <div><dt>Method</dt><dd>Season overview and record by competition, an xG lab comparing goals with expected goals, a player lab and shot maps, with machine-learning models on the match data to surface performance patterns.</dd></div>
         <div><dt>Result</dt><dd>A complete season dashboard for one club.</dd></div>
+      </dl></details>
+    </li>
+    <li>
+      <a href="leagues/"><img class="bimg" src="assets/img/thumb/leagues.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">12</span><span class="bt">Football intelligence hub</span><span class="bd">One system, three competitions</span><span class="bw">Static build, shared pipeline</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>XLALIGA, XEPL and XUCL are three sites, and nothing on them said they were one piece of work running the same engine three times.</dd></div>
+        <div><dt>Data</dt><dd>The three dashboards themselves: the same nine screens, the same statistics and the same xG model in each.</dd></div>
+        <div><dt>Method</dt><dd>One hub page that explains the shared pipeline end to end &mdash; scrape, model, aggregate, publish &mdash; and then hands you off to whichever competition you want, each keeping its own colour so you always know where you are.</dd></div>
+        <div><dt>Result</dt><dd>The three league sites read as one platform instead of three separate projects.</dd></div>
+      </dl></details>
+    </li>
+    <li>
+      <a href="marquee-clone/"><img class="bimg" src="assets/img/thumb/touchline.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">13</span><span class="bt">Touchline</span><span class="bd">Ask for a player in plain language, across 15,733 of them</span><span class="bw">PWA, query parsing, vanilla JS</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>Scouting software is priced for clubs. The interesting part &mdash; asking a question in words and getting a ranked, explained answer &mdash; is not actually the expensive part.</dd></div>
+        <div><dt>Data</dt><dd>A database of 15,733 professional footballers in 51 competitions, built from six public sources: game ratings for a global baseline, three seasons of match data, a valuation dump, and 1.1m transfers.</dd></div>
+        <div><dt>Method</dt><dd>A rule-based parser turns &ldquo;a tall, fast striker with good ball control&rdquo; into constraints, and ten scoring modules rank the matches against a chosen club&#x27;s game model, squad and budget. Every number expands to the stat that produced it.</dd></div>
+        <div><dt>Result</dt><dd>An installable app that runs fully offline, with a confidence badge on every player so a rating nobody checked never looks like one that was.</dd></div>
+      </dl></details>
+    </li>
+    <li>
+      <a href="models/fee/"><img class="bimg" src="assets/img/thumb/fee.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">14</span><span class="bt">Transfer-fee model</span><span class="bd">What a club will actually pay, tested out of time</span><span class="bw">XGBoost, out-of-time validation</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>The market publishes what a player is worth. A recruitment department needs to know what he will cost, which is a different and harder question.</dd></div>
+        <div><dt>Data</dt><dd>64,178 real transfers since 2014, each with the fee paid, the player&#x27;s valuation at the time, his age, his last two seasons and who was buying.</dd></div>
+        <div><dt>Method</dt><dd>A gradient-boosted model trained only on transfers before January 2024 and scored on the 4,526 that came after, because fees inflate and a shuffled split would let it peek at the future. Benchmarked against the market&#x27;s own published valuation.</dd></div>
+        <div><dt>Result</dt><dd>57.4% of unseen deals priced within half the real fee against 51.0% for the market &mdash; with the edge honestly located in the mid-market, and a page that says where the model is worse.</dd></div>
+      </dl></details>
+    </li>
+    <li>
+      <a href="models/scouting/"><img class="bimg" src="assets/img/thumb/scouting.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">15</span><span class="bt">Scouting data layer</span><span class="bd">Six sources, 15,733 players, three confidence tiers</span><span class="bw">Record linkage, empirical Bayes</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>Detailed match data covers Europe&#x27;s big five. A database that quietly rates a Bolivian midfielder on the same scale as Rodri, without saying where the number came from, is worse than one that admits the gap.</dd></div>
+        <div><dt>Data</dt><dd>Six public datasets joined on one row per player: game ratings, three seasons of match statistics, a league map, a valuation dump, 1.1m transfers and 1.88m appearance rows.</dd></div>
+        <div><dt>Method</dt><dd>Where match data exists, each attribute is re-estimated as a percentile against positional peers and blended over the prior by minutes, so 200 minutes barely moves it and a full season decides it. League strength is derived from the data and shrunk toward the global median.</dd></div>
+        <div><dt>Result</dt><dd>Every player carries verified, partial or baseline, and the one impossible thing &mdash; a club from 2025 paired with a league from 2023 &mdash; is now either corrected or marked unknown rather than asserted.</dd></div>
+      </dl></details>
+    </li>
+    <li>
+      <a href="models/search/"><img class="bimg" src="assets/img/thumb/search.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">16</span><span class="bt">Wikipedia search engine</span><span class="bd">An inverted index over every English article</span><span class="bw">BM25, PageRank, GCP, Flask</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>You cannot hold the English Wikipedia in memory, and you cannot read it from disk for every query.</dd></div>
+        <div><dt>Data</dt><dd>The full English Wikipedia corpus, indexed offline into cloud storage rather than queried live.</dd></div>
+        <div><dt>Method</dt><dd>An inverted index packed six bytes per entry &mdash; four for the document id, two for the term frequency &mdash; so any posting is reached by seeking to a byte offset instead of scanning. Ranking blends BM25 on the body with title match and PageRank, 50/40/10.</dd></div>
+        <div><dt>Result</dt><dd>Top-100 results over HTTP in the time it takes to read a few posting lists. Built with Orian Rashti for an Information Retrieval course.</dd></div>
+      </dl></details>
+    </li>
+    <li>
+      <a href="models/bricks/"><img class="bimg" src="assets/img/thumb/bricks.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">17</span><span class="bt">LEGO market pricing</span><span class="bd">Three marketplaces scraped into one confidence-tiered price</span><span class="bw">Selenium, SQLite, Streamlit</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>A marketplace tells you what sellers are asking. That is not a price, it is a wish &mdash; and most price tools quietly average asking prices with completed sales.</dd></div>
+        <div><dt>Data</dt><dd>Live listings and completed sales from BrickLink, eBay and BrickOwl, cached locally and stored in SQLite so the pricing logic can be re-run over months of history without re-scraping.</dd></div>
+        <div><dt>Method</dt><dd>Wording and price-floor filters drop the listings that are not really the item, then sales are weighted over asking prices by how many of each exist. The asking side is anchored to the cheapest 35%, because the expensive tail never sells.</dd></div>
+        <div><dt>Result</dt><dd>Every valuation carries the tier it was computed under, plus part-out values and underpriced listings. None of the thresholds are back-tested, and the page says so.</dd></div>
       </dl></details>
     </li>
   </ol>
