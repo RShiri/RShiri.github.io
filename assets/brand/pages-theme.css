@@ -243,3 +243,146 @@ html.rs-explainer[data-site-style] .eyebrow { display: block; line-height: 1.7; 
 html.rs-explainer[data-site-style] .eyebrow::before { display: inline-block; margin-inline-end: 10px; vertical-align: -3px; }
 html.rs-explainer[data-site-style="c"] .eyebrow::before { vertical-align: 0; }
 html.rs-explainer[data-site-style] .eyebrow .stage-no { display: inline-block; margin-inline-end: 10px; line-height: 1.3; }
+
+/* =========================================================================
+   3. Model write-ups: models/fee, models/scouting, models/search,
+      models/bricks. They already carry a clean token set in model-base.css,
+      so mapping is a matter of pointing those tokens at the --rs-* ones.
+      Opt in with <html class="rs-page rs-doc">.
+   ========================================================================= */
+html.rs-doc[data-site-style] {
+  --bg: var(--rs-bg);
+  --well: var(--rs-bg-soft);
+  --plate: var(--rs-panel);
+  --plate-2: var(--rs-panel-2);
+  --line: var(--rs-line);
+  --line-strong: var(--rs-line-strong);
+  --text: var(--rs-ink);
+  --muted: var(--rs-body);
+  --muted-2: var(--rs-muted);
+  --accent: var(--rs-accent);
+  --accent-ink: var(--rs-accent-ink);
+  --accent-soft: var(--rs-accent-soft);
+  --font-display: var(--rs-display);
+  --font-body: var(--rs-text);
+  --r-sm: 0px; --r-md: 0px; --r-lg: 0px;
+  --shadow: none; --shadow-sm: none;
+  --ink: var(--rs-bg);
+  --body: var(--rs-body);
+  --bg-soft: var(--rs-panel);
+  --surface: var(--rs-panel);
+}
+html.rs-doc[data-site-style="c"] {
+  --accent-2: #ff3df2; --accent-dim: #2fb3c2;
+  --grad: linear-gradient(120deg, #4df0ff, #8ad8ff);
+  --brand-red: #ff5d7a; --brand-red-soft: rgba(255, 93, 122, .12);
+  --info: #9fd8ff; --info-soft: rgba(159, 216, 255, .08);
+}
+html.rs-doc[data-site-style="a"] {
+  --accent-2: #d7ff3a; --accent-dim: #a6c62c;
+  --grad: repeating-linear-gradient(-55deg, #d7ff3a 0 5px, #96b328 5px 9px);
+  --brand-red: #ff2a4d; --brand-red-soft: rgba(255, 42, 77, .14);
+  --info: #9fd0ff; --info-soft: rgba(159, 208, 255, .08);
+}
+html.rs-doc[data-site-style] body { background: var(--rs-bg); color: var(--rs-body); }
+html.rs-doc[data-site-style="c"] body {
+  background: radial-gradient(80% 50% at 75% 0%, rgba(77, 240, 255, .07), transparent 70%) no-repeat, var(--rs-bg);
+}
+html.rs-doc[data-site-style="a"] body {
+  background: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 14px), var(--rs-bg);
+}
+/* the display voice differs between the looks: HUD is upright caps, Matchday italic */
+html.rs-doc[data-site-style] :is(h1, h2, h3, h4):not(.rs-about *) { text-transform: uppercase; color: var(--rs-ink); }
+html.rs-doc[data-site-style="c"] :is(h1, h2, h3, h4):not(.rs-about *) { font-weight: 700; letter-spacing: -.005em; }
+html.rs-doc[data-site-style="a"] :is(h1, h2, h3, h4):not(.rs-about *) { font-weight: 800; font-style: italic; letter-spacing: -.005em; }
+html.rs-doc[data-site-style] .doc-top h1 em { font-style: inherit; color: var(--rs-accent);
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+/* square everything off, then give each look its own cut */
+html.rs-doc[data-site-style] :is(.sp, .defs, .why, .caveat, .sib, .split-bar, .band .track, .band .fill, .feat .track, .feat .fill) { border-radius: 0; }
+html.rs-doc[data-site-style="a"] :is(.sp, .defs, .sib) { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+/* the HUD marks a plate with a corner bracket instead */
+html.rs-doc[data-site-style="c"] :is(.sp, .defs) { position: relative; }
+html.rs-doc[data-site-style="c"] :is(.sp, .defs)::after { content: ""; position: absolute; top: -7px; right: -1px;
+  width: 16px; height: 16px; border-top: 2px solid var(--rs-accent); border-right: 2px solid var(--rs-accent); }
+html.rs-doc[data-site-style] .sp b, html.rs-doc[data-site-style] .defs > b,
+html.rs-doc[data-site-style] .siblings > b { font-family: var(--rs-display); letter-spacing: .18em; }
+html.rs-doc[data-site-style] .sp .big { font-family: var(--rs-display); }
+html.rs-doc[data-site-style="a"] .sp .big { font-style: italic; }
+
+/* =========================================================================
+   4. Touchline (marquee-clone): landing page and the scouting workspace.
+      Opt in with <html class="rs-page rs-touchline">.
+   ========================================================================= */
+html.rs-touchline[data-site-style] {
+  --bg: var(--rs-bg);
+  --bg-2: var(--rs-bg-soft);
+  --panel: var(--rs-panel);
+  --panel-2: var(--rs-panel-2);
+  --line: var(--rs-line);
+  --ink: var(--rs-ink);
+  --body: var(--rs-body);
+  --muted: var(--rs-muted);
+  --green: var(--rs-accent);
+  --go: var(--rs-accent-ink);
+  --mono: var(--rs-display);
+  --r: 0px;
+}
+html.rs-touchline[data-site-style="c"] { --green-dim: #2fb3c2; --cyan: #9fd8ff; --amber: #ffc24d; --red: #ff5d7a;
+  --grad: linear-gradient(115deg, #4df0ff, #8ad8ff); --ghost: rgba(77, 240, 255, .12); }
+html.rs-touchline[data-site-style="a"] { --green-dim: #a6c62c; --cyan: #9fd0ff; --amber: #ffb020; --red: #ff2a4d;
+  --grad: repeating-linear-gradient(-55deg, #d7ff3a 0 5px, #96b328 5px 9px); --ghost: rgba(215, 255, 58, .12); }
+html.rs-touchline[data-site-style] body { font-family: var(--rs-text); background: var(--rs-bg); }
+html.rs-touchline[data-site-style="a"] body {
+  background: repeating-linear-gradient(-55deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 14px), var(--rs-bg);
+}
+html.rs-touchline[data-site-style] :is(h1, h2, h3, h4):not(.rs-about *) { font-family: var(--rs-display); text-transform: uppercase; }
+html.rs-touchline[data-site-style="c"] :is(h1, h2, h3, h4):not(.rs-about *) { font-weight: 700; font-style: normal; }
+html.rs-touchline[data-site-style="a"] :is(h1, h2, h3, h4):not(.rs-about *) { font-weight: 800; font-style: italic; }
+html.rs-touchline[data-site-style] :is(.btn, .chip, .card, .model, .pcard, .sig, .conf, .profile,
+  .demo-strip, .brand .mark, .querybar input, .dna select, .bar .track, .bar .fill,
+  .pf-attr .track, .pf-attr .fill, .pf-season, .why) { border-radius: 0; }
+html.rs-touchline[data-site-style="a"] :is(.btn, .chip, .conf, .sig .tag) {
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+html.rs-touchline[data-site-style="c"] :is(.card, .pcard, .profile) { position: relative; }
+html.rs-touchline[data-site-style="c"] :is(.card, .pcard, .profile)::after { content: ""; position: absolute; top: -7px; right: -1px;
+  width: 16px; height: 16px; border-top: 2px solid var(--rs-accent); border-right: 2px solid var(--rs-accent); }
+html.rs-touchline[data-site-style] .ribbon { background: var(--rs-panel); color: var(--rs-muted);
+  border-bottom: 1px solid var(--rs-line); }
+html.rs-touchline[data-site-style] .ribbon a { color: var(--rs-accent); }
+
+/* =========================================================================
+   5. The league hub (leagues/). It already speaks the Matchday tokens, so
+      only the HUD needs a remap. Opt in with <html class="rs-page rs-hub">.
+   ========================================================================= */
+html.rs-hub[data-site-style] {
+  --bg: var(--rs-bg);
+  --well: var(--rs-bg-soft);
+  --plate: var(--rs-panel);
+  --plate-2: var(--rs-panel-2);
+  --line: var(--rs-line);
+  --line-strong: var(--rs-line-strong);
+  --text: var(--rs-ink);
+  --muted: var(--rs-body);
+  --muted-2: var(--rs-muted);
+  --accent: var(--rs-accent);
+  --accent-ink: var(--rs-accent-ink);
+  --accent-soft: var(--rs-accent-soft);
+  --font-display: var(--rs-display);
+  --font-body: var(--rs-text);
+}
+html.rs-hub[data-site-style="c"] { --accent-dim: #2fb3c2; --brand-red: #ff5d7a; --info: #9fd8ff; }
+html.rs-hub[data-site-style="a"] { --accent-dim: #96b328; --brand-red: #ff2a4d; --info: #9fd0ff; }
+html.rs-hub[data-site-style] body { background: var(--rs-bg); color: var(--rs-body); font-family: var(--rs-text); }
+html.rs-hub[data-site-style="c"] body {
+  background: radial-gradient(80% 50% at 75% 0%, rgba(77, 240, 255, .07), transparent 70%) no-repeat, var(--rs-bg); }
+html.rs-hub[data-site-style] :is(h1, h2, h3, h4):not(.rs-about *) { font-family: var(--rs-display); text-transform: uppercase; }
+html.rs-hub[data-site-style="c"] :is(h1, h2, h3, h4):not(.rs-about *) { font-style: normal; font-weight: 700; }
+html.rs-hub[data-site-style="a"] :is(h1, h2, h3, h4):not(.rs-about *) { font-style: italic; font-weight: 800; }
+html.rs-hub[data-site-style="c"] :is(.comp, .step, .sib) { clip-path: none; position: relative; }
+html.rs-hub[data-site-style="c"] :is(.comp, .step, .sib)::after { content: ""; position: absolute; top: -7px; right: -1px;
+  width: 16px; height: 16px; border-top: 2px solid var(--rs-accent); border-right: 2px solid var(--rs-accent); }
+/* A hatched fill is right behind a bar and wrong behind button text, so the
+   solid accent carries the actions in both looks. */
+html.rs-touchline[data-site-style] :is(.btn--go, .brand .mark) {
+  background: var(--rs-accent); color: var(--rs-accent-ink); box-shadow: none; }
+html.rs-touchline[data-site-style] .btn--go:hover { filter: brightness(1.12); }
