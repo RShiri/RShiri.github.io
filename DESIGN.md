@@ -176,7 +176,7 @@ A cool, near-monochrome graphite scale with one periwinkle signal; every hue bey
 
 ### Data encoding (chart panels only)
 - **Pitch** (`pitch`): the ground of every chart surface, identical in both themes so pale data lines stay legible.
-- Chart inks are encoding, not brand: shots and goals #5b7cff / #2f6bff, on-target #e9f0fb, team home #74acdf, team away #2fbf71, won #34d399, failed / shot line #ff6b81, carry #ffd166, save #ffb020, xG readout #7cf3d0, F1 team colours from data. The chart tooltip is a fixed dark card (#0a0e18) in both themes.
+- Chart inks are encoding, not brand: shots and goals #5b7cff / #2f6bff, on-target #e9f0fb, team home #74acdf, team away #2fbf71, won #34d399, failed / shot line #ff6b81, carry #ffd166, save #ffb020, xG readout #7cf3d0. Player comparison: player A in the accent, player B #ff8fa3. The chart tooltip is a fixed dark card (#0a0e18) in both themes.
 
 ### Named Rules
 **The One Signal Rule.** The signal colour marks interactivity or state (link, focus, pressed, slider) and nothing else. A primary action is ink on ground.
@@ -213,7 +213,7 @@ Selected work uses one full-width feature card (screenshot 1.45fr, text 1fr) fol
 
 Secondary builds are a hairline-ruled list (title, description, tags, arrow) rather than cards. About is a 1.25fr / 1fr split with 64px gap. Chart panels inset their content 22px.
 
-Breakpoints: at 960px the hero, feature card and about collapse to one column and the portrait card becomes a horizontal 140px-image fact card; at 680px the grid goes single column, the nav becomes a dropdown sheet, contact buttons go full width, and wide charts render at a legible minimum width (920px F1, 720px win-prob) inside a horizontal scroller with a 48px faded edge.
+Breakpoints: at 960px the hero, feature card and about collapse to one column and the portrait card becomes a horizontal 140px-image fact card; at 680px the grid goes single column, the nav becomes a dropdown sheet, contact buttons go full width, and wide charts render at a legible minimum width (720px win-prob) inside a horizontal scroller with a 48px faded edge.
 
 ## Elevation & Depth
 
