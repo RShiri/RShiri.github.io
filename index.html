@@ -127,7 +127,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
     </div>
     <a class="proj proj--wide" href="xg-model/" target="_blank" rel="noopener">
       <img src="assets/img/xg-model.png" alt="" loading="lazy" />
-      <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on 14,000 shots from a season it never saw.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
+      <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
     </a>
   </div>
 </section>
@@ -333,7 +333,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Problem</dt><dd>Public xG numbers are black boxes. I wanted a model I built myself and can explain line by line.</dd></div>
         <div><dt>Data</dt><dd>77,627 real shots with 23 features each, and 2.4 million passes with 19 features for xA.</dd></div>
         <div><dt>Method</dt><dd>Three blended models: a transparent logistic score, a gradient-boosted model forced to respect distance and angle, and a light nudge toward public xG shapes. Then calibration against real goals and a small per-competition adjustment. xA is two stages: will a shot follow this pass, and how good would it be.</dd></div>
-        <div><dt>Result</dt><dd>Every xG and xA number on this site and in RSoccer. On 14,000 shots from 2026-27, a season it never saw, it predicted 1,512 goals; 1,492 were scored.</dd></div>
+        <div><dt>Result</dt><dd>Every xG and xA number on this site and in RSoccer. On 14,955 shots from 2026-27, a season it never saw, it predicted 1,618 goals; 1,590 were scored.</dd></div>
       </dl></details>
     </li>
     <li>

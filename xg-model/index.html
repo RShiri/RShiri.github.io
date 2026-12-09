@@ -570,8 +570,8 @@ details.fold>.fold-body{ padding:0 20px 20px; }
     <h2 style="font-size:34px;">Does it hold up on new matches?</h2>
     <p style="margin-top:18px; font-size:15.5px; color:var(--paper-dim); line-height:1.65;">
       The model was trained on 7 July 2026. Every shot below is from the 2026&ndash;27 season, which it never saw:
-      <b style="color:var(--paper)">14,000 shots</b> in La Liga, the Premier League, the Champions League and Serie A.
-      It predicted <b style="color:var(--paper)">1,512</b> goals; <b style="color:var(--paper)">1,492</b> were scored.
+      <b style="color:var(--paper)">14,955 shots</b> in La Liga, the Premier League, the Champions League and Serie A.
+      It predicted <b style="color:var(--paper)">1,618</b> goals; <b style="color:var(--paper)">1,590</b> were scored.
       Shots are grouped by their xG, and each dot shows how often that group really went in.
     </p>
     <div class="chart-wrap">
@@ -579,16 +579,16 @@ details.fold>.fold-body{ padding:0 20px 20px; }
       <p class="chart-caption">Dot = one group of shots, sized by how many there are; the bar is its 95% range.
         Dots on the dashed diagonal mean the predicted chance and the real rate agree. Brier score
         <b style="color:var(--paper)">0.074</b>, against <b style="color:var(--paper)">0.095</b> for a guess of the average rate on every shot.
-        Champions League matches saved from FotMob alone are left out (988 shots): their shot positions had a
-        coordinate bug, now fixed.</p>
+        One Champions League match (Fenerbahçe v Slavia Prague, 30 shots) is left out: it only has FotMob's data so far,
+        so its xG is FotMob's, not this model's.</p>
       <table class="cal-table" id="holdout-table">
         <thead><tr><th>Competition</th><th>Shots</th><th>xG</th><th>Goals</th></tr></thead>
         <tbody>
           <tr><td>La Liga</td><td>4,130</td><td>430.1</td><td>446</td></tr>
           <tr><td>Premier League</td><td>3,859</td><td>413.6</td><td>370</td></tr>
-          <tr><td>Champions League</td><td>1,926</td><td>231.6</td><td>259</td></tr>
+          <tr><td>Champions League</td><td>2,881</td><td>338.2</td><td>357</td></tr>
           <tr><td>Serie A</td><td>4,085</td><td>436.3</td><td>417</td></tr>
-          <tr class="tot"><td>All</td><td>14,000</td><td>1,511.6</td><td>1,492</td></tr>
+          <tr class="tot"><td>All</td><td>14,955</td><td>1,618.2</td><td>1,590</td></tr>
         </tbody>
       </table>
     </div>
@@ -1149,8 +1149,8 @@ details.fold>.fold-body{ padding:0 20px 20px; }
   (function(){
     var svg = document.getElementById('holdout-chart');
     if(!svg) return;
-    /* [mean predicted xG, real goal rate, 95% low, 95% high, shots] per bin, 14,000 shots, 2026-27 */
-    var BINS = [[0.0277,0.03,0.0256,0.0343,5907],[0.0564,0.0582,0.0507,0.0657,3712],[0.0906,0.0859,0.0722,0.0996,1607],[0.1545,0.1387,0.1067,0.1707,447],[0.2343,0.2231,0.1909,0.2553,641],[0.365,0.3615,0.3334,0.3895,1126],[0.5275,0.5,0.4438,0.5562,304],[0.7906,0.7695,0.7179,0.8211,256]];
+    /* [mean predicted xG, real goal rate, 95% low, 95% high, shots] per bin, 14,955 shots, 2026-27 */
+    var BINS = [[0.0279,0.0304,0.0261,0.0346,6292],[0.0563,0.0571,0.0498,0.0643,3961],[0.0902,0.0839,0.0709,0.0969,1740],[0.1543,0.1382,0.1065,0.1698,456],[0.2339,0.2222,0.1911,0.2534,684],[0.3645,0.3592,0.3323,0.3861,1225],[0.5268,0.5031,0.4488,0.5573,326],[0.7907,0.7675,0.7172,0.8178,271]];
     var W=560,H=320,PAD=48;
     function X(v){ return PAD + v*(W-2*PAD); }
     function Y(v){ return H-PAD - v*(H-2*PAD); }
