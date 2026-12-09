@@ -814,7 +814,8 @@
     langBtn.setAttribute("lang", he ? "en" : "he");
     langBtn.setAttribute("aria-label", he ? "Switch to English" : "Switch to Hebrew");
   }
-  if (langBtn && window.RSBrand) {
+  if (langBtn && window.RSBrand && RSBrand.langUI === false) langBtn.hidden = true;
+  else if (langBtn && window.RSBrand) {
     langBtn.addEventListener("click", function () { RSBrand.setLang(RSBrand.lang() === "he" ? "en" : "he"); syncLangBtn(); });
     syncLangBtn();
   }
