@@ -187,6 +187,7 @@ Object.assign(window.RS_I18N, {
   "Blind critic": "מבקר עיוור",
   "AI agent": "סוכן AI",
   "An AI agent that designs LEGO models, checked by my own geometry engine.": "סוכן AI שמתכנן דגמי לגו, ומנוע גאומטריה שכתבתי בודק אותו.",
+  "An AI agent that designs LEGO models, checked by my own geometry engine. Live demo with real recorded builds.": "סוכן AI שמתכנן דגמי לגו, ומנוע גאומטריה שכתבתי בודק אותו. דמו חי עם בניות אמיתיות שהוקלטו.",
   "Python · Claude API · NumPy": "Python · Claude API · NumPy",
   "The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.":
     "המודל שמאחורי כל מספר xG כאן: 77,627 בעיטות אמיתיות ו־2.4 מיליון מסירות, מוסבר שלב אחר שלב עם מחשבון חי, ונבדק על כמעט 15,000 בעיטות מעונה שלא ראה.",
