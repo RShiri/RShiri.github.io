@@ -121,10 +121,10 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       <img src="assets/img/rsoccer.png" alt="" loading="lazy" />
       <span class="meta"><span class="tag">4 competitions</span><span class="pt">RSoccer<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">La Liga, Premier League, Champions League and Serie A in one site.</span><span class="stack">Python · xG model · Scheduled pipeline</span></span>
     </a>
-    <div class="proj proj--text">
-      <ol class="amb-flow" aria-hidden="true"><li>Grill Me</li><li>Brief</li><li>Build</li><li>Engine checks</li><li>Repair ×3</li><li>Blind critic</li></ol>
-      <span class="meta"><span class="tag">AI agent</span><span class="pt">AMB</span><span class="pd">An AI agent that designs LEGO models, checked by my own geometry engine.</span><span class="stack">Python · Claude API · NumPy</span></span>
-    </div>
+    <a class="proj" href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener">
+      <img src="assets/img/amb.png" alt="" loading="lazy" />
+      <span class="meta"><span class="tag">AI agent</span><span class="pt">AMB<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">An AI agent that designs LEGO models, checked by my own geometry engine. Live demo with real recorded builds.</span><span class="stack">Python · Claude API · NumPy</span></span>
+    </a>
     <a class="proj proj--wide" href="xg-model/" target="_blank" rel="noopener">
       <img src="assets/img/xg-model.png" alt="" loading="lazy" />
       <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
@@ -337,7 +337,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </dl></details>
     </li>
     <li>
-      <div class="brow"><span class="bimg bimg--text" aria-hidden="true">AI</span><span class="n">04</span><span class="bt">AMB</span><span class="bd">AI agent that designs LEGO models</span><span class="bw">Python, Claude API, NumPy</span><span></span></div>
+      <a href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/amb.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">04</span><span class="bt">AMB</span><span class="bd">AI agent that designs LEGO models</span><span class="bw">Python, Claude API, NumPy</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Language models can describe a LEGO model, but they cannot be trusted to design one that actually holds together.</dd></div>
         <div><dt>Data</dt><dd>The LDraw parts library: real part geometry, studs, clips, pins and axles, colours and prices.</dd></div>
@@ -414,6 +414,6 @@ document.documentElement.setAttribute("data-style",v);})();</script>
 </footer>
 
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="main.js?v=24" defer></script>
+<script src="main.js?v=25" defer></script>
 </body>
 </html>
