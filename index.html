@@ -114,19 +114,19 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   <div class="sh"><h2>Featured work</h2><a class="more" href="#builds">All builds<svg class="ic"><use href="#i-arrow"/></svg></a></div>
   <div class="grid">
     <a class="proj proj--xl" href="scout-finder/" target="_blank" rel="noopener">
-      <img src="assets/img/scout-finder.png" alt="" loading="lazy" />
+      <img src="assets/img/scout-finder.png?v=2" alt="" loading="lazy" />
       <span class="meta"><span class="tag">Recruitment</span><span class="pt">Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">Pick a player and see where he ranks in his position across 12 leagues, who plays like him somewhere cheaper, and a scouting note written only from the numbers. Back-tested against 1,469 real transfers.</span><span class="stack">Python · Pandas · FotMob data</span></span>
     </a>
     <a class="proj" href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener">
-      <img src="assets/img/rsoccer.png" alt="" loading="lazy" />
+      <img src="assets/img/rsoccer.png?v=2" alt="" loading="lazy" />
       <span class="meta"><span class="tag">4 competitions</span><span class="pt">RSoccer<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">La Liga, Premier League, Champions League and Serie A in one site.</span><span class="stack">Python · xG model · Scheduled pipeline</span></span>
     </a>
-    <div class="proj proj--text">
-      <ol class="amb-flow" aria-hidden="true"><li>Grill Me</li><li>Brief</li><li>Build</li><li>Engine checks</li><li>Repair ×3</li><li>Blind critic</li></ol>
-      <span class="meta"><span class="tag">AI agent</span><span class="pt">AMB</span><span class="pd">An AI agent that designs LEGO models, checked by my own geometry engine.</span><span class="stack">Python · Claude API · NumPy</span></span>
-    </div>
+    <a class="proj" href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener">
+      <img src="assets/img/amb.png?v=2" alt="" loading="lazy" />
+      <span class="meta"><span class="tag">AI agent</span><span class="pt">AMB<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">An AI agent that designs LEGO models, checked by my own geometry engine. Live demo with real recorded builds.</span><span class="stack">Python · Claude API · NumPy</span></span>
+    </a>
     <a class="proj proj--wide" href="xg-model/" target="_blank" rel="noopener">
-      <img src="assets/img/xg-model.png" alt="" loading="lazy" />
+      <img src="assets/img/xg-model.png?v=2" alt="" loading="lazy" />
       <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
     </a>
   </div>
@@ -310,7 +310,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   <p class="sect-sub" data-he-html="כל הפרויקטים שבעמוד. פתחו <b>איך בניתי את זה</b> בכל שורה כדי לראות את הבעיה, הנתונים, השיטה והתוצאה.">Every project on this page. Open <b>How I built it</b> on any row for the problem, the data, the method and the result.</p>
   <ol class="table builds">
     <li>
-      <a href="scout-finder/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/scout-finder.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">01</span><span class="bt">Scout Finder</span><span class="bd">Percentiles and look-alikes for 3,880 players in 12 leagues</span><span class="bw">Python, Pandas</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="scout-finder/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/scout-finder.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">01</span><span class="bt">Scout Finder</span><span class="bd">Percentiles and look-alikes for 3,880 players in 12 leagues</span><span class="bw">Python, Pandas</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Recruitment starts with a question like "who plays like this, somewhere cheaper?". After FBref lost its advanced stats in 2026 there was no free tool to answer it across leagues.</dd></div>
         <div><dt>Data</dt><dd>Per-match player stats from FotMob for three seasons in twelve leagues: the big five, Portugal, the Netherlands, Belgium, the Championship, Brazil, Argentina and Israel. 3,880 players in 2025-26.</dd></div>
@@ -319,7 +319,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </dl></details>
     </li>
     <li>
-      <a href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/rsoccer.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">02</span><span class="bt">RSoccer</span><span class="bd">La Liga, Premier League, Champions League and Serie A in one site</span><span class="bw">Python, xG model, Poisson</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/rsoccer.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">02</span><span class="bt">RSoccer</span><span class="bd">La Liga, Premier League, Champions League and Serie A in one site</span><span class="bw">Python, xG model, Poisson</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>League tables say who won, not who created the better chances, how a team plays, or where the season is heading. And one site per competition does not scale.</dd></div>
         <div><dt>Data</dt><dd>More than 4,000 matches and 100,000 shots from 2022-23 to today. Two sources, WhoScored events and FotMob, merged into one schema per match; where they disagree, fixed rules decide (the score comes from WhoScored, which caught FotMob reporting real results as 0-0).</dd></div>
@@ -328,7 +328,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </dl></details>
     </li>
     <li>
-      <a href="xg-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/xg-model.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">03</span><span class="bt">xG model</span><span class="bd">What every shot on this site is worth</span><span class="bw">Scikit-learn, LightGBM</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="xg-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/xg-model.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">03</span><span class="bt">xG model</span><span class="bd">What every shot on this site is worth</span><span class="bw">Scikit-learn, LightGBM</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Public xG numbers are black boxes. I wanted a model I built myself and can explain line by line.</dd></div>
         <div><dt>Data</dt><dd>77,627 real shots with 23 features each, and 2.4 million passes with 19 features for xA.</dd></div>
@@ -337,7 +337,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </dl></details>
     </li>
     <li>
-      <div class="brow"><span class="bimg bimg--text" aria-hidden="true">AI</span><span class="n">04</span><span class="bt">AMB</span><span class="bd">AI agent that designs LEGO models</span><span class="bw">Python, Claude API, NumPy</span><span></span></div>
+      <a href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/amb.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">04</span><span class="bt">AMB</span><span class="bd">AI agent that designs LEGO models</span><span class="bw">Python, Claude API, NumPy</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Language models can describe a LEGO model, but they cannot be trusted to design one that actually holds together.</dd></div>
         <div><dt>Data</dt><dd>The LDraw parts library: real part geometry, studs, clips, pins and axles, colours and prices.</dd></div>
@@ -346,7 +346,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </dl></details>
     </li>
     <li>
-      <a href="https://rshiri.github.io/XWORLDCUPTWIT/wc2026_dashboard/index.html" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/wc2026.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">05</span><span class="bt">World Cup 2026</span><span class="bd">Tournament hub and event pipeline</span><span class="bw">Python, MongoDB</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="https://rshiri.github.io/XWORLDCUPTWIT/wc2026_dashboard/index.html" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/wc2026.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">05</span><span class="bt">World Cup 2026</span><span class="bd">Tournament hub and event pipeline</span><span class="bw">Python, MongoDB</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Cover a whole World Cup as it happens: every match, every shot, every goal build-up.</dd></div>
         <div><dt>Data</dt><dd>All 104 matches of the 2026 tournament as event data, plus the 2018 and 2022 editions, stored in MongoDB.</dd></div>
@@ -355,7 +355,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </dl></details>
     </li>
     <li>
-      <a href="winprob-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/winprob-model.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">06</span><span class="bt">Win-probability model</span><span class="bd">Who is winning, minute by minute</span><span class="bw">Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="winprob-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/winprob-model.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">06</span><span class="bt">Win-probability model</span><span class="bd">Who is winning, minute by minute</span><span class="bw">Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Show who is winning a match in probability terms, minute by minute, from data I collected myself.</dd></div>
         <div><dt>Data</dt><dd>3,272 matches and 82,310 shots: four seasons of the EPL and La Liga plus the 2018, 2022 and 2026 World Cups.</dd></div>
@@ -364,7 +364,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </dl></details>
     </li>
     <li>
-      <a href="https://rshiri.github.io/nba-dashboard/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/nba.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">07</span><span class="bt">NBA analytics</span><span class="bd">Every Israeli player in the NBA, updated daily</span><span class="bw">Python, Plotly.js</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="https://rshiri.github.io/nba-dashboard/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/nba.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">07</span><span class="bt">NBA analytics</span><span class="bd">Every Israeli player in the NBA, updated daily</span><span class="bw">Python, Plotly.js</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>See how a player is really doing this season, beyond the box score.</dd></div>
         <div><dt>Data</dt><dd>The official NBA stats API (via nba_api): game logs, career and advanced stats, every shot location, refreshed daily by a GitHub Action.</dd></div>
@@ -414,6 +414,6 @@ document.documentElement.setAttribute("data-style",v);})();</script>
 </footer>
 
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="main.js?v=24" defer></script>
+<script src="main.js?v=25" defer></script>
 </body>
 </html>
