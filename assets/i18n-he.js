@@ -188,8 +188,8 @@ Object.assign(window.RS_I18N, {
   "AI agent": "סוכן AI",
   "An AI agent that designs LEGO models, checked by my own geometry engine.": "סוכן AI שמתכנן דגמי לגו, ומנוע גאומטריה שכתבתי בודק אותו.",
   "Python · Claude API · NumPy": "Python · Claude API · NumPy",
-  "The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on 14,000 shots from a season it never saw.":
-    "המודל שמאחורי כל מספר xG כאן: 77,627 בעיטות אמיתיות ו־2.4 מיליון מסירות, מוסבר שלב אחר שלב עם מחשבון חי, ונבדק על 14,000 בעיטות מעונה שלא ראה.",
+  "The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.":
+    "המודל שמאחורי כל מספר xG כאן: 77,627 בעיטות אמיתיות ו־2.4 מיליון מסירות, מוסבר שלב אחר שלב עם מחשבון חי, ונבדק על כמעט 15,000 בעיטות מעונה שלא ראה.",
   "Scikit-learn · LightGBM · Calibration": "Scikit-learn · LightGBM · כיול",
   "Player comparison · Scout Finder · 2025/26": "השוואת שחקנים · Scout Finder · 2025/26",
   "Open in Scout Finder": "לפתוח ב־Scout Finder",
@@ -215,8 +215,8 @@ Object.assign(window.RS_I18N, {
   "Tables, match centres, team pages with playing style, a 36-club comparison, player profiles with percentiles and a Poisson season projection, for all four competitions, updated without me touching it.":
     "טבלאות, מרכזי משחק, עמודי קבוצה עם סגנון משחק, השוואה של 36 מועדונים, פרופילי שחקנים עם אחוזונים ותחזית עונה בשיטת פואסון, לכל ארבעת המפעלים, מתעדכן בלי שאגע בו.",
   "Scikit-learn, LightGBM": "Scikit-learn, LightGBM",
-  "Every xG and xA number on this site and in RSoccer. On 14,000 shots from 2026-27, a season it never saw, it predicted 1,512 goals; 1,492 were scored.":
-    "כל מספר xG ו־xA באתר הזה וב־RSoccer. על 14,000 בעיטות מ־2026-27, עונה שלא ראה, הוא חזה 1,512 שערים; נכבשו 1,492.",
+  "Every xG and xA number on this site and in RSoccer. On 14,955 shots from 2026-27, a season it never saw, it predicted 1,618 goals; 1,590 were scored.":
+    "כל מספר xG ו־xA באתר הזה וב־RSoccer. על 14,955 בעיטות מ־2026-27, עונה שלא ראה, הוא חזה 1,618 שערים; נכבשו 1,590.",
   "AI agent that designs LEGO models": "סוכן AI שמתכנן דגמי לגו",
   "Python, Claude API, NumPy": "Python, Claude API, NumPy",
   "Language models can describe a LEGO model, but they cannot be trusted to design one that actually holds together.":
