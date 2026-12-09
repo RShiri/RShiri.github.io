@@ -80,3 +80,6 @@ body.rs-about-open { overflow: hidden; }
   .rs-bar__about, .rs-bar__lang, .rs-bar__style { padding: 6px 8px; }
   .rs-bar__end { gap: 6px; }
 }
+
+/* Hebrew switch parked (brand.js LANG_UI = false) */
+html[data-lang-ui="off"] .rs-bar__lang, html[data-lang-ui="off"] .lang-switch { display: none !important; }

@@ -206,6 +206,14 @@ svg.chart{ width:100%; height:auto; overflow:visible; }
 .chart-curve{ fill:none; stroke:var(--floodlight); stroke-width:2; }
 .chart-label{ font-family:var(--mono); font-size:10.5px; fill:var(--paper-faint); }
 .chart-caption{ margin-top:14px; font-size:13.5px; color:var(--paper-dim); line-height:1.5; }
+.cal-table{ width:100%; margin-top:18px; border-collapse:collapse; font-family:var(--mono); font-size:12.5px; }
+.cal-table th,.cal-table td{ padding:7px 10px; border-bottom:1px solid var(--line-soft); text-align:right; color:var(--paper-dim); }
+.cal-table th:first-child,.cal-table td:first-child{ text-align:left; }
+html[data-site-lang="he"] .cal-table{ direction:rtl; }
+html[data-site-lang="he"] .cal-table th,html[data-site-lang="he"] .cal-table td{ text-align:left; }
+html[data-site-lang="he"] .cal-table th:first-child,html[data-site-lang="he"] .cal-table td:first-child{ text-align:right; }
+.cal-table th{ color:var(--paper-faint); font-weight:500; text-transform:uppercase; letter-spacing:.06em; font-size:10.5px; }
+.cal-table tr.tot td{ color:var(--paper); border-bottom:0; }
 
 /* ------------------------------------------------------------- NUMLINE */
 .numline{
@@ -552,6 +560,37 @@ details.fold>.fold-body{ padding:0 20px 20px; }
         actual rate). Where the curve sits <i>above</i> the diagonal, the raw model was underselling
         those shots; <i>below</i> it, overselling them. Our example's raw 0.300 nudges to
         <b style="color:var(--paper)">0.307</b> here &mdash; already close to honest.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="calibration-check">
+  <div class="prose">
+    <div class="eyebrow">the receipts &mdash; a season the model never saw</div>
+    <h2 style="font-size:34px;">Does it hold up on new matches?</h2>
+    <p style="margin-top:18px; font-size:15.5px; color:var(--paper-dim); line-height:1.65;">
+      The model was trained on 7 July 2026. Every shot below is from the 2026&ndash;27 season, which it never saw:
+      <b style="color:var(--paper)">14,000 shots</b> in La Liga, the Premier League, the Champions League and Serie A.
+      It predicted <b style="color:var(--paper)">1,512</b> goals; <b style="color:var(--paper)">1,492</b> were scored.
+      Shots are grouped by their xG, and each dot shows how often that group really went in.
+    </p>
+    <div class="chart-wrap">
+      <svg class="chart" viewBox="0 0 560 320" id="holdout-chart" role="img" aria-label="Predicted xG against the real goal rate, 2026-27 season"></svg>
+      <p class="chart-caption">Dot = one group of shots, sized by how many there are; the bar is its 95% range.
+        Dots on the dashed diagonal mean the predicted chance and the real rate agree. Brier score
+        <b style="color:var(--paper)">0.074</b>, against <b style="color:var(--paper)">0.095</b> for a guess of the average rate on every shot.
+        Champions League matches saved from FotMob alone are left out (988 shots): their shot positions had a
+        coordinate bug, now fixed.</p>
+      <table class="cal-table" id="holdout-table">
+        <thead><tr><th>Competition</th><th>Shots</th><th>xG</th><th>Goals</th></tr></thead>
+        <tbody>
+          <tr><td>La Liga</td><td>4,130</td><td>430.1</td><td>446</td></tr>
+          <tr><td>Premier League</td><td>3,859</td><td>413.6</td><td>370</td></tr>
+          <tr><td>Champions League</td><td>1,926</td><td>231.6</td><td>259</td></tr>
+          <tr><td>Serie A</td><td>4,085</td><td>436.3</td><td>417</td></tr>
+          <tr class="tot"><td>All</td><td>14,000</td><td>1,511.6</td><td>1,492</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -1104,6 +1143,42 @@ details.fold>.fold-body{ padding:0 20px 20px; }
     html += '<text class="chart-label" x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">raw model probability</text>';
     html += '<text class="chart-label" x="12" y="'+(H/2)+'" text-anchor="middle" transform="rotate(-90 12 '+(H/2)+')">actual rate</text>';
     svg.innerHTML = html;
+  })();
+
+  /* ---------------------------------------------------------- hold-out check (2026-27) */
+  (function(){
+    var svg = document.getElementById('holdout-chart');
+    if(!svg) return;
+    /* [mean predicted xG, real goal rate, 95% low, 95% high, shots] per bin, 14,000 shots, 2026-27 */
+    var BINS = [[0.0277,0.03,0.0256,0.0343,5907],[0.0564,0.0582,0.0507,0.0657,3712],[0.0906,0.0859,0.0722,0.0996,1607],[0.1545,0.1387,0.1067,0.1707,447],[0.2343,0.2231,0.1909,0.2553,641],[0.365,0.3615,0.3334,0.3895,1126],[0.5275,0.5,0.4438,0.5562,304],[0.7906,0.7695,0.7179,0.8211,256]];
+    var W=560,H=320,PAD=48;
+    function X(v){ return PAD + v*(W-2*PAD); }
+    function Y(v){ return H-PAD - v*(H-2*PAD); }
+    function draw(){
+      var he = document.documentElement.getAttribute('data-site-lang') === 'he';
+      var L = function(en){ return he && window.RS_I18N && window.RS_I18N[en] ? window.RS_I18N[en] : en; };
+      var html = '';
+      for(var g=0; g<=5; g++){
+        var v = g/5;
+        html += '<line class="chart-grid" x1="'+X(v)+'" y1="'+PAD+'" x2="'+X(v)+'" y2="'+(H-PAD)+'"></line>';
+        html += '<line class="chart-grid" x1="'+PAD+'" y1="'+Y(v)+'" x2="'+(W-PAD)+'" y2="'+Y(v)+'"></line>';
+        html += '<text class="chart-label" x="'+X(v)+'" y="'+(H-PAD+16)+'" text-anchor="middle">'+v.toFixed(1)+'</text>';
+        html += '<text class="chart-label" x="'+(PAD-8)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+v.toFixed(1)+'</text>';
+      }
+      html += '<line class="chart-diag" x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(1)+'" y2="'+Y(1)+'"></line>';
+      BINS.forEach(function(b){
+        var x = X(b[0]), r = Math.max(3.5, Math.sqrt(b[4])/9);
+        html += '<line x1="'+x+'" y1="'+Y(b[2])+'" x2="'+x+'" y2="'+Y(b[3])+'" stroke="var(--floodlight)" stroke-width="1.5" opacity=".7"></line>';
+        html += '<circle cx="'+x+'" cy="'+Y(b[1])+'" r="'+r.toFixed(1)+'" fill="var(--floodlight)" fill-opacity=".85" stroke="var(--ink)" stroke-width="1.2"><title>'+
+          'xG '+b[0].toFixed(3)+' \u2192 '+(b[1]*100).toFixed(1)+'% ('+b[4].toLocaleString('en-US')+')</title></circle>';
+      });
+      html += '<text class="chart-label" x="'+(W/2)+'" y="'+(H-6)+'" text-anchor="middle">'+L('predicted xG')+'</text>';
+      html += '<text class="chart-label" x="10" y="'+(H/2)+'" text-anchor="middle" transform="rotate(-90 10 '+(H/2)+')">'+L('real goal rate')+'</text>';
+      html += '<text class="chart-label" x="'+X(0.62)+'" y="'+(Y(0.62)-10)+'" fill="var(--paper-dim)" text-anchor="end">'+L('perfect agreement')+'</text>';
+      svg.innerHTML = html;
+    }
+    draw();
+    new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:['data-site-lang']});
   })();
 
   /* ---------------------------------------------------------- interactive lab */
