@@ -203,6 +203,16 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
   .av.md { --s: 44px; } .h2h-head .nm { font-size: 17px; }
 }
 
+.fit-top { display: flex; gap: 18px; align-items: center; }
+.fit-score { font-family: var(--rs-display, inherit); line-height: 1; white-space: nowrap; }
+.fit-score b { font-size: 46px; color: var(--rs-accent, #5fe8c6); }
+.fit-score span { font-size: 18px; opacity: .6; }
+.fit-k { font-weight: 600; font-size: 16px; }
+.fit-why { margin: 14px 0 0; padding-left: 18px; line-height: 1.5; }
+.fit-why li { margin: 6px 0; }
+.fit-why li.pro::marker { color: var(--rs-accent, #5fe8c6); }
+.fit-why li.con::marker { color: #ff5a6e; }
+.fit-h { margin: 22px 0 8px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -243,6 +253,16 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
         <ul class="hits" id="hits2" role="listbox" hidden></ul>
       </div>
       <div class="panel" id="h2h"></div>
+    </section>
+
+    <section class="block" id="fitBlock" hidden>
+      <h2>Squad fit</h2>
+      <p class="muted small">How well this player suits a club's style, and whether he would improve its current starters. Club style comes from every event of the club's matches in <a href="../RSoccer/">RSoccer</a> (La Liga and Premier League); the score runs from 1 to 10 by where he ranks among every player at his position for that club (10 = the best fit of them all).</p>
+      <div class="filters"><label><span>Club</span><select id="fitClub"></select></label></div>
+      <div class="panel" id="fit"></div>
+      <h3 class="fit-h" id="fitListTitle"></h3>
+      <div class="filters" id="fitFilters"></div>
+      <div class="panel tablewrap" id="fitList"></div>
     </section>
 
     <section class="block">
@@ -312,6 +332,7 @@ window.RS_ABOUT = {
       { h: "League strength", p: "Each league's strength is the mean ClubElo rating of its clubs. Attacking volume (xG, shots, chances created and so on) is scaled by exp(β × Elo gap / 100) against the Premier League, so 0.5 xG per 90 in Belgium is not read as 0.5 in England. The switch on each profile shows the unadjusted ranking within the player's own league." },
       { h: "Similar players", p: "Cosine similarity of z-scored, league-adjusted per-90 rates within the same position. z-scoring compares a player's shape (more tackles than usual, fewer shots than usual), not raw volume. A metric a league does not publish counts as average. Each stat is pulled toward average by n / (n + k), n = 90s played, with k fitted per stat from how stable it is season to season, so a noisy stat from a few hundred minutes counts for less. Check: a player's own other season lands in his top 8 about 31% of the time, against about 2% by chance." },
       { h: "Overall score and profile", p: "Overall is the average of a player's percentiles on his position's metrics, ranked again 0-100 within the position. The profile label (creator, anchor, poacher and so on) is the family of metrics where his average percentile is highest. Open \"What the numbers mean\" under any player for every metric's definition." },
+      { h: "Squad fit", p: "For a La Liga or Premier League club: six style traits (possession, press, aerial, crossing, territory, transition) from RSoccer's event data, each a z-score against the club's league. Style match = the player's mean percentile on the stats behind each trait, weighted by how strongly the club shows it. Need = his overall score against the minutes-weighted overall of the club's current starters at his position. Fit = half each, ranked 1 to 10 among every player at that position. It is a heuristic: it is not yet back-tested against real transfers." },
       { h: "Tools", p: "Head to head compares two players metric by metric with a similarity score. The player map plots a position on any two metrics. The similar-players list filters by league, age and market value to find a replacement. Best value ranks players by how far their overall score sits above what their market value predicts. The shortlist is saved in your browser, and every player has a shareable link and a downloadable card." },
       { h: "Limits", p: "No free source publishes progressive passes or carries. Israel's league publishes no xG or xA. The league factor (β) is fitted on 765 players who changed leagues across three seasons, so it is an average: a single move can differ." }
     ]
@@ -797,7 +818,7 @@ window.RS_ABOUT = {
                          : "Percentile among " + grp(p.group, true) + " in the " + lg(p.league) + " only, unadjusted.")) + "</p>" +
       explainPanel(p, metrics) +
       '<div class="actions"><button class="btn' + (starredNow ? " on" : "") + '" data-act="star">' + t(starredNow ? "starred" : "star") + '</button><button class="btn" data-act="png">' + t("download") + '</button><button class="btn" data-act="link">' + t("copyLink") + "</button></div>";
-    renderRadar(); renderNote(); renderH2H(); renderSimilarFilters(); renderSimilar(); renderScatter();
+    renderRadar(); renderNote(); renderH2H(); renderFit(); renderSimilarFilters(); renderSimilar(); renderScatter();
   }
 
   function explainPanel(p, metrics) {
@@ -903,6 +924,105 @@ window.RS_ABOUT = {
     var sc = same ? "<b>" + Math.round(simScore(a, b) * 100) + "%</b><small>" + t("sim") + "</small>" : "";
     $("h2h").innerHTML = '<div class="h2h-head">' + side(a, "a") + '<div class="vs"><span>VS</span>' + sc + "</div>" + side(b, "b") + "</div>" + rows +
       (same ? "" : '<p class="muted small" style="margin:12px 0 0">' + t("otherGroup") + "</p>");
+  }
+
+  /* ------------------------------------------------------------ squad fit */
+  // Club style traits (pipeline/team_style.py, from RSoccer's team pages) against the player's
+  // percentiles on the stats that carry each trait, plus how he compares with the club's
+  // current starters at his position. 1-10 = rank among every player at that position.
+  var TS = null, fitCache = {};
+  var TRAIT = {
+    possession: { phrase: "keeps the ball", stat: function (v) { return "possession " + Math.round(v) + "%"; }, key: "poss", ms: ["pass_pct", "passes", "xg_buildup"] },
+    press: { phrase: "presses high", stat: function (v) { return "PPDA " + v.toFixed(1); }, key: "ppda", ms: ["tackles_padj", "interceptions_padj", "recoveries"] },
+    aerial: { phrase: "wins in the air", stat: function (v) { return Math.round(v) + "% of aerial duels won"; }, key: "aerial", ms: ["aerials_won", "aerial_pct"] },
+    crossing: { phrase: "crosses a lot", stat: function (v) { return v.toFixed(1) + " crosses per game"; }, key: "cross", ms: ["crosses_accurate"] },
+    territory: { phrase: "lives in the opponent's half", stat: function (v) { return "field tilt " + Math.round(v) + "%"; }, key: "tilt", ms: ["box_touches", "final_third_passes", "key_passes"] },
+    transition: { phrase: "scores on the break", stat: function (v) { return v.toFixed(2) + " fast-break goals per game"; }, key: "fastGF", ms: ["dribbles", "xg_chain"] }
+  };
+  var SLOTS = { GK: 1, CB: 2, FB: 2, DM: 1, CM: 2, AM: 1, W: 2, FW: 1 };
+  var clubs = function () { return TS && TS.seasons[season] ? TS.seasons[season] : null; };
+  function incumbents(club, g, except) {
+    return players.filter(function (q) { return q.team === club && q.group === g && q !== except && q.score != null; })
+      .sort(function (a, b) { return b.minutes - a.minutes; }).slice(0, SLOTS[g] || 1);
+  }
+  function fitRaw(p, club) {
+    var c = clubs()[club], parts = [], wsum = 0, ssum = 0;
+    Object.keys(TRAIT).forEach(function (k) {
+      var w = Math.max(c.traits[k] || 0, 0);
+      var xs = TRAIT[k].ms.map(function (m) { return p.pct[m]; }).filter(function (x) { return x != null; });
+      if (!xs.length) return;
+      var pc = xs.reduce(function (a, b) { return a + b; }, 0) / xs.length;
+      parts.push({ k: k, w: w, pct: pc, ms: TRAIT[k].ms.filter(function (m) { return p.pct[m] != null; }) });
+      if (w > 0) { wsum += w; ssum += w * pc; }
+    });
+    var style = wsum ? ssum / wsum : 50;
+    var inc = incumbents(club, p.group, p), mins = inc.reduce(function (a, q) { return a + q.minutes; }, 0);
+    var level = inc.length ? inc.reduce(function (a, q) { return a + q.score * q.minutes; }, 0) / mins : null;
+    var up = level == null ? 50 : 50 + ((p.score || 0) - level) / 2;
+    return { raw: 0.5 * style + 0.5 * up, style: style, level: level, inc: inc, parts: parts };
+  }
+  function fitPool(club, g) {
+    var key = season + "|" + club + "|" + g;
+    if (!fitCache[key]) {
+      fitCache[key] = players.filter(function (q) { return q.group === g && q.team !== club && q.score != null; })
+        .map(function (q) { return { p: q, r: fitRaw(q, club).raw }; })
+        .sort(function (a, b) { return a.r - b.r; });
+    }
+    return fitCache[key];
+  }
+  function fitScore(r, pool) {
+    var lo = 0, hi = pool.length;
+    while (lo < hi) { var mid = (lo + hi) >> 1; if (pool[mid].r < r) lo = mid + 1; else hi = mid; }
+    return (1 + 9 * Math.min(lo, pool.length - 1) / Math.max(1, pool.length - 1)).toFixed(1);
+  }
+  function ordRank(n) { var s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"; return n + s; }
+  function fitReasons(p, club, f) {
+    var c = clubs()[club], out = [];
+    var traits = f.parts.filter(function (x) { return x.w > 0; })
+      .sort(function (a, b) { return Math.abs(b.w * (b.pct - 50)) - Math.abs(a.w * (a.pct - 50)); }).slice(0, 2);
+    traits.forEach(function (x) {
+      var T_ = TRAIT[x.k], v = c.shown[T_.key], good = x.pct >= 50;
+      out.push({ good: good, html: esc(club) + " " + T_.phrase + " (" + (v != null ? T_.stat(v) + ", " : "") + ordRank(c.rank[x.k]) + " of " + c.n + " in " + esc(lg(c.league)) + "). " +
+        esc(p.name) + (good ? " is in the " : " is only in the ") + "<b>" + ordinal(Math.round(x.pct)) + "</b> for " + listJoin(x.ms.map(mShort)).toLowerCase() + "." });
+    });
+    if (f.level == null) out.push({ good: true, html: "No current " + esc(grp(p.group, true)) + " of " + esc(club) + " in the data to compare with." });
+    else {
+      var d = Math.round((p.score || 0) - f.level);
+      out.push({ good: d >= 0, html: "Current " + esc(grp(p.group, true)) + " at " + esc(club) + ": " + listJoin(f.inc.map(function (q) { return esc(q.name); })) +
+        " (overall " + Math.round(f.level) + "). " + esc(p.name) + ": <b>" + Math.round(p.score || 0) + "</b>, " + (d >= 0 ? "an upgrade of +" + d : -d + " below them") + "." });
+    }
+    return out;
+  }
+  function renderFit() {
+    var cl = clubs(), block = $("fitBlock");
+    if (!cl || !current || current.score == null) { block.hidden = true; return; }
+    block.hidden = false;
+    var sel = $("fitClub"), names = Object.keys(cl).sort();
+    var want = sel.value || (function () { try { return localStorage.getItem("sf-fit-club"); } catch (e) { return null; } })() || "Barcelona";
+    if (!cl[want]) want = cl.Barcelona ? "Barcelona" : names[0];
+    sel.innerHTML = ["ESP1", "ENG1"].map(function (code) {
+      return '<optgroup label="' + esc(lg(code)) + '">' + names.filter(function (n) { return cl[n].league === code; })
+        .map(function (n) { return '<option' + (n === want ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + "</optgroup>";
+    }).join("");
+    var p = current, f = fitRaw(p, want), pool = fitPool(want, p.group), sc = fitScore(f.raw, pool);
+    var own = p.team === want;
+    $("fit").innerHTML = '<div class="fit-top"><div class="fit-score"><b>' + sc + "</b><span>/10</span></div><div><div class=\"fit-k\">" +
+      (own ? esc(p.name) + " already plays for " + esc(want) + ". Scored as if he were new:" : "Fit for " + esc(want)) +
+      '</div><div class="muted small">Style match ' + Math.round(f.style) + "/100 · top " + Math.max(1, 100 - Math.round(100 * pool.filter(function (x) { return x.r < f.raw; }).length / pool.length)) + "% of " +
+      pool.length.toLocaleString("en-US") + " " + esc(grp(p.group, true)) + "</div></div></div><ul class=\"fit-why\">" +
+      fitReasons(p, want, f).map(function (r) { return '<li class="' + (r.good ? "pro" : "con") + '">' + r.html + "</li>"; }).join("") + "</ul>";
+    keepSelects($("fitFilters"), filterControls("q", true));
+    var fl = readFilters($("fitFilters"));
+    var top = pool.filter(function (x) { return passes(x.p, fl); }).slice(-10).reverse();
+    $("fitListTitle").textContent = "Best fits for " + want + " · " + grp(p.group, true);
+    $("fitList").innerHTML = "<table><thead><tr><th class=\"num\">Fit</th><th>" + t("player") + "</th><th>" + t("team") + "</th><th>" + t("league") + "</th>" +
+      (has.age ? '<th class="num">' + t("age") + "</th>" : "") + (has.value ? '<th class="num">' + t("value") + "</th>" : "") +
+      '<th class="num">' + t("minutes") + '</th><th class="num">Overall</th></tr></thead><tbody>' + top.map(function (x) {
+        var q = x.p;
+        return '<tr data-id="' + esc(q.id) + '"><td class="num score">' + fitScore(x.r, pool) + "</td><td>" + playerCell(q) + "</td><td>" + teamCell(q) + "</td><td>" + esc(lg(q.league)) + "</td>" +
+          (has.age ? '<td class="num">' + (q.age == null ? "–" : q.age) + "</td>" : "") + (has.value ? '<td class="num">' + money(q.value_eur) + "</td>" : "") +
+          '<td class="num">' + q.minutes.toLocaleString("en-US") + '</td><td class="num">' + Math.round(q.score) + "</td></tr>";
+      }).join("") + "</tbody></table>";
   }
 
   /* ------------------------------------------------------------ similar / replacement */
@@ -1204,6 +1324,9 @@ window.RS_ABOUT = {
       if (tr) { setCompare(tr.getAttribute("data-id")); $("h2hBlock").scrollIntoView({ behavior: "smooth", block: "start" }); }
     });
     $("simFilters").addEventListener("change", renderSimilar);
+    $("fitClub").addEventListener("change", function () { try { localStorage.setItem("sf-fit-club", $("fitClub").value); } catch (e) {} renderFit(); });
+    $("fitFilters").addEventListener("change", renderFit);
+    $("fitList").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr) open(tr.getAttribute("data-id"), null, true); });
     $("finder").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-open]"); if (tr) open(tr.getAttribute("data-open")); });
     $("fGroup").addEventListener("change", function () { fillMetrics(); renderFinder(); });
     $("fLeague").addEventListener("change", renderFinder);
@@ -1238,6 +1361,8 @@ window.RS_ABOUT = {
 
   lang = document.documentElement.getAttribute("data-site-lang") === "he" ? "he" : "en";
   renderStatic(); wire();
+  fetch("data/team_style.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (d) { TS = d; if (current) renderFit(); });
   // data/seasons.json lists the season files when there is more than one; without it, one season.
   fetch("data/seasons.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (s) {
     if (s && s.seasons && s.seasons.length) { seasons = s.seasons; season = DEFAULT_SEASON = s["default"] || s.seasons[0]; }
