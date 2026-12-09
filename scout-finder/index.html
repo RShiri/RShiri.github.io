@@ -259,6 +259,7 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
     <section class="block">
       <h2 data-t="simTitle">Most similar players</h2>
       <p class="muted small" data-t="simLead"></p>
+      <p class="muted small" id="simCheck" hidden></p>
       <div class="filters" id="simFilters"></div>
       <div class="panel tablewrap" id="similar"></div>
     </section>
@@ -309,7 +310,7 @@ window.RS_ABOUT = {
       { h: "Data", p: "Per-match player stats from FotMob for every finished league match, summed to the season. Twelve leagues: the big five, Portugal, the Netherlands, Belgium, the Championship, Brazil, Argentina and Israel. Only players with 900+ league minutes are ranked (fewer early in a season)." },
       { h: "Positions", p: "A player's position is the lineup slot he started in most. FotMob's slots cannot tell a holding midfielder from a box-to-box one, so central midfield is one group unless the data marks a separate defensive-midfield group by its stats." },
       { h: "League strength", p: "Each league's strength is the mean ClubElo rating of its clubs. Attacking volume (xG, shots, chances created and so on) is scaled by exp(β × Elo gap / 100) against the Premier League, so 0.5 xG per 90 in Belgium is not read as 0.5 in England. The switch on each profile shows the unadjusted ranking within the player's own league." },
-      { h: "Similar players", p: "Cosine similarity of z-scored, league-adjusted per-90 rates within the same position. z-scoring compares a player's shape (more tackles than usual, fewer shots than usual), not raw volume. A metric a league does not publish counts as average." },
+      { h: "Similar players", p: "Cosine similarity of z-scored, league-adjusted per-90 rates within the same position. z-scoring compares a player's shape (more tackles than usual, fewer shots than usual), not raw volume. A metric a league does not publish counts as average. Each stat is pulled toward average by n / (n + k), n = 90s played, with k fitted per stat from how stable it is season to season, so a noisy stat from a few hundred minutes counts for less. Check: a player's own other season lands in his top 8 about 31% of the time, against about 2% by chance." },
       { h: "Overall score and profile", p: "Overall is the average of a player's percentiles on his position's metrics, ranked again 0-100 within the position. The profile label (creator, anchor, poacher and so on) is the family of metrics where his average percentile is highest. Open \"What the numbers mean\" under any player for every metric's definition." },
       { h: "Tools", p: "Head to head compares two players metric by metric with a similarity score. The player map plots a position on any two metrics. The similar-players list filters by league, age and market value to find a replacement. Best value ranks players by how far their overall score sits above what their market value predicts. The shortlist is saved in your browser, and every player has a shareable link and a downloadable card." },
       { h: "Limits", p: "No free source publishes progressive passes or carries. Israel's league publishes no xG or xA. The league factor (β) is fitted on 765 players who changed leagues across three seasons, so it is an average: a single move can differ." }
@@ -587,8 +588,16 @@ window.RS_ABOUT = {
         var sd = Math.sqrt(xs.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / (xs.length || 1)) || 1;
         return [mu, sd];
       });
+      // Minutes shrinkage (pipeline/similarity.py): each metric's z-score times n / (n + k),
+      // n = 90s played, so a noisy metric from a few hundred minutes counts for less.
+      var k = (D.meta.shrink || {})[g] || {};
       ps.forEach(function (p) {
-        var v = ms.map(function (m, i) { var x = val(p, m); return x == null ? 0 : (x - stats[i][0]) / stats[i][1]; });
+        var n90 = p.minutes / 90;
+        var v = ms.map(function (m, i) {
+          var x = val(p, m); if (x == null) return 0;
+          var z = (x - stats[i][0]) / stats[i][1];
+          return k[m] ? z * n90 / (n90 + k[m]) : z;
+        });
         var n = Math.sqrt(v.reduce(function (a, b) { return a + b * b; }, 0)) || 1e-9;
         vectors[p.id] = v.map(function (x) { return x / n; });
       });
@@ -1132,6 +1141,14 @@ window.RS_ABOUT = {
     var beta = D.meta.beta_fit, used = beta && beta.used !== false, b = used ? beta.beta : (beta && beta["default"]) || 0.06;
     var ram = D.meta.xg_source ? Object.keys(D.meta.xg_source).filter(function (k) { return D.meta.xg_source[k] === "ram"; }).map(lg) : [];
     $("backtest-link").dir = dir;
+    var hr = D.meta.hit_rate;
+    if (hr && hr.shrunk != null) {
+      var pc = function (x) { return (x * 100).toFixed(1) + "%"; };
+      $("simCheck").hidden = false;
+      $("simCheck").textContent = "How well does this find style? Searching " + hr.query + " players against " + hr.target +
+        ", the player's own other season is in the top " + hr.top_n + " for " + pc(hr.shrunk) + " of " + hr.n.toLocaleString("en-US") +
+        " players (random: " + pc(hr.random) + "). Weighting each stat by how many minutes stand behind it raised that from " + pc(hr.plain) + ".";
+    }
     $("backtest-link").innerHTML = '<p><a href="backtest.html">' + (lang === "he" ? "בדיקה מול העברות אמיתיות" : "Back-test against real transfers") + "</a></p>";
     $("method").innerHTML = lang === "he"
       ? "<p>הנתונים: סטטיסטיקה לכל שחקן בכל משחק מ־FotMob, מסוכמת לעונה ומחושבת ל־90 דקות. נכללים רק שחקנים עם לפחות 900 דקות בליגה (פחות בתחילת עונה). עמדה נקבעת לפי המשבצת שבה השחקן פתח הכי הרבה.</p>" +
