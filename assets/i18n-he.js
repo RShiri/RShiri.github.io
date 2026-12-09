@@ -195,8 +195,8 @@ Object.assign(window.RS_I18N, {
   "Open in Scout Finder": "לפתוח ב־Scout Finder",
   "Player A": "שחקן א׳",
   "Player B": "שחקן ב׳",
-  "Percentile against every player in the same position across 12 leagues, league-adjusted. A slice of Scout Finder's 3,880 players: the top 25 per position plus the best in Israel.":
-    "אחוזון מול כל השחקנים באותה עמדה ב־12 ליגות, מותאם לחוזק הליגה. חלק מ־3,880 השחקנים של Scout Finder: 25 הטובים בכל עמדה ועוד הטובים בישראל.",
+  "Bars: percentile against every player in the same position across 12 leagues, league-adjusted. The big number is the player's rank among everyone at that position with 1,350+ minutes. A slice of Scout Finder's 3,880 players: the top 25 per position plus the best in Israel.":
+    "הפסים: אחוזון מול כל השחקנים באותה עמדה ב־12 ליגות, מותאם לחוזק הליגה. המספר הגדול: הדירוג של השחקן מבין כל השחקנים בעמדה עם 1,350 דקות ומעלה. חלק מ־3,880 השחקנים של Scout Finder: 25 הטובים בכל עמדה ועוד הטובים בישראל.",
   "Recruitment starts with a question like \"who plays like this, somewhere cheaper?\". After FBref lost its advanced stats in 2026 there was no free tool to answer it across leagues.":
     "גיוס מתחיל בשאלה כמו \"מי משחק ככה, במקום זול יותר?\". אחרי ש־FBref איבד את הנתונים המתקדמים ב־2026 לא היה כלי חינמי שעונה עליה בין ליגות.",
   "Per-match player stats from FotMob for three seasons in twelve leagues: the big five, Portugal, the Netherlands, Belgium, the Championship, Brazil, Argentina and Israel. 3,880 players in 2025-26.":

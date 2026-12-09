@@ -757,7 +757,7 @@
       var H = he() ? 2 : 1;
       var card = function (p, side) {
         return '<div class="sfc-who sfc-' + side + '"><b>' + esc(p.n) + "</b><span>" + esc(p.t) + " · " + esc(LEAGUE[p.l] || p.l) +
-          " · " + p.m.toLocaleString("en-US") + (he() ? " דק׳" : " min") + '</span><em>' + p.s + '<small>' + (he() ? "ציון" : "overall") + "</small></em></div>";
+          " · " + p.m.toLocaleString("en-US") + (he() ? " דק׳" : " min") + '</span><em title="' + (he() ? "ציון " : "Overall ") + p.s + '/100">#' + p.r + '<small>' + (he() ? "מתוך " : "of ") + (D.of ? D.of[group] : "") + "</small></em></div>";
       };
       names.innerHTML = card(a, "a") + card(b, "b");
       bars.innerHTML = D.groups[group].map(function (m, i) {
@@ -784,7 +784,7 @@
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang", "lang"] });
     }
     function load() {
-      fetch("assets/data/sf_compare.json?v=1")
+      fetch("assets/data/sf_compare.json?v=2")
         .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
         .then(build)
         .catch(function () { var t = $("#sfcTip"); if (t) t.textContent = "Player data could not be loaded."; });
