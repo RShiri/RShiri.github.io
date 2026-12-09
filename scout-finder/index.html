@@ -149,6 +149,14 @@ html[data-site-style="a"] .scatter .dot.vs { fill: #f5f7fa; }
 .scatter .grid { stroke: var(--rs-line); }
 .scatter text { fill: var(--rs-muted); font: 500 11px var(--rs-text); }
 .scatter text.lab { fill: var(--rs-ink); font-weight: 600; }
+.explain { margin: 14px 0 0; border: 1px solid var(--rs-line); padding: 10px 14px; background: var(--rs-panel-2); }
+.explain summary { cursor: pointer; font: 600 12px/1.4 var(--rs-display); letter-spacing: .12em; text-transform: uppercase; color: var(--rs-accent); }
+.explain ul { margin: 10px 0 8px; padding-inline-start: 18px; font-size: 13px; color: var(--rs-muted); }
+.explain li { margin: 4px 0; }
+.explain dl { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
+.explain dt { font-weight: 600; color: var(--rs-ink); }
+.explain dd { margin: 0; color: var(--rs-muted); }
+@media (max-width: 560px) { .explain dl { grid-template-columns: 1fr; } .explain dd { margin-bottom: 6px; } }
 .scatter .tip { position: absolute; pointer-events: none; background: var(--rs-panel-2); border: 1px solid var(--rs-line-strong); padding: 6px 8px; font-size: 12px; color: var(--rs-ink); white-space: nowrap; }
 td.good { color: var(--hi); font-weight: 600; }
 /* v4: photos, crests, identity header, fact tiles */
@@ -229,6 +237,7 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
 
     <section class="block" id="h2hBlock">
       <h2 data-t="h2hTitle">Head to head</h2>
+      <p class="muted small" data-t="h2hLead"></p>
       <div class="h2h-pick">
         <input id="q2" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits2" />
         <ul class="hits" id="hits2" role="listbox" hidden></ul>
@@ -256,6 +265,7 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
 
     <section class="block">
       <h2 data-t="findTitle">Find players</h2>
+      <p class="muted small" data-t="findLead"></p>
       <div class="filters">
         <label><span data-t="pos">Position</span><select id="fGroup"></select></label>
         <label><span data-t="league">League</span><select id="fLeague"></select></label>
@@ -299,7 +309,9 @@ window.RS_ABOUT = {
       { h: "Positions", p: "A player's position is the lineup slot he started in most. FotMob's slots cannot tell a holding midfielder from a box-to-box one, so central midfield is one group unless the data marks a separate defensive-midfield group by its stats." },
       { h: "League strength", p: "Each league's strength is the mean ClubElo rating of its clubs. Attacking volume (xG, shots, chances created and so on) is scaled by exp(β × Elo gap / 100) against the Premier League, so 0.5 xG per 90 in Belgium is not read as 0.5 in England. The switch on each profile shows the unadjusted ranking within the player's own league." },
       { h: "Similar players", p: "Cosine similarity of z-scored, league-adjusted per-90 rates within the same position. z-scoring compares a player's shape (more tackles than usual, fewer shots than usual), not raw volume. A metric a league does not publish counts as average." },
-      { h: "Limits", p: "No free source publishes progressive passes or carries. Israel's league publishes no xG or xA. The league adjustment is a first heuristic until it is calibrated on players who changed leagues." }
+      { h: "Overall score and profile", p: "Overall is the average of a player's percentiles on his position's metrics, ranked again 0-100 within the position. The profile label (creator, anchor, poacher and so on) is the family of metrics where his average percentile is highest. Open \"What the numbers mean\" under any player for every metric's definition." },
+      { h: "Tools", p: "Head to head compares two players metric by metric with a similarity score. The player map plots a position on any two metrics. The similar-players list filters by league, age and market value to find a replacement. Best value ranks players by how far their overall score sits above what their market value predicts. The shortlist is saved in your browser, and every player has a shareable link and a downloadable card." },
+      { h: "Limits", p: "No free source publishes progressive passes or carries. Israel's league publishes no xG or xA. The league factor (β) is fitted on 765 players who changed leagues across three seasons, so it is an average: a single move can differ." }
     ]
   },
   he: {
@@ -310,7 +322,9 @@ window.RS_ABOUT = {
       { h: "עמדות", p: "העמדה של שחקן היא המשבצת שבה פתח הכי הרבה. המשבצות של FotMob לא מבחינות בין קשר אחורי לקשר מרכזי, ולכן הקישור המרכזי הוא קבוצה אחת, אלא אם הנתונים מסמנים קבוצת קשרים אחוריים לפי הסטטיסטיקה." },
       { h: "חוזק ליגה", p: "החוזק של כל ליגה הוא ממוצע דירוג ClubElo של הקבוצות שלה. מדדי נפח התקפי (xG, בעיטות, מצבים שיצר וכו') מוכפלים ב־exp(β × הפרש Elo / 100) מול הפרמייר ליג, כך ש־0.5 xG ל־90 בבלגיה לא נקרא כמו 0.5 באנגליה. המתג בכל פרופיל מציג את הדירוג בלי התאמה, בתוך הליגה של השחקן." },
       { h: "שחקנים דומים", p: "דמיון קוסינוס על ערכים מתוקננים (z-score) ל־90 דקות, אחרי התאמה לחוזק הליגה, בתוך אותה עמדה. התקנון משווה את צורת הפרופיל (יותר תיקולים מהממוצע, פחות בעיטות), לא נפח גולמי. מדד שליגה לא מפרסמת נחשב ממוצע." },
-      { h: "מגבלות", p: "אף מקור חינמי לא מפרסם מסירות או נשיאות כדור מתקדמות. ליגת העל לא מפרסמת xG ו־xA. ההתאמה לחוזק ליגה היא הערכה ראשונית עד שתכויל על שחקנים שעברו ליגה." }
+      { h: "ציון כולל ופרופיל", p: "הציון הכולל הוא הממוצע של האחוזונים של השחקן במדדים של העמדה שלו, מדורג מחדש מ־0 עד 100 בתוך העמדה. תווית הפרופיל (יוצר, עוגן, חלוץ רחבה וכו') היא קבוצת המדדים שבה האחוזון הממוצע שלו הכי גבוה. תחת כל שחקן אפשר לפתוח \"מה המספרים אומרים\" ולקרוא הגדרה לכל מדד." },
+      { h: "כלים", p: "ראש בראש משווה שני שחקנים מדד מול מדד, עם ציון דמיון. מפת השחקנים מציגה עמדה שלמה על שני מדדים לבחירה. רשימת השחקנים הדומים מסתננת לפי ליגה, גיל ושווי שוק כדי למצוא מחליף. \"הכי משתלם\" מדרג שחקנים לפי כמה הציון שלהם גבוה ממה ששווי השוק מנבא. רשימת המעקב נשמרת בדפדפן, ולכל שחקן יש קישור לשיתוף וכרטיס להורדה." },
+      { h: "מגבלות", p: "אף מקור חינמי לא מפרסם מסירות או נשיאות כדור מתקדמות. ליגת העל לא מפרסמת xG ו־xA. מקדם חוזק הליגה (β) כויל על 765 שחקנים שעברו ליגה בשלוש עונות, ולכן הוא ממוצע: מעבר בודד יכול להיות שונה." }
     ]
   }
 };
@@ -357,6 +371,42 @@ window.RS_ABOUT = {
     sweeper_actions: ["Sweeper actions", "יציאות שוער", 2], high_claims: ["High claims", "תפיסות גבוהות", 2],
     saves: ["Saves", "הצלות", 2], goals_prevented: ["Goals prevented", "שערים שנמנעו", 2], save_pct: ["Save percentage", "אחוז הצלות", 0, "pct"]
   };
+
+  // One-line definitions, shown in the "What the numbers mean" panel and as hover text on each bar.
+  var DEF = {
+    xg: ["Expected goals: how many goals the player's shots were worth on average, from the shot's distance, angle and type.", "שערים צפויים: כמה שערים הבעיטות של השחקן היו שוות בממוצע, לפי מרחק, זווית וסוג הבעיטה."],
+    npxg: ["xG without penalties, so penalty takers are not inflated.", "xG בלי פנדלים, כדי שבועטי פנדלים לא ייראו טובים מדי."],
+    xa: ["Expected assists: the xG of the shots that came straight from the player's passes.", "בישולים צפויים: ה־xG של הבעיטות שהגיעו ישר ממסירה של השחקן."],
+    xg_per_shot: ["Average xG per shot: high means he shoots from good positions.", "xG ממוצע לבעיטה: גבוה אומר שהוא בועט ממצבים טובים."],
+    shots: ["Shots attempted, on or off target.", "בעיטות, למסגרת או מחוצה לה."],
+    shots_on_target: ["Shots that would have gone in without the keeper.", "בעיטות שהיו נכנסות בלי השוער."],
+    key_passes: ["Passes that led directly to a shot.", "מסירות שהובילו ישר לבעיטה."],
+    big_chances_created: ["Passes that set up a chance a player is expected to score.", "מסירות שיצרו מצב שמצופה שיסתיים בשער."],
+    dribbles: ["Take-ons where he beat his man.", "ניסיונות לעבור שחקן שהצליחו."],
+    dribble_pct: ["Share of take-ons that succeeded.", "אחוז ניסיונות הדריבל שהצליחו."],
+    box_touches: ["Touches of the ball inside the opponent's box.", "נגיעות בכדור בתוך הרחבה של היריב."],
+    final_third_passes: ["Completed passes into the attacking third of the pitch.", "מסירות מוצלחות לשליש ההתקפי של המגרש."],
+    dispossessed: ["Times he lost the ball to a tackle. Fewer is better, so the percentile is flipped.", "פעמים שאיבד את הכדור בתיקול. פחות זה טוב, ולכן האחוזון הפוך."],
+    crosses_accurate: ["Crosses that found a team-mate.", "הגבהות שהגיעו לשחקן מהקבוצה."],
+    passes: ["Completed passes: how involved he is in the build-up.", "מסירות מוצלחות: כמה הוא מעורב בבניית המשחק."],
+    pass_pct: ["Share of passes that reached a team-mate.", "אחוז המסירות שהגיעו לשחקן מהקבוצה."],
+    long_balls_accurate: ["Completed long passes.", "מסירות ארוכות מוצלחות."],
+    tackles_padj: ["Tackles won, scaled up for players whose team has the ball a lot (they get fewer chances to tackle).", "תיקולים מוצלחים, מוגדלים לשחקנים שהקבוצה שלהם מחזיקה הרבה בכדור (יש להם פחות הזדמנויות לתקל)."],
+    interceptions_padj: ["Passes cut out, adjusted for possession the same way.", "מסירות של היריב שנחטפו, עם אותה התאמה להחזקה."],
+    recoveries: ["Loose balls he won back for his team.", "כדורים חופשיים שהחזיר לקבוצה."],
+    ground_duel_pct: ["Share of one-on-one duels on the ground he won.", "אחוז הדו־קרבים על הקרקע שניצח."],
+    clearances: ["Balls cleared away from danger.", "כדורים שהרחיק מאזור סכנה."],
+    blocks: ["Shots and passes blocked.", "בעיטות ומסירות שחסם."],
+    aerials_won: ["Headers contested and won.", "דו־קרבים אוויריים שניצח."],
+    aerial_pct: ["Share of aerial duels won.", "אחוז הדו־קרבים האוויריים שניצח."],
+    touches: ["All touches of the ball.", "כל הנגיעות בכדור."],
+    save_pct: ["Share of shots on target he saved.", "אחוז הבעיטות למסגרת שהציל."],
+    goals_prevented: ["Goals he stopped beyond what an average keeper would, from the quality of the shots he faced.", "שערים שמנע מעבר לשוער ממוצע, לפי איכות הבעיטות שספג."],
+    saves_inside_box: ["Saves from shots taken inside the box.", "הצלות מבעיטות מתוך הרחבה."],
+    sweeper_actions: ["Times he came off his line to deal with a ball behind the defence.", "פעמים שיצא מהקו כדי לטפל בכדור מאחורי ההגנה."],
+    high_claims: ["Crosses caught or punched.", "הגבהות שתפס או הדף."]
+  };
+  var mDef = function (m) { return DEF[m] ? DEF[m][L()] : ""; };
   // Raw per-90 counts the pipeline scales by league strength (league_strength.ADJUSTED); meta.adjusted wins when present.
   var ADJUSTED = ["goals", "assists", "xg", "npxg", "xa", "shots", "shots_on_target", "key_passes", "big_chances_created", "box_touches",
     "final_third_passes", "dribbles", "crosses_accurate", "xg_chain"];
@@ -417,7 +467,20 @@ window.RS_ABOUT = {
     expected: ["Expected at this price", "צפוי במחיר הזה"], gap: ["Above price", "מעל המחיר"],
     slTitle: ["Shortlist", "רשימת מעקב"], slLead: ["Players you starred. Saved in this browser only.", "שחקנים שסימנת בכוכב. נשמר רק בדפדפן הזה."],
     star: ["☆ Shortlist", "☆ לרשימת המעקב"], starred: ["★ On shortlist", "★ ברשימת המעקב"], remove: ["Remove", "הסרה"],
-    exportCsv: ["Download CSV", "הורדת CSV"]
+    exportCsv: ["Download CSV", "הורדת CSV"],
+    h2hLead: ["Pick a second player to compare metric by metric: the per-90 value on the outside, the percentile inside. The similarity score is how alike the two profiles are in shape (100% = identical).",
+              "בוחרים שחקן שני ומשווים מדד מול מדד: הערך ל־90 דקות בחוץ, האחוזון בפנים. ציון הדמיון אומר כמה שני הפרופילים דומים בצורה (100% = זהים)."],
+    findLead: ["Rank every player in a position by the overall score or by one metric. Pctl is the percentile in that position across the twelve leagues.",
+               "מדרגים את כל השחקנים בעמדה לפי הציון הכולל או לפי מדד אחד. אחוזון הוא המיקום בעמדה מול כל 12 הליגות."],
+    explainTitle: ["What the numbers mean", "מה המספרים אומרים"],
+    explainPct: ["Percentile (the number on the right of each bar): the share of players in the same position he is better than. 90 means better than 90% of them. Bars are highlighted at 80 and above, and marked at 20 and below.",
+                 "אחוזון (המספר מימין לכל פס): אחוז השחקנים באותה עמדה שהוא טוב מהם. 90 אומר טוב מ־90% מהם. פסים של 80 ומעלה מודגשים, ופסים של 20 ומטה מסומנים."],
+    explainOverall: ["Overall: the average of his percentiles on the metrics of his position, ranked again from 0 to 100 within the position. Solid for attackers; for centre-backs and keepers read it as a profile, not a ranking.",
+                     "ציון כולל: הממוצע של האחוזונים שלו במדדים של העמדה, מדורג מחדש מ־0 עד 100 בתוך העמדה. אמין לשחקני התקפה; אצל בלמים ושוערים כדאי לקרוא אותו כפרופיל, לא כדירוג."],
+    explainProfile: ["Profile label: the family of metrics where his average percentile is highest.", "תווית הפרופיל: קבוצת המדדים שבה האחוזון הממוצע שלו הכי גבוה."],
+    explainArch: ["is based on", "מבוסס על"],
+    explainAdj: ["League adjustment: attacking volume (xG, shots, chances and so on) is multiplied by a league-strength factor, Premier League = 1.00, fitted on players who moved between leagues. \"vs own league\" switches it off.",
+                 "התאמת ליגה: נפח התקפי (xG, בעיטות, מצבים וכו') מוכפל במקדם חוזק ליגה, הפרמייר ליג = 1.00, שכויל על שחקנים שעברו בין ליגות. \"מול הליגה שלו\" מבטל את ההתאמה."]
   };
 
   var D, byId = {}, players = [], lang = "en", mode = "all", current = null, compare = null;
@@ -705,7 +768,7 @@ window.RS_ABOUT = {
     var factor = D.meta.league_factor[p.league] || 1, n = D.meta.groups[p.group].players;
     var starredNow = shortlist.indexOf(p.id) >= 0;
     var ov = p._overall == null ? null : p._overall;
-    $("card").innerHTML = '<div class="idrow">' + avatar(p, "xl") + '<div class="idtext"><div class="eyebrow"><span class="chip g">' + grp(p.group) + '</span><span class="chip arch">' + archName(archetype(p)) + "</span></div>" +
+    $("card").innerHTML = '<div class="idrow">' + avatar(p, "xl") + '<div class="idtext"><div class="eyebrow"><span class="chip g">' + grp(p.group) + '</span><span class="chip arch" title="' + esc(t("explainProfile")) + '">' + archName(archetype(p)) + "</span></div>" +
       "<h2>" + esc(p.name) + '</h2><div class="club"><span class="tc">' + crest(p) + esc(p.team) + '</span><span class="tc">' + leagueLogo(p.league) + esc(lg(p.league)) + "</span></div></div>" +
       '<div class="ring" style="--v:' + (ov || 0) + '" title="' + esc(t("overallLong")) + '"><b>' + (ov == null ? "–" : ov) + "</b><span>" + t("overall") + "</span></div></div>" +
       factsFor(p) + seasonLine(p) +
@@ -713,7 +776,7 @@ window.RS_ABOUT = {
       '</button><button data-mode="league" aria-pressed="' + (mode === "league") + '">' + t("vsLeague") + "</button></div>" +
       '<div class="bars">' + metrics.map(function (m) {
         var v = p.per90[m], q = pct[m];
-        return '<div class="bar"><div class="lab">' + esc(mName(m)) + "<small>" + (v == null ? t("noData") : fmt(m, v) + (unit(m) ? "" : " " + t("per90")) + xgTag(m, p)) +
+        return '<div class="bar" title="' + esc(mDef(m)) + '"><div class="lab">' + esc(mName(m)) + "<small>" + (v == null ? t("noData") : fmt(m, v) + (unit(m) ? "" : " " + t("per90")) + xgTag(m, p)) +
           '</small></div><div class="track"><i class="' + band(q) + '" style="width:' + (q || 0) + '%"></i></div><div class="p' + (q == null ? " na" : "") + '">' +
           (q == null ? "–" : q) + "</div></div>";
       }).join("") + "</div>" +
@@ -722,10 +785,20 @@ window.RS_ABOUT = {
                          : "Percentile among all " + n + " " + grp(p.group, true) + " in the twelve leagues. Attacking volume is scaled by league strength: ×" + factor.toFixed(2) + ".")
         : (lang === "he" ? "אחוזון מול ה" + grp(p.group, true) + " ב" + lg(p.league) + " בלבד, בלי התאמה."
                          : "Percentile among " + grp(p.group, true) + " in the " + lg(p.league) + " only, unadjusted.")) + "</p>" +
+      explainPanel(p, metrics) +
       '<div class="actions"><button class="btn' + (starredNow ? " on" : "") + '" data-act="star">' + t(starredNow ? "starred" : "star") + '</button><button class="btn" data-act="png">' + t("download") + '</button><button class="btn" data-act="link">' + t("copyLink") + "</button></div>";
     renderRadar(); renderNote(); renderH2H(); renderSimilarFilters(); renderSimilar(); renderScatter();
   }
 
+  function explainPanel(p, metrics) {
+    var a = archetype(p), fam = (ARCHETYPES[p.group] || []).filter(function (x) { return x[0] === a; })[0];
+    var famMs = fam ? fam[1].filter(function (m) { return metrics.indexOf(m) >= 0; }).map(mShort) : [];
+    return '<details class="explain"><summary>' + t("explainTitle") + "</summary><ul>" +
+      "<li>" + t("explainPct") + "</li><li>" + t("explainOverall") + "</li>" +
+      "<li>" + t("explainProfile") + (famMs.length ? " <b>" + esc(archName(a)) + "</b> " + t("explainArch") + ": " + esc(listJoin(famMs)) + "." : "") + "</li>" +
+      "<li>" + t("explainAdj") + "</li></ul><dl>" +
+      metrics.map(function (m) { return "<dt>" + esc(mName(m)) + "</dt><dd>" + esc(mDef(m)) + "</dd>"; }).join("") + "</dl></details>";
+  }
   function radarSvg(p, q, opts) {
     opts = opts || {};
     var metrics = metricsOf(p.group), n = metrics.length, W = opts.w || 560, H = opts.h || 400, cx = opts.cx || 280, cy = opts.cy || 200, R = opts.r || 140;
