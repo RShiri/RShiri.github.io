@@ -163,3 +163,88 @@ window.RS_I18N = {
   "Looking for a student or full-time role in data engineering or AI, ideally where sport is the product.": "מחפש משרת סטודנט או משרה מלאה בהנדסת נתונים או AI, אידיאלית במקום שבו הספורט הוא המוצר.",
   "Switch design": "החלפת עיצוב"
 };
+
+/* 2026-12: recruitment-first home page (Scout Finder first, RSoccer, AMB, live player comparison) */
+Object.assign(window.RS_I18N, {
+  "Live analysis": "ניתוח חי",
+  "Online · open to analyst, data ops and data engineering roles": "זמין · פתוח לתפקידי אנליסט, Data Ops והנדסת נתונים",
+  "I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model tested on a season it never saw, and live analytics for four competitions. Data and football is what I build even when nobody asks.":
+    "אני רם שירי, סטודנט שנה שלישית להנדסת נתונים באוניברסיטת בן־גוריון. אני בונה כלים לגיוס שחקנים בכדורגל על דאטה שאני אוסף ומודלים שאני מאמן: מנוע סקאוטינג ב־12 ליגות, מודל xG שנבדק על עונה שלא ראה, ואנליטיקה חיה לארבעה מפעלים. דאטה וכדורגל זה מה שאני בונה גם כשאף אחד לא מבקש.",
+  "Players scouted": "שחקנים בסקאוטינג",
+  "Matches analysed": "משחקים מנותחים",
+  "Recruitment": "גיוס שחקנים",
+  "Pick a player and see where he ranks in his position across 12 leagues, who plays like him somewhere cheaper, and a scouting note written only from the numbers. Back-tested against 1,469 real transfers.":
+    "בוחרים שחקן ורואים איפה הוא מדורג בעמדה שלו ב־12 ליגות, מי משחק כמוהו במקום זול יותר, ודוח סקאוטינג שנכתב רק מהמספרים. נבדק לאחור מול 1,469 העברות אמיתיות.",
+  "Python · Pandas · FotMob data": "Python · Pandas · נתוני FotMob",
+  "4 competitions": "4 מפעלים",
+  "La Liga, Premier League, Champions League and Serie A in one site.": "לה ליגה, פרמייר ליג, ליגת האלופות וסרייה A באתר אחד.",
+  "Python · xG model · Scheduled pipeline": "Python · מודל xG · Pipeline מתוזמן",
+  "Grill Me": "Grill Me",
+  "Brief": "בריף",
+  "Build": "בנייה",
+  "Engine checks": "בדיקות מנוע",
+  "Repair ×3": "עד 3 תיקונים",
+  "Blind critic": "מבקר עיוור",
+  "AI agent": "סוכן AI",
+  "An AI agent that designs LEGO models, checked by my own geometry engine.": "סוכן AI שמתכנן דגמי לגו, ומנוע גאומטריה שכתבתי בודק אותו.",
+  "Python · Claude API · NumPy": "Python · Claude API · NumPy",
+  "The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on 14,000 shots from a season it never saw.":
+    "המודל שמאחורי כל מספר xG כאן: 77,627 בעיטות אמיתיות ו־2.4 מיליון מסירות, מוסבר שלב אחר שלב עם מחשבון חי, ונבדק על 14,000 בעיטות מעונה שלא ראה.",
+  "Scikit-learn · LightGBM · Calibration": "Scikit-learn · LightGBM · כיול",
+  "Player comparison · Scout Finder · 2025/26": "השוואת שחקנים · Scout Finder · 2025/26",
+  "Open in Scout Finder": "לפתוח ב־Scout Finder",
+  "Player A": "שחקן א׳",
+  "Player B": "שחקן ב׳",
+  "Percentile against every player in the same position across 12 leagues, league-adjusted. A slice of Scout Finder's 3,880 players: the top 25 per position plus the best in Israel.":
+    "אחוזון מול כל השחקנים באותה עמדה ב־12 ליגות, מותאם לחוזק הליגה. חלק מ־3,880 השחקנים של Scout Finder: 25 הטובים בכל עמדה ועוד הטובים בישראל.",
+  "Recruitment starts with a question like \"who plays like this, somewhere cheaper?\". After FBref lost its advanced stats in 2026 there was no free tool to answer it across leagues.":
+    "גיוס מתחיל בשאלה כמו \"מי משחק ככה, במקום זול יותר?\". אחרי ש־FBref איבד את הנתונים המתקדמים ב־2026 לא היה כלי חינמי שעונה עליה בין ליגות.",
+  "Per-match player stats from FotMob for three seasons in twelve leagues: the big five, Portugal, the Netherlands, Belgium, the Championship, Brazil, Argentina and Israel. 3,880 players in 2025-26.":
+    "נתוני שחקנים לכל משחק מ־FotMob, שלוש עונות ב־12 ליגות: חמש הגדולות, פורטוגל, הולנד, בלגיה, הצ׳מפיונשיפ, ברזיל, ארגנטינה וישראל. 3,880 שחקנים ב־2025-26.",
+  "Season totals become per-90 rates, ranked within each of eight position groups. A league-strength factor fitted on 765 players who changed leagues makes a Belgian winger comparable with a Premier League one, and cosine similarity on z-scored rates finds the closest profiles anywhere. A back-test on 1,469 real transfers checks whether the numbers say anything about a move working out.":
+    "סיכומי העונה הופכים לקצב ל־90 דקות, מדורגים בתוך כל אחת משמונה קבוצות עמדה. מקדם חוזק ליגה שהותאם על 765 שחקנים שעברו ליגה הופך כנף בלגי לבר השוואה לכנף מהפרמייר ליג, ודמיון קוסינוס על קצבים מנורמלים מוצא את הפרופילים הקרובים בכל מקום. בדיקה לאחור על 1,469 העברות אמיתיות בודקת אם המספרים אומרים משהו על הצלחת מעבר.",
+  "Search any player for positional percentiles, a head to head, a replacement list with age, value and contract filters, and a scouting note written only from the numbers.":
+    "חיפוש כל שחקן: אחוזונים בעמדה, השוואה ראש בראש, רשימת מחליפים עם סינון לפי גיל, שווי וחוזה, ודוח סקאוטינג שנכתב רק מהמספרים.",
+  "La Liga, Premier League, Champions League and Serie A in one site": "לה ליגה, פרמייר ליג, ליגת האלופות וסרייה A באתר אחד",
+  "League tables say who won, not who created the better chances, how a team plays, or where the season is heading. And one site per competition does not scale.":
+    "טבלת הליגה אומרת מי ניצח, לא מי יצר מצבים טובים יותר, איך קבוצה משחקת או לאן העונה הולכת. ואתר נפרד לכל מפעל לא מחזיק.",
+  "More than 4,000 matches and 100,000 shots from 2022-23 to today. Two sources, WhoScored events and FotMob, merged into one schema per match; where they disagree, fixed rules decide (the score comes from WhoScored, which caught FotMob reporting real results as 0-0).":
+    "יותר מ־4,000 משחקים ו־100,000 בעיטות מ־2022-23 ועד היום. שני מקורות, אירועי WhoScored ו־FotMob, מאוחדים לסכמה אחת לכל משחק; כשהם לא מסכימים, כללים קבועים מכריעים (התוצאה מגיעה מ־WhoScored, וכך נתפסו משחקים ש־FotMob דיווח עליהם 0-0).",
+  "One pipeline per competition (XLALIGA, XEPL, XUCL, XSERIEA) and one shared front end. Every shot is valued by my xG model. Quality checks flag matches saved from one source only and retry them later, and tests run on every push. A single scheduled job on my PC scrapes what finished, rebuilds and publishes, one competition at a time.":
+    "Pipeline אחד לכל מפעל (XLALIGA, XEPL, XUCL, XSERIEA) וממשק משותף אחד. כל בעיטה מוערכת במודל ה־xG שלי. בדיקות איכות מסמנות משחקים שנשמרו ממקור אחד בלבד ומנסות אותם שוב, וטסטים רצים על כל push. משימה מתוזמנת אחת במחשב שלי אוספת את מה שהסתיים, בונה מחדש ומפרסמת, מפעל אחד בכל פעם.",
+  "Tables, match centres, team pages with playing style, a 36-club comparison, player profiles with percentiles and a Poisson season projection, for all four competitions, updated without me touching it.":
+    "טבלאות, מרכזי משחק, עמודי קבוצה עם סגנון משחק, השוואה של 36 מועדונים, פרופילי שחקנים עם אחוזונים ותחזית עונה בשיטת פואסון, לכל ארבעת המפעלים, מתעדכן בלי שאגע בו.",
+  "Scikit-learn, LightGBM": "Scikit-learn, LightGBM",
+  "Every xG and xA number on this site and in RSoccer. On 14,000 shots from 2026-27, a season it never saw, it predicted 1,512 goals; 1,492 were scored.":
+    "כל מספר xG ו־xA באתר הזה וב־RSoccer. על 14,000 בעיטות מ־2026-27, עונה שלא ראה, הוא חזה 1,512 שערים; נכבשו 1,492.",
+  "AI agent that designs LEGO models": "סוכן AI שמתכנן דגמי לגו",
+  "Python, Claude API, NumPy": "Python, Claude API, NumPy",
+  "Language models can describe a LEGO model, but they cannot be trusted to design one that actually holds together.":
+    "מודלי שפה יודעים לתאר דגם לגו, אבל אי אפשר לסמוך עליהם שיתכננו דגם שבאמת מחזיק.",
+  "The LDraw parts library: real part geometry, studs, clips, pins and axles, colours and prices.":
+    "ספריית החלקים LDraw: גאומטריה אמיתית של חלקים, פינים, קליפסים, צירים, צבעים ומחירים.",
+  "An agent with tools and quality control. A \"Grill Me\" interview asks multiple-choice questions until every field of the design brief is filled; the code, not the model, decides when it is done. Claude builds, my own geometry engine checks collisions, the connection graph, balance, colours and budget, up to 3 repair rounds fix what failed, and a separate blind critic scores the renders.":
+    "סוכן עם כלים ובקרת איכות. ראיון \"Grill Me\" שואל שאלות אמריקאיות עד שכל שדה בבריף מלא; הקוד, לא המודל, מחליט מתי סיימנו. Claude בונה, מנוע הגאומטריה שלי בודק התנגשויות, גרף חיבורים, יציבות, צבעים ותקציב, עד 3 סבבי תיקון מתקנים את מה שנכשל, ומבקר עיוור נפרד נותן ציון לרינדורים.",
+  "A Windows desktop app (React + Three.js) with 191 tests. On my benchmark its sign generator produces readable signs 97% of the time, against 39% for a baseline AI agent.":
+    "אפליקציית Windows (React + Three.js) עם 191 טסטים. ב־benchmark שלי מחולל השלטים שלה מייצר שלט קריא ב־97% מהמקרים, מול 39% לסוכן AI בסיסי.",
+  "All 104 matches of the 2026 tournament as event data, plus the 2018 and 2022 editions, stored in MongoDB.":
+    "כל 104 המשחקים של טורניר 2026 כנתוני אירועים, וגם 2018 ו־2022, שמורים ב־MongoDB.",
+  "Who is winning, minute by minute": "מי מנצח, דקה אחר דקה",
+  "Trained on 2,408 matches and tested blind on 864 it never saw; it beats quoting base rates at every checkpoint. One JSON file feeds the match centres.":
+    "אומן על 2,408 משחקים ונבדק בעיוורון על 864 שלא ראה; הוא מנצח את שיעורי הבסיס בכל נקודת בדיקה. קובץ JSON אחד מזין את מרכזי המשחק.",
+  "See how a player is really doing this season, beyond the box score.": "לראות איך שחקן באמת משחק העונה, מעבר לטבלת הסטטיסטיקה.",
+  "The official NBA stats API (via nba_api): game logs, career and advanced stats, every shot location, refreshed daily by a GitHub Action.":
+    "ה־API הרשמי של ה־NBA (דרך nba_api): יומני משחקים, סטטיסטיקה מתקדמת ולאורך הקריירה, ומיקום כל זריקה, מתעדכן כל יום ב־GitHub Action.",
+  "Python builds the data into JSON; a static JavaScript front end draws season cards with deltas, career per-36 trends and 14-zone shot maps.":
+    "Python בונה את הנתונים ל־JSON; ממשק JavaScript סטטי מצייר כרטיסי עונה עם שינויים, מגמות קריירה ל־36 דקות ומפות זריקה ב־14 אזורים.",
+  "A live dashboard on GitHub Pages, in English or Hebrew, that stays current without a server.": "דשבורד חי ב־GitHub Pages, באנגלית או בעברית, שמתעדכן בלי שרת.",
+  "Football analysis": "ניתוח כדורגל",
+  "Recruitment shortlists, player percentiles and similarity, league-strength adjustment, scouting reports from data, xG and xA, playing-style metrics":
+    "רשימות גיוס, אחוזונים ודמיון בין שחקנים, התאמה לחוזק ליגה, דוחות סקאוטינג מדאטה, xG ו־xA, מדדי סגנון משחק",
+  "Pandas, NumPy, scikit-learn, LightGBM, calibration, back-testing": "Pandas, NumPy, scikit-learn, LightGBM, כיול, בדיקה לאחור",
+  "Web scraping, merging sources into one schema, data-quality checks, scheduled pipelines, PostgreSQL, MongoDB, Git, CI":
+    "Web scraping, איחוד מקורות לסכמה אחת, בדיקות איכות נתונים, Pipelines מתוזמנים, PostgreSQL, MongoDB, Git, CI",
+  "Claude Code, Claude API agents with tools, Cursor": "Claude Code, סוכני Claude API עם כלים, Cursor",
+  "Looking for a role as a football or recruitment analyst, in data operations or in data engineering, where football is the product.":
+    "מחפש תפקיד של אנליסט כדורגל או גיוס, ב־Data Operations או בהנדסת נתונים, במקום שבו הכדורגל הוא המוצר."
+});

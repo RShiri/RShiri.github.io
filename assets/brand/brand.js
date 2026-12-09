@@ -35,7 +35,12 @@
   function save(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
   root.setAttribute("data-site-style", pref("site-style", "style", ["c", "a"], "c"));
-  root.setAttribute("data-site-lang", pref("site-lang", "lang", ["en", "he"], "en"));
+  /* Hebrew is parked for now (Ram, 2026-12-09): the switch is hidden and every page opens in
+     English. The translations stay; ?lang=he still shows them for a check. Set true to bring it back. */
+  var LANG_UI = false;
+  root.setAttribute("data-site-lang", LANG_UI ? pref("site-lang", "lang", ["en", "he"], "en")
+    : (/[?&]lang=he\b/.test(location.search) ? "he" : "en"));
+  if (!LANG_UI) root.setAttribute("data-lang-ui", "off");
   var style = function () { return root.getAttribute("data-site-style"); };
   var lang = function () { return root.getAttribute("data-site-lang"); };
 
@@ -203,6 +208,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) openAbout(false); });
 
     bar.querySelector(".rs-bar__about").addEventListener("click", function () { openAbout(true); });
+    if (!LANG_UI) bar.querySelector(".rs-bar__lang").hidden = true;
     bar.querySelector(".rs-bar__lang").addEventListener("click", function () { setLang(lang() === "he" ? "en" : "he"); });
     bar.querySelector(".rs-bar__style").addEventListener("click", function () {
       var next = style() === "a" ? "c" : "a";
@@ -218,7 +224,7 @@
   window.addEventListener("load", function () { refreshBar(); translate(); });
 
   window.RSBrand = {
-    style: style, lang: lang, setLang: setLang,
+    style: style, lang: lang, setLang: setLang, langUI: LANG_UI,
     refresh: function () { refreshBar(); translate(); if (document.querySelector(".rs-about") && !document.querySelector(".rs-about").hidden) renderAbout(); },
     openAbout: function () { openAbout(true); }
   };
