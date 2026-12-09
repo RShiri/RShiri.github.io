@@ -305,3 +305,17 @@ def test_export_stints_keeps_low_minutes_and_one_id_per_player():
     assert set(out["player_id"]) == {"fotmob:7", "fotmob:8"}   # no "@league" suffix
     x = out[out["player_id"] == "fotmob:7"].set_index("league")
     assert x.loc["ESP1", "team"] == "B" and x.loc["ESP1", "minutes"] == 12
+
+
+def test_shrinkage_changes_shape_only_through_unequal_k():
+    import numpy as np
+    from pipeline.similarity import vectors
+    x = np.array([[1.0, 5.0], [2.0, 3.0], [3.0, 1.0], [4.0, 2.0]])
+    n90 = np.array([3.0, 30.0, 30.0, 3.0])
+    cols = ["a", "b"]
+    plain = vectors(x, n90, cols, None)
+    same_k = vectors(x, n90, cols, {"a": 5.0, "b": 5.0})
+    assert np.allclose(plain, same_k)                 # one k for all = same cosine
+    uneven = vectors(x, n90, cols, {"a": 1.0, "b": 40.0})
+    assert not np.allclose(plain[0], uneven[0])       # low minutes: noisy metric b counts less
+    assert abs(uneven[0][0]) > abs(plain[0][0])

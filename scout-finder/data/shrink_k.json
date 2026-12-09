@@ -1,0 +1,97 @@
+{
+ "fitted_on": "2025-26/2024-25",
+ "k": {
+  "CB": {
+   "tackles_padj": 12.61,
+   "interceptions_padj": 32.76,
+   "clearances": 12.21,
+   "blocks": 34.72,
+   "aerials_won": 9.48,
+   "aerial_pct": 24.8,
+   "ground_duel_pct": 49.91,
+   "passes": 9.22,
+   "pass_pct": 8.57,
+   "long_balls_accurate": 9.08
+  },
+  "FB": {
+   "tackles_padj": 19.47,
+   "interceptions_padj": 27.12,
+   "recoveries": 13.27,
+   "ground_duel_pct": 25.59,
+   "crosses_accurate": 9.43,
+   "key_passes": 12.91,
+   "xa": 13.92,
+   "final_third_passes": 10.16,
+   "dribbles": 8.62,
+   "touches": 10.21
+  },
+  "DM": {
+   "tackles_padj": 12.41,
+   "interceptions_padj": 25.5,
+   "recoveries": 22.14,
+   "ground_duel_pct": 18.29,
+   "passes": 4.6,
+   "pass_pct": 5.9,
+   "long_balls_accurate": 7.29,
+   "final_third_passes": 6.13,
+   "dispossessed": 19.78
+  },
+  "CM": {
+   "passes": 5.17,
+   "pass_pct": 4.95,
+   "final_third_passes": 4.76,
+   "key_passes": 6.29,
+   "xa": 6.97,
+   "xg": 15.72,
+   "box_touches": 8.81,
+   "tackles_padj": 16.44,
+   "interceptions_padj": 24.51,
+   "recoveries": 12.05
+  },
+  "AM": {
+   "key_passes": 7.1,
+   "big_chances_created": 17.13,
+   "xa": 7.68,
+   "xg": 11.62,
+   "shots": 5.53,
+   "box_touches": 13.29,
+   "dribbles": 6.2,
+   "dribble_pct": 60.0,
+   "final_third_passes": 6.39,
+   "dispossessed": 11.88
+  },
+  "W": {
+   "xg": 9.05,
+   "xa": 9.37,
+   "shots": 7.05,
+   "key_passes": 12.5,
+   "big_chances_created": 19.18,
+   "dribbles": 4.6,
+   "dribble_pct": 30.94,
+   "crosses_accurate": 11.98,
+   "box_touches": 3.51,
+   "dispossessed": 11.28
+  },
+  "FW": {
+   "xg": 10.88,
+   "npxg": 14.01,
+   "shots": 9.06,
+   "xg_per_shot": 17.37,
+   "shots_on_target": 16.62,
+   "xa": 12.44,
+   "box_touches": 9.13,
+   "aerials_won": 2.2,
+   "aerial_pct": 6.73
+  },
+  "GK": {
+   "save_pct": 60.0,
+   "goals_prevented": 60.0,
+   "saves_inside_box": 60.0,
+   "sweeper_actions": 27.14,
+   "high_claims": 16.43,
+   "passes": 16.14,
+   "pass_pct": 13.95,
+   "long_balls_accurate": 27.38
+  }
+ }
+}
