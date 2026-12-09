@@ -1,0 +1,702 @@
+{
+ "club": "Barcelona",
+ "season": "2026-27",
+ "date": "9 December 2026",
+ "mp": 16,
+ "n": 20,
+ "m": {
+  "aerial": [
+   62.389,
+   1,
+   57.917,
+   1,
+   50.196
+  ],
+  "bigA": [
+   2.375,
+   13,
+   2.158,
+   9,
+   2.351
+  ],
+  "block": [
+   43.521,
+   1,
+   41.74,
+   2,
+   38.433
+  ],
+  "box": [
+   12.812,
+   2,
+   13.132,
+   1,
+   9.439
+  ],
+  "boxA": [
+   5.312,
+   1,
+   6.474,
+   2,
+   9.505
+  ],
+  "cpress": [
+   11.26,
+   1,
+   10.402,
+   2,
+   9.236
+  ],
+  "cross": [
+   3.062,
+   16,
+   3.789,
+   15,
+   3.865
+  ],
+  "crossA": [
+   2.375,
+   1,
+   3.026,
+   1,
+   3.873
+  ],
+  "fastGF": [
+   0.312,
+   3,
+   0.289,
+   2,
+   0.178
+  ],
+  "finish": [
+   0.751,
+   1,
+   0.196,
+   3,
+   0.09
+  ],
+  "fouls": [
+   10.812,
+   3,
+   9.474,
+   1,
+   12.362
+  ],
+  "ga": [
+   1.125,
+   3,
+   0.947,
+   2,
+   1.521
+  ],
+  "gf": [
+   3.875,
+   1,
+   2.5,
+   1,
+   1.505
+  ],
+  "gkShort": [
+   88.679,
+   1,
+   82.778,
+   1,
+   55.344
+  ],
+  "headGA": [
+   0.188,
+   15,
+   0.053,
+   1,
+   0.145
+  ],
+  "headGF": [
+   0.312,
+   1,
+   0.289,
+   3,
+   0.146
+  ],
+  "highTO": [
+   16.0,
+   1,
+   12.974,
+   2,
+   11.431
+  ],
+  "keep": [
+   -0.054,
+   9,
+   0.228,
+   1,
+   -0.096
+  ],
+  "lateGA": [
+   0.375,
+   10,
+   0.211,
+   1,
+   0.371
+  ],
+  "long": [
+   4.714,
+   20,
+   5.538,
+   20,
+   10.638
+  ],
+  "ownLoss": [
+   17.0,
+   1,
+   19.947,
+   1,
+   27.269
+  ],
+  "poss": [
+   68.625,
+   1,
+   68.316,
+   1,
+   49.913
+  ],
+  "ppda": [
+   5.993,
+   1,
+   5.735,
+   1,
+   9.678
+  ],
+  "pressShot": [
+   3.0,
+   1,
+   2.105,
+   3,
+   1.714
+  ],
+  "setGA": [
+   0.125,
+   3,
+   0.184,
+   4,
+   0.195
+  ],
+  "setGF": [
+   0.312,
+   4,
+   0.368,
+   2,
+   0.194
+  ],
+  "shots": [
+   20.5,
+   1,
+   18.211,
+   1,
+   13.637
+  ],
+  "shotsA": [
+   7.25,
+   1,
+   9.105,
+   1,
+   13.703
+  ],
+  "tilt": [
+   76.689,
+   1,
+   75.511,
+   1,
+   49.526
+  ],
+  "xg": [
+   3.124,
+   1,
+   2.304,
+   1,
+   1.415
+  ],
+  "xga": [
+   1.071,
+   2,
+   1.176,
+   4,
+   1.426
+  ]
+ },
+ "conceded": {
+  "goals": 18,
+  "fast": 4,
+  "six": 6,
+  "head": 3,
+  "set": 2
+ },
+ "league_conceded": {
+  "fast": 54,
+  "six": 82,
+  "head": 44,
+  "all": 446
+ },
+ "formations": [
+  [
+   "4-3-3",
+   11
+  ],
+  [
+   "4-2-3-1",
+   4
+  ],
+  [
+   "4-1-4-1",
+   1
+  ]
+ ],
+ "starters": {
+  "Joan Garcia": {
+   "starts": 15,
+   "pos": "GK",
+   "g": 0,
+   "a": 0
+  },
+  "Lamine Yamal": {
+   "starts": 15,
+   "pos": "FWR",
+   "g": 12,
+   "a": 10
+  },
+  "Pedri": {
+   "starts": 13,
+   "pos": "MC",
+   "g": 1,
+   "a": 3
+  },
+  "Raphinha": {
+   "starts": 13,
+   "pos": "FW",
+   "g": 21,
+   "a": 2
+  },
+  "Pau Cubarsi": {
+   "starts": 12,
+   "pos": "DC",
+   "g": 0,
+   "a": 1
+  },
+  "Gerard Martin": {
+   "starts": 12,
+   "pos": "DC",
+   "g": 1,
+   "a": 0
+  },
+  "Eric Garcia": {
+   "starts": 11,
+   "pos": "DR",
+   "g": 1,
+   "a": 0
+  },
+  "Fermin Lopez": {
+   "starts": 11,
+   "pos": "MC",
+   "g": 8,
+   "a": 6
+  },
+  "Anthony Gordon": {
+   "starts": 11,
+   "pos": "FWL",
+   "g": 3,
+   "a": 5
+  },
+  "Rodri": {
+   "starts": 10,
+   "pos": "MC",
+   "g": 1,
+   "a": 1
+  },
+  "Xavi Espart": {
+   "starts": 8,
+   "pos": "DL",
+   "g": 1,
+   "a": 0
+  },
+  "Joao Cancelo": {
+   "starts": 8,
+   "pos": "DL",
+   "g": 1,
+   "a": 1
+  },
+  "Karim Adeyemi": {
+   "starts": 6,
+   "pos": "FWL",
+   "g": 2,
+   "a": 2
+  },
+  "Marc Bernal": {
+   "starts": 5,
+   "pos": "DMC",
+   "g": 0,
+   "a": 1
+  },
+  "Jules Kounde": {
+   "starts": 5,
+   "pos": "DR",
+   "g": 1,
+   "a": 0
+  },
+  "Dani Olmo": {
+   "starts": 5,
+   "pos": "MC",
+   "g": 2,
+   "a": 4
+  },
+  "Andreas Christensen": {
+   "starts": 4,
+   "pos": "DC",
+   "g": 0,
+   "a": 1
+  },
+  "Gavi": {
+   "starts": 3,
+   "pos": "MC",
+   "g": 1,
+   "a": 0
+  }
+ },
+ "lists": {
+  "cb": {
+   "title": "A centre-back who wins headers and reads space, and still passes like Barcelona",
+   "stats": [
+    "aerial_pct",
+    "aerials_won",
+    "interceptions_padj",
+    "ground_duel_pct",
+    "pass_pct"
+   ],
+   "rows": [
+    {
+     "id": "fotmob:1523234",
+     "name": "Jon Martín",
+     "club": "Real Sociedad",
+     "club_now": "Real Sociedad",
+     "league": "ESP1",
+     "age": 20,
+     "value": 14767571,
+     "minutes": 2250,
+     "profile": 82,
+     "fit": 9.7,
+     "score": 95,
+     "pct": {
+      "aerial_pct": 86,
+      "aerials_won": 84,
+      "interceptions_padj": 82,
+      "ground_duel_pct": 76,
+      "pass_pct": 88
+     }
+    },
+    {
+     "id": "fotmob:844425",
+     "name": "Marc Guéhi",
+     "club": "Manchester City",
+     "club_now": "Manchester City",
+     "league": "ENG1",
+     "age": 25,
+     "value": 63771164,
+     "minutes": 3150,
+     "profile": 77,
+     "fit": 9.4,
+     "score": 83,
+     "pct": {
+      "aerial_pct": 76,
+      "aerials_won": 74,
+      "interceptions_padj": 87,
+      "ground_duel_pct": 72,
+      "pass_pct": 77
+     }
+    },
+    {
+     "id": "fotmob:1119461",
+     "name": "Loic Badé",
+     "club": "Bayer Leverkusen",
+     "club_now": null,
+     "league": "GER1",
+     "age": 26,
+     "value": 25390071,
+     "minutes": 1652,
+     "profile": 74,
+     "fit": 10.0,
+     "score": 99,
+     "pct": {
+      "aerial_pct": 73,
+      "aerials_won": 76,
+      "interceptions_padj": 74,
+      "ground_duel_pct": 73,
+      "pass_pct": 94
+     }
+    },
+    {
+     "id": "fotmob:1186228",
+     "name": "Josip Sutalo",
+     "club": "Ajax",
+     "club_now": "Lazio",
+     "league": "NED1",
+     "age": 26,
+     "value": 16694865,
+     "minutes": 1797,
+     "profile": 78,
+     "fit": 9.1,
+     "score": 83,
+     "pct": {
+      "aerial_pct": 70,
+      "aerials_won": 56,
+      "interceptions_padj": 97,
+      "ground_duel_pct": 89,
+      "pass_pct": 87
+     }
+    },
+    {
+     "id": "fotmob:917802",
+     "name": "Wesley Fofana",
+     "club": "Chelsea",
+     "club_now": "Chelsea",
+     "league": "ENG1",
+     "age": 25,
+     "value": 31055202,
+     "minutes": 1726,
+     "profile": 74,
+     "fit": 9.9,
+     "score": 96,
+     "pct": {
+      "aerial_pct": 83,
+      "aerials_won": 88,
+      "interceptions_padj": 98,
+      "ground_duel_pct": 25,
+      "pass_pct": 94
+     }
+    }
+   ]
+  },
+  "fb": {
+   "title": "A defending full-back, so Eric García can go back to centre-back",
+   "stats": [
+    "tackles_padj",
+    "interceptions_padj",
+    "ground_duel_pct",
+    "recoveries",
+    "key_passes"
+   ],
+   "rows": [
+    {
+     "id": "fotmob:873556",
+     "name": "Mauro Júnior",
+     "club": "PSV Eindhoven",
+     "club_now": "PSV Eindhoven",
+     "league": "NED1",
+     "age": 26,
+     "value": 16850611,
+     "minutes": 2086,
+     "profile": 94,
+     "fit": 9.8,
+     "score": 99,
+     "pct": {
+      "tackles_padj": 94,
+      "interceptions_padj": 99,
+      "ground_duel_pct": 81,
+      "recoveries": 100,
+      "key_passes": 80
+     }
+    },
+    {
+     "id": "fotmob:1238138",
+     "name": "Leandro Lozano",
+     "club": "Argentinos Juniors",
+     "club_now": "Boca Juniors",
+     "league": "ARG1",
+     "age": 26,
+     "value": 2537974,
+     "minutes": 3072,
+     "profile": 88,
+     "fit": 9.2,
+     "score": 95,
+     "pct": {
+      "tackles_padj": 94,
+      "interceptions_padj": 96,
+      "ground_duel_pct": 84,
+      "recoveries": 79,
+      "key_passes": 78
+     }
+    },
+    {
+     "id": "fotmob:1520065",
+     "name": "Lautaro Vargas",
+     "club": "Union",
+     "club_now": "Unión",
+     "league": "ARG1",
+     "age": 20,
+     "value": 3766980,
+     "minutes": 2139,
+     "profile": 85,
+     "fit": 9.5,
+     "score": 92,
+     "pct": {
+      "tackles_padj": 92,
+      "interceptions_padj": 65,
+      "ground_duel_pct": 88,
+      "recoveries": 94,
+      "key_passes": 44
+     }
+    },
+    {
+     "id": "fotmob:1227590",
+     "name": "Kyriani Sabbe",
+     "club": "Club Brugge",
+     "club_now": "Club Brugge",
+     "league": "BEL1",
+     "age": 21,
+     "value": 2728389,
+     "minutes": 1652,
+     "profile": 85,
+     "fit": 9.1,
+     "score": 94,
+     "pct": {
+      "tackles_padj": 93,
+      "interceptions_padj": 96,
+      "ground_duel_pct": 72,
+      "recoveries": 79,
+      "key_passes": 72
+     }
+    },
+    {
+     "id": "fotmob:807729",
+     "name": "Reece James",
+     "club": "Chelsea",
+     "club_now": "Chelsea",
+     "league": "ENG1",
+     "age": 26,
+     "value": 49913233,
+     "minutes": 1961,
+     "profile": 80,
+     "fit": 9.6,
+     "score": 99,
+     "pct": {
+      "tackles_padj": 81,
+      "interceptions_padj": 95,
+      "ground_duel_pct": 72,
+      "recoveries": 73,
+      "key_passes": 85
+     }
+    }
+   ]
+  },
+  "dm": {
+   "title": "A young ball-winner in front of the defence (Rodri is 30)",
+   "stats": [
+    "interceptions_padj",
+    "tackles_padj",
+    "recoveries",
+    "ground_duel_pct",
+    "pass_pct"
+   ],
+   "rows": [
+    {
+     "id": "fotmob:1137668",
+     "name": "Moisés Caicedo",
+     "club": "Chelsea",
+     "club_now": null,
+     "league": "ENG1",
+     "age": 24,
+     "value": 115011839,
+     "minutes": 2802,
+     "profile": 87,
+     "fit": 9.8,
+     "score": 98,
+     "pct": {
+      "interceptions_padj": 98,
+      "tackles_padj": 93,
+      "recoveries": 65,
+      "ground_duel_pct": 83,
+      "pass_pct": 96
+     }
+    },
+    {
+     "id": "fotmob:1136097",
+     "name": "Aidan Morris",
+     "club": "Middlesbrough",
+     "club_now": "Middlesbrough",
+     "league": "ENG2",
+     "age": 24,
+     "value": 7646782,
+     "minutes": 3293,
+     "profile": 78,
+     "fit": 9.8,
+     "score": 97,
+     "pct": {
+      "interceptions_padj": 42,
+      "tackles_padj": 88,
+      "recoveries": 80,
+      "ground_duel_pct": 82,
+      "pass_pct": 97
+     }
+    },
+    {
+     "id": "fotmob:1598170",
+     "name": "Samir El Mourabet",
+     "club": "Strasbourg",
+     "club_now": null,
+     "league": "FRA1",
+     "age": 20,
+     "value": 3192045,
+     "minutes": 2135,
+     "profile": 79,
+     "fit": 9.0,
+     "score": 92,
+     "pct": {
+      "interceptions_padj": 56,
+      "tackles_padj": 94,
+      "recoveries": 64,
+      "ground_duel_pct": 95,
+      "pass_pct": 86
+     }
+    },
+    {
+     "id": "fotmob:950199",
+     "name": "Morten Hjulmand",
+     "club": "Sporting CP",
+     "club_now": "Atlético Madrid",
+     "league": "POR1",
+     "age": 26,
+     "value": 49086564,
+     "minutes": 2325,
+     "profile": 77,
+     "fit": 9.3,
+     "score": 95,
+     "pct": {
+      "interceptions_padj": 31,
+      "tackles_padj": 76,
+      "recoveries": 87,
+      "ground_duel_pct": 99,
+      "pass_pct": 91
+     }
+    },
+    {
+     "id": "fotmob:1634839",
+     "name": "Milton Delgado",
+     "club": "Boca Juniors",
+     "club_now": "Boca Juniors",
+     "league": "ARG1",
+     "age": 20,
+     "value": 10219809,
+     "minutes": 1745,
+     "profile": 78,
+     "fit": 8.9,
+     "score": 89,
+     "pct": {
+      "interceptions_padj": 74,
+      "tackles_padj": 90,
+      "recoveries": 96,
+      "ground_duel_pct": 47,
+      "pass_pct": 81
+     }
+    }
+   ]
+  }
+ },
+ "sf_season": "2025-26"
+}
