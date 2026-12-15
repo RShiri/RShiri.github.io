@@ -213,6 +213,22 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
 .fit-why li.pro::marker { color: var(--rs-accent, #5fe8c6); }
 .fit-why li.con::marker { color: #ff5a6e; }
 .fit-h { margin: 22px 0 8px; font-size: 15px; }
+/* guided demo */
+.tour-btn { margin-top: 14px; padding: 9px 14px; background: transparent; color: var(--rs-accent); border: 1px solid var(--rs-accent); cursor: pointer; font: 600 12px/1 var(--rs-display); letter-spacing: .12em; text-transform: uppercase; }
+.tour-btn:hover { background: var(--rs-accent-soft); }
+.tour { position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 60; width: min(400px, calc(100vw - 32px)); background: var(--rs-panel, #111); border: 1px solid var(--rs-accent); padding: 16px 18px; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+.tour .step { font: 600 11px/1 var(--rs-display); letter-spacing: .16em; text-transform: uppercase; color: var(--rs-accent); }
+.tour h3 { margin: 8px 0 6px; font-size: 17px; color: var(--rs-ink); }
+.tour p { margin: 0 0 8px; line-height: 1.5; font-size: 14px; }
+.tour .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.tour button { padding: 8px 12px; border: 1px solid var(--rs-line-strong); background: transparent; color: var(--rs-ink); cursor: pointer; font: 600 12px/1 var(--rs-display); letter-spacing: .08em; }
+.tour button.go { background: var(--rs-accent); border-color: var(--rs-accent); color: #000; }
+.tour-hl { outline: 2px solid var(--rs-accent); outline-offset: 6px; transition: outline-color .3s; }
+@media (prefers-reduced-motion: reduce) { .tour-hl { transition: none; } }
+
+.fit-risk { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--rs-line, rgba(255,255,255,.14)); line-height: 1.5; }
+.fit-risk .big { font-family: var(--rs-display, inherit); font-size: 26px; font-weight: 700; color: var(--rs-ink, inherit); margin-inline-end: 6px; }
+.fit-risk p { margin: 6px 0 0; }
 </style>
 </head>
 <body>
@@ -225,6 +241,7 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
       <label class="season" id="seasonBox" hidden><span data-t="season">Season</span><select id="season"></select></label>
     </div>
     <div class="stats" id="stats"></div>
+    <button class="tour-btn" id="tourBtn" type="button">&#9654; 2-minute demo</button>
   </div>
 </header>
 
@@ -333,6 +350,7 @@ window.RS_ABOUT = {
       { h: "Similar players", p: "Cosine similarity of z-scored, league-adjusted per-90 rates within the same position. z-scoring compares a player's shape (more tackles than usual, fewer shots than usual), not raw volume. A metric a league does not publish counts as average. Each stat is pulled toward average by n / (n + k), n = 90s played, with k fitted per stat from how stable it is season to season, so a noisy stat from a few hundred minutes counts for less. Check: a player's own other season lands in his top 8 about 31% of the time, against about 2% by chance." },
       { h: "Overall score and profile", p: "Overall is the average of a player's percentiles on his position's metrics, ranked again 0-100 within the position. The profile label (creator, anchor, poacher and so on) is the family of metrics where his average percentile is highest. Open \"What the numbers mean\" under any player for every metric's definition." },
       { h: "Squad fit", p: "For a La Liga or Premier League club: six style traits (possession, press, aerial, crossing, territory, transition) from RSoccer's event data, each a z-score against the club's league. Style match = the player's mean percentile on the stats behind each trait, weighted by how strongly the club shows it. Need = his overall score against the minutes-weighted overall of the club's current starters at his position. Fit = half each, ranked 1 to 10 among every player at that position. It is a heuristic: it is not yet back-tested against real transfers." },
+      { h: "Transfer odds", p: "Next to the fit, the chance that the player becomes a regular at that club (half its minutes or more after he arrives). It is the logistic model from the back-test, trained on 1,469 real transfers from 2024-25 to 2025-26: minutes share at his club, age, market value, rating, overall score, minutes, position and the step up or down in league strength. It ranks moves only a little better than minutes alone (AUC 0.63 against 0.61), so it is a warning light, not a verdict. The current season's numbers stand in for the season before the move, so mid-season they are partial." },
       { h: "Tools", p: "Head to head compares two players metric by metric with a similarity score. The player map plots a position on any two metrics. The similar-players list filters by league, age and market value to find a replacement. Best value ranks players by how far their overall score sits above what their market value predicts. The shortlist is saved in your browser, and every player has a shareable link and a downloadable card." },
       { h: "Limits", p: "No free source publishes progressive passes or carries. Israel's league publishes no xG or xA. The league factor (β) is fitted on 765 players who changed leagues across three seasons, so it is an average: a single move can differ." }
     ]
@@ -346,6 +364,7 @@ window.RS_ABOUT = {
       { h: "חוזק ליגה", p: "החוזק של כל ליגה הוא ממוצע דירוג ClubElo של הקבוצות שלה. מדדי נפח התקפי (xG, בעיטות, מצבים שיצר וכו') מוכפלים ב־exp(β × הפרש Elo / 100) מול הפרמייר ליג, כך ש־0.5 xG ל־90 בבלגיה לא נקרא כמו 0.5 באנגליה. המתג בכל פרופיל מציג את הדירוג בלי התאמה, בתוך הליגה של השחקן." },
       { h: "שחקנים דומים", p: "דמיון קוסינוס על ערכים מתוקננים (z-score) ל־90 דקות, אחרי התאמה לחוזק הליגה, בתוך אותה עמדה. התקנון משווה את צורת הפרופיל (יותר תיקולים מהממוצע, פחות בעיטות), לא נפח גולמי. מדד שליגה לא מפרסמת נחשב ממוצע." },
       { h: "ציון כולל ופרופיל", p: "הציון הכולל הוא הממוצע של האחוזונים של השחקן במדדים של העמדה שלו, מדורג מחדש מ־0 עד 100 בתוך העמדה. תווית הפרופיל (יוצר, עוגן, חלוץ רחבה וכו') היא קבוצת המדדים שבה האחוזון הממוצע שלו הכי גבוה. תחת כל שחקן אפשר לפתוח \"מה המספרים אומרים\" ולקרוא הגדרה לכל מדד." },
+      { h: "סיכויי העברה", p: "ליד ההתאמה מופיע הסיכוי שהשחקן יהפוך לשחקן קבע במועדון (חצי מהדקות שלו או יותר אחרי שהגיע). זה מודל הרגרסיה הלוגיסטית מהבדיקה מול העברות אמיתיות, שאומן על 1,469 העברות מ־2024-25 ל־2025-26: חלק הדקות במועדון הנוכחי, גיל, שווי שוק, ציון, ציון כולל, דקות, עמדה, והמעבר לליגה חזקה או חלשה יותר. הוא מדרג העברות רק קצת יותר טוב מדקות לבד (AUC ‏0.63 מול 0.61), ולכן הוא נורת אזהרה ולא פסק דין. הנתונים של העונה הנוכחית משמשים כעונה שלפני המעבר, ובאמצע עונה הם חלקיים." },
       { h: "כלים", p: "ראש בראש משווה שני שחקנים מדד מול מדד, עם ציון דמיון. מפת השחקנים מציגה עמדה שלמה על שני מדדים לבחירה. רשימת השחקנים הדומים מסתננת לפי ליגה, גיל ושווי שוק כדי למצוא מחליף. \"הכי משתלם\" מדרג שחקנים לפי כמה הציון שלהם גבוה ממה ששווי השוק מנבא. רשימת המעקב נשמרת בדפדפן, ולכל שחקן יש קישור לשיתוף וכרטיס להורדה." },
       { h: "מגבלות", p: "אף מקור חינמי לא מפרסם מסירות או נשיאות כדור מתקדמות. ליגת העל לא מפרסמת xG ו־xA. מקדם חוזק הליגה (β) כויל על 765 שחקנים שעברו ליגה בשלוש עונות, ולכן הוא ממוצע: מעבר בודד יכול להיות שונה." }
     ]
@@ -940,6 +959,43 @@ window.RS_ABOUT = {
     transition: { phrase: "scores on the break", stat: function (v) { return v.toFixed(2) + " fast-break goals per game"; }, key: "fastGF", ms: ["dribbles", "xg_chain"] }
   };
   var SLOTS = { GK: 1, CB: 2, FB: 2, DM: 1, CM: 2, AM: 1, W: 2, FW: 1 };
+  // Transfer odds: the back-test's logistic model (backtest/export_model.py -> data/transfer_model.json).
+  // Chance that a player who moves to the club plays at least half its minutes. AUC 0.63 on the
+  // train summer: a weak signal, so the page shows it as a screen next to the fit, never as a verdict.
+  var TM = null;
+  function regularOdds(p, club) {
+    var c = clubs()[club], F = D.meta.league_factor || {};
+    if (!TM || !c || p.team === club || !F[c.league] || !F[p.league]) return null;
+    var x = {
+      prev_share: p.team_share, age: p.age, rating: p.rating, score: p.score,
+      log_value: p.value_eur == null ? null : Math.log(1 + p.value_eur),
+      log_prev_minutes: Math.log(1 + (p.minutes || 0)),
+      league_gap: Math.log(F[c.league]) - Math.log(F[p.league])
+    };
+    var z = TM.intercept, parts = [];
+    Object.keys(TM.numeric).forEach(function (f) {
+      var m = TM.numeric[f], v = x[f], miss = v == null || isNaN(v), d = m.w * ((miss ? m.median : v) - m.mean) / m.scale;
+      if (m.miss_w != null) d += m.miss_w * ((miss ? 1 : 0) - m.miss_mean) / m.miss_scale;
+      z += d; if (!miss) parts.push({ f: f, d: d });
+    });
+    var g = p.group === "DM" ? "CM" : p.group, dp = TM.pos_group[g] || 0;
+    z += dp; parts.push({ f: "pos", d: dp });
+    return { p: 1 / (1 + Math.exp(-z)), parts: parts, gap: x.league_gap };
+  }
+  function oddsWhy(p, o) {
+    var say = {
+      prev_share: function () { return "played " + Math.round(100 * p.team_share) + "% of his club's minutes"; },
+      league_gap: function () { return o.gap > 0.02 ? "a step up to a stronger league" : o.gap < -0.02 ? "a step down to a weaker league" : "a league of similar strength"; },
+      age: function () { return "age " + p.age; }, log_value: function () { return "market value " + money(p.value_eur); },
+      score: function () { return "overall " + Math.round(p.score); }, rating: function () { return "FotMob rating " + p.rating; },
+      log_prev_minutes: function () { return (p.minutes || 0).toLocaleString("en-US") + " minutes"; },
+      pos: function () { return "his position (" + grp(p.group === "DM" ? "CM" : p.group) + ")"; }
+    };
+    var big = o.parts.filter(function (q) { return Math.abs(q.d) >= 0.05; }).sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
+    var up = big.filter(function (q) { return q.d > 0; }).slice(0, 2), dn = big.filter(function (q) { return q.d < 0; }).slice(0, 2);
+    var list = function (a) { return listJoin(a.map(function (q) { return esc(say[q.f]()); })); };
+    return (up.length ? "Raises it: " + list(up) + ". " : "") + (dn.length ? "Lowers it: " + list(dn) + "." : "");
+  }
   var clubs = function () { return TS && TS.seasons[season] ? TS.seasons[season] : null; };
   function incumbents(club, g, except) {
     return players.filter(function (q) { return q.team === club && q.group === g && q !== except && q.score != null; })
@@ -993,6 +1049,17 @@ window.RS_ABOUT = {
     }
     return out;
   }
+  function oddsBox(p, club) {
+    var o = regularOdds(p, club);
+    if (!o) return "";
+    var avg = Math.round(100 * TM.success_rate);
+    return '<div class="fit-risk"><span class="big">' + Math.round(100 * o.p) + '%</span>chance he becomes a regular at ' + esc(club) +
+      " (half its minutes or more). The average transfer: " + avg + "%." +
+      '<p class="small">' + oddsWhy(p, o) + "</p>" +
+      '<p class="muted small">From a model of ' + TM.transfers.toLocaleString("en-US") + " real transfers (" + TM.season_t + " to " + TM.season_t1 + "). It ranks moves only a little better than minutes alone (AUC " +
+      TM.auc.toFixed(2) + " against " + TM.auc_prev_share.toFixed(2) + "), so read it as a warning light, not a verdict. " +
+      '<a href="backtest.html">How it was tested</a></p></div>';
+  }
   function renderFit() {
     var cl = clubs(), block = $("fitBlock");
     if (!cl || !current || current.score == null) { block.hidden = true; return; }
@@ -1010,18 +1077,18 @@ window.RS_ABOUT = {
       (own ? esc(p.name) + " already plays for " + esc(want) + ". Scored as if he were new:" : "Fit for " + esc(want)) +
       '</div><div class="muted small">Style match ' + Math.round(f.style) + "/100 · top " + Math.max(1, 100 - Math.round(100 * pool.filter(function (x) { return x.r < f.raw; }).length / pool.length)) + "% of " +
       pool.length.toLocaleString("en-US") + " " + esc(grp(p.group, true)) + "</div></div></div><ul class=\"fit-why\">" +
-      fitReasons(p, want, f).map(function (r) { return '<li class="' + (r.good ? "pro" : "con") + '">' + r.html + "</li>"; }).join("") + "</ul>";
+      fitReasons(p, want, f).map(function (r) { return '<li class="' + (r.good ? "pro" : "con") + '">' + r.html + "</li>"; }).join("") + "</ul>" + oddsBox(p, want);
     keepSelects($("fitFilters"), filterControls("q", true));
     var fl = readFilters($("fitFilters"));
     var top = pool.filter(function (x) { return passes(x.p, fl); }).slice(-10).reverse();
     $("fitListTitle").textContent = "Best fits for " + want + " · " + grp(p.group, true);
     $("fitList").innerHTML = "<table><thead><tr><th class=\"num\">Fit</th><th>" + t("player") + "</th><th>" + t("team") + "</th><th>" + t("league") + "</th>" +
       (has.age ? '<th class="num">' + t("age") + "</th>" : "") + (has.value ? '<th class="num">' + t("value") + "</th>" : "") +
-      '<th class="num">' + t("minutes") + '</th><th class="num">Overall</th></tr></thead><tbody>' + top.map(function (x) {
-        var q = x.p;
+      '<th class="num">' + t("minutes") + '</th><th class="num">Overall</th>' + (TM ? '<th class="num" title="Chance he becomes a regular at ' + esc(want) + ' (back-test model)">Regular</th>' : "") + '</tr></thead><tbody>' + top.map(function (x) {
+        var q = x.p, od = TM ? regularOdds(q, want) : null;
         return '<tr data-id="' + esc(q.id) + '"><td class="num score">' + fitScore(x.r, pool) + "</td><td>" + playerCell(q) + "</td><td>" + teamCell(q) + "</td><td>" + esc(lg(q.league)) + "</td>" +
           (has.age ? '<td class="num">' + (q.age == null ? "–" : q.age) + "</td>" : "") + (has.value ? '<td class="num">' + money(q.value_eur) + "</td>" : "") +
-          '<td class="num">' + q.minutes.toLocaleString("en-US") + '</td><td class="num">' + Math.round(q.score) + "</td></tr>";
+          '<td class="num">' + q.minutes.toLocaleString("en-US") + '</td><td class="num">' + Math.round(q.score) + "</td>" + (TM ? '<td class="num">' + (od ? Math.round(100 * od.p) + "%" : "–") + "</td>" : "") + "</tr>";
       }).join("") + "</tbody></table>";
   }
 
@@ -1356,19 +1423,104 @@ window.RS_ABOUT = {
       if (h.season && h.season !== season && seasons.indexOf(h.season) >= 0) { switchSeason(h.season, h.a, h.b); return; }
       if (byId[h.a] && (byId[h.a] !== current || (h.b && byId[h.b] !== compare))) open(h.a, h.b, false);
     });
-    window.addEventListener("sitelangchange", function (e) { lang = e.detail === "he" ? "he" : "en"; renderStatic(); });
+    window.addEventListener("sitelangchange", function (e) { lang = e.detail === "he" ? "he" : "en"; renderStatic(); tourLabel(); if (tourAt >= 0) tourShow(tourAt); });
   }
 
+
+  /* ------------------------------------------------------------ guided demo */
+  // A club's question walked through the real tools: need -> shortlist -> profile -> fit and odds
+  // -> alternatives on the same budget. Starts from the header button or ?demo=1 in the link.
+  var TOUR = { club: "Brighton & Hove Albion", group: "W", league: "FRA1", age: "23", value: "20000000" }, tourAt = -1, tourPick = null;
+  function tourClub() {
+    var cl = clubs(); if (!cl) return null;
+    if (cl[TOUR.club]) return TOUR.club;
+    var eng = Object.keys(cl).filter(function (n) { return cl[n].league === "ENG1"; }).sort();
+    return eng[0] || Object.keys(cl)[0];
+  }
+  function setSel(box, key, v) { var el = box.querySelector('select[data-f="' + key + '"]'); if (el && el.querySelector('option[value="' + v + '"]')) el.value = v; }
+  function focusOn(el) {
+    document.querySelectorAll(".tour-hl").forEach(function (x) { x.classList.remove("tour-hl"); });
+    if (!el) return;
+    el.classList.add("tour-hl");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 24, behavior: reduce || document.hidden ? "auto" : "smooth" });
+  }
+  var TOUR_STEPS = [
+    function () {
+      $("fGroup").value = TOUR.group; fillMetrics(); $("fMetric").value = "_overall"; $("fLeague").value = TOUR.league;
+      setSel($("findFilters"), "age", TOUR.age); setSel($("findFilters"), "value", TOUR.value); renderFinder();
+      var tr = $("finder").querySelector("tr[data-open]"); tourPick = tr ? byId[tr.getAttribute("data-open")] : null;
+      focusOn($("finder").closest("section"));
+      var c = tourClub();
+      return lang === "he"
+        ? ["הצורך", c + " צריכה כנף מליגה 1 הצרפתית: עד גיל 23, עד 20 מיליון אירו.", "Scout Finder מדרג כל כנף ב־12 ליגות לפי ציון כולל מול אותה עמדה, אחרי התאמה לחוזק הליגה. כאן מסוננים לפי הליגה, הגיל והתקציב."]
+        : ["The need", c + " need a winger from Ligue 1: 23 or younger, €20m or less.", "Scout Finder ranks every winger in 12 leagues by an overall score against the same position, adjusted for league strength. Here it is filtered to that league, age and budget."];
+    },
+    function () {
+      if (tourPick) open(tourPick.id, null, false);
+      focusOn($("card").closest(".profile") || $("card"));
+      var n = tourPick ? tourPick.name : "";
+      return lang === "he"
+        ? ["המועמד", "פותחים את הראשון ברשימה: " + n + ".", "אחוזונים מול כל הכנפיים, הרדאר מול השחקן הכי דומה לו, והערת סקאוטינג שנכתבת רק מהמספרים."]
+        : ["The candidate", "Open the top name: " + n + ".", "Percentiles against every winger, a radar against his closest statistical match, and a scouting note written only from the numbers."];
+    },
+    function () {
+      var c = tourClub();
+      if (TS && c) { renderFit(); $("fitClub").value = c; renderFit(); }
+      focusOn($("fitBlock").hidden ? null : $("fitBlock"));
+      return lang === "he"
+        ? ["התאמה וסיכון", "האם הוא מתאים ל־" + c + "?", "ציון ההתאמה (1-10) מגיע מסגנון המשחק של המועדון בנתוני האירועים של RSoccer ומהשוואה לכנפיים שלו היום. מתחת: הסיכוי שהוא יהפוך לשחקן קבע, ממודל שנבדק מול 1,469 העברות אמיתיות. זה סיגנל חלש, ולכן הוא מוצג כנורת אזהרה."]
+        : ["Fit and risk", "Does he suit " + c + "?", "The fit (1-10) comes from the club's style in RSoccer's event data and a comparison with its current wingers. Below it: the chance he becomes a regular, from a model tested on 1,469 real transfers. It is a weak signal, so it is shown as a warning light."];
+    },
+    function () {
+      renderSimilarFilters(); setSel($("simFilters"), "age", TOUR.age); setSel($("simFilters"), "value", TOUR.value); renderSimilar();
+      focusOn($("similar").closest("section"));
+      return lang === "he"
+        ? ["חלופות", "אם הוא יקר מדי או שהסיכון גבוה:", "הפרופילים הכי דומים, באותו גיל ובאותו תקציב. מסמנים כוכב כדי לבנות רשימת מעקב ולהוריד כרטיס שחקן."]
+        : ["Alternatives", "If he is too expensive or the risk is high:", "The closest profiles, at the same age and budget. Star any of them to build a shortlist and download a player card."];
+    },
+    function () {
+      focusOn(null); window.scrollTo({ top: 0, behavior: "auto" });
+      return lang === "he"
+        ? ["זהו", "צורך ← רשימה קצרה ← התאמה וסיכון ← חלופות.", 'איך נבדק מודל הסיכון: <a href="backtest.html">בדיקה מול העברות אמיתיות</a>. כל המשחקים והקבוצות: <a href="../RSoccer/">RSoccer</a>.']
+        : ["That's the loop", "Need → shortlist → fit and risk → alternatives.", 'How the risk model was tested: <a href="backtest.html">back-test against real transfers</a>. Every match and club behind the style numbers: <a href="../RSoccer/">RSoccer</a>.'];
+    }
+  ];
+  function tourShow(i) {
+    if (!players.length) return;
+    tourAt = i;
+    var box = $("tour");
+    if (!box) { box = document.createElement("div"); box.id = "tour"; box.className = "tour"; box.setAttribute("role", "dialog"); box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
+    box.dir = lang === "he" ? "rtl" : "ltr";
+    var txt = TOUR_STEPS[i](), last = i === TOUR_STEPS.length - 1, he = lang === "he";
+    box.innerHTML = '<div class="step">' + (he ? "הדגמה" : "Demo") + " · " + (i + 1) + "/" + TOUR_STEPS.length + " · " + esc(txt[0]) + "</div><h3>" + esc(txt[1]) + "</h3><p>" + txt[2] + "</p>" +
+      '<div class="row">' + (i ? '<button type="button" data-tour="back">' + (he ? "הקודם" : "Back") + "</button>" : "") +
+      '<button type="button" data-tour="end">' + (last ? (he ? "סגירה" : "Close") : (he ? "יציאה" : "Exit")) + "</button>" +
+      (last ? "" : '<button type="button" class="go" data-tour="next">' + (he ? "הבא" : "Next") + "</button>") + "</div>";
+    var go = box.querySelector(".go"); if (go) go.focus();
+  }
+  function tourLabel() { $("tourBtn").innerHTML = "&#9654; " + (lang === "he" ? "הדגמה של 2 דקות" : "2-minute demo"); }
+  function tourEnd() { tourAt = -1; focusOn(null); var b = $("tour"); if (b) b.remove(); }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tour]"); if (!b) return;
+    var a = b.getAttribute("data-tour");
+    if (a === "next") tourShow(tourAt + 1); else if (a === "back") tourShow(tourAt - 1); else tourEnd();
+  });
+  document.addEventListener("keydown", function (e) { if (tourAt >= 0 && e.key === "Escape") tourEnd(); });
+  $("tourBtn").addEventListener("click", function () { tourShow(0); });
+  tourLabel();
   lang = document.documentElement.getAttribute("data-site-lang") === "he" ? "he" : "en";
-  renderStatic(); wire();
+  renderStatic(); wire(); tourLabel();
   fetch("data/team_style.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (d) { TS = d; if (current) renderFit(); });
+  fetch("data/transfer_model.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    .then(function (d) { TM = d; if (current && TS) renderFit(); });
   // data/seasons.json lists the season files when there is more than one; without it, one season.
   fetch("data/seasons.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (s) {
     if (s && s.seasons && s.seasons.length) { seasons = s.seasons; season = DEFAULT_SEASON = s["default"] || s.seasons[0]; }
     var h = parseHash();
     if (h.season && seasons.indexOf(h.season) >= 0) season = h.season;
-    return switchSeason(season, h.a, h.b);
+    return switchSeason(season, h.a, h.b).then(function () { if (/[?&]demo(=|&|$)/.test(location.search)) tourShow(0); });
   }).catch(function (err) { $("loading").textContent = "Could not load the data (" + err.message + ")"; });
 })();
 </script>
