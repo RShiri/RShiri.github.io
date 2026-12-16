@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Ram Shiri - Football Data &amp; Recruitment Analysis</title>
-<meta name="description" content="Ram Shiri - Data Engineering student at Ben-Gurion University building football recruitment tools on his own data and models: a 12-league player-scouting engine, an xG model and live analytics for four competitions. Open to analyst, data operations and data engineering roles." />
+<meta name="description" content="Ram Shiri - Data Engineering student at Ben-Gurion University building football recruitment tools on his own data and models: a 12-league player-scouting engine, an xG model and live analytics for four competitions. Open to football data science, recruitment analysis and data engineering roles." />
 <meta name="author" content="Ram Shiri" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Ram Shiri - Football Data &amp; Recruitment Analysis" />
@@ -24,6 +24,7 @@
 <script>document.documentElement.setAttribute("data-theme","dark");</script>
 <link rel="stylesheet" id="styleC" href="styles.css?v=26" />
 <link rel="stylesheet" id="styleA" href="style-a.css?v=5" />
+<link rel="stylesheet" href="sampler.css?v=1" />
 <script>/* two looks while choosing: C (HUD, default) and A (matchday); the switch in the nav flips them */
 (function(){var v="c";try{v=localStorage.getItem("site-style")==="a"?"a":"c"}catch(e){}
 document.getElementById("styleA").disabled=v!=="a";document.getElementById("styleC").disabled=v==="a";
@@ -56,7 +57,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       <a href="#about">About</a>
     </nav>
     <button class="style-switch lang-switch" id="langSwitch" type="button" lang="he">עברית</button>
-    <button class="style-switch" id="styleSwitch" type="button" aria-label="Switch design"><span class="hide-sm">Style </span><b>C</b><span aria-hidden="true">/</span><b>A</b></button>
+    <button class="style-switch" id="styleSwitch" type="button" aria-label="Switch design" hidden><span class="hide-sm">Style </span><b>C</b><span aria-hidden="true">/</span><b>A</b></button>
     <a class="btn btn--solid btn--sm" href="assets/Ram_Shiri_CV.pdf" download><span class="hide-sm">Download&nbsp;</span>CV</a>
   </div>
 </header>
@@ -65,9 +66,9 @@ document.documentElement.setAttribute("data-style",v);})();</script>
 <span id="top"></span>
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="sys"><span class="blink" aria-hidden="true"></span>Online · open to analyst, data ops and data engineering roles</p>
+    <p class="sys"><span class="blink" aria-hidden="true"></span>Online · open to football data, recruitment and data engineering roles</p>
     <h1 data-he-html="ניתוח גיוס שחקנים,<br /><span class=&quot;hl&quot;>על הדאטה</span><br />והמודלים שלי.">Football recruitment,<br /><span class="hl">on my own</span><br />data and models.</h1>
-    <p class="lead">I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model tested on a season it never saw, and live analytics for four competitions. Data and football is what I build even when nobody asks.</p>
+    <p class="lead">I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model tested on a season it never saw, and live analytics for four competitions. Data and football are what I build even when nobody asks.</p>
     <div class="readouts">
       <div><b>3,880</b><span>Players scouted</span></div>
       <div><b>4,000+</b><span>Matches analysed</span></div>
@@ -78,8 +79,58 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       <a class="btn btn--line" href="assets/Ram_Shiri_CV.pdf" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
     </div>
   </div>
-  <div class="panel hero-panel">
-    <div class="ph"><span>Target · Lamine Yamal · 2025/26</span><span class="viz-stats" id="shotStats"></span></div>
+  <div class="panel hero-panel sampler" id="sampler">
+    <div class="smp-tabs" role="tablist" aria-label="A sample from each project">
+      <button class="smp-tab" type="button" role="tab" id="smpt-sf" aria-controls="smp-sf" aria-selected="true" tabindex="0">Scout Finder</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-fit" aria-controls="smp-fit" aria-selected="false" tabindex="-1">Squad Fit</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-report" aria-controls="smp-report" aria-selected="false" tabindex="-1">Report</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-xg" aria-controls="smp-xg" aria-selected="false" tabindex="-1">xG model</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-rsoccer" aria-controls="smp-rsoccer" aria-selected="false" tabindex="-1">RSoccer</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-winprob" aria-controls="smp-winprob" aria-selected="false" tabindex="-1">Win prob</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-wc" aria-controls="smp-wc" aria-selected="false" tabindex="-1">World Cup</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-amb" aria-controls="smp-amb" aria-selected="false" tabindex="-1">AMB</button>
+      <button class="smp-tab" type="button" role="tab" id="smpt-nba" aria-controls="smp-nba" aria-selected="false" tabindex="-1">NBA</button>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-sf" aria-labelledby="smpt-sf">
+      <div class="ph smp-ph"><span>Scout Finder · Lamine Yamal · winger · 2025/26</span><a class="btn btn--sm btn--line smp-open" href="scout-finder/" target="_blank" rel="noopener">Open Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <div class="smp-body">
+        <div class="smp-who" id="smpSfWho"><!-- filled by JS --></div>
+        <div class="smp-bars" id="smpSfBars"><!-- filled by JS from assets/data/sf_compare.json --></div>
+      </div>
+      <p class="smp-note">Percentile against every winger in 12 leagues, adjusted for league strength. Search any of 3,880 players, find who plays like him somewhere cheaper, and check how a move might go.</p>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-fit" aria-labelledby="smpt-fit" hidden>
+      <div class="ph smp-ph"><span>Squad Fit · tested on real transfers</span><a class="btn btn--sm btn--line smp-open" href="scout-finder/backtest.html#squad-fit" target="_blank" rel="noopener">How it was tested<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <div class="smp-body">
+        <p class="smp-q">Did players who fit the club they joined become regulars more often?</p>
+        <div class="smp-split">
+          <div><span>Top half of Squad Fit</span><i style="--w:53.8%"></i><b>54%</b></div>
+          <div><span>Bottom half</span><i style="--w:36.3%"></i><b>36%</b></div>
+        </div>
+        <ul class="smp-cases">
+          <li><b class="ok">✓</b>Lammens → Man United<span>high fit, became the starter</span></li>
+          <li><b class="ok">✓</b>Mbeumo → Man United<span>high fit, became a regular</span></li>
+          <li><b class="no">✗</b>Raba → Valencia<span>high fit, did not (a miss)</span></li>
+          <li><b class="no">✗</b>Igor Julio → West Ham<span>low fit, did not</span></li>
+        </ul>
+      </div>
+      <p class="smp-note">182 moves into La Liga and Premier League clubs in summer 2025, scored only with data from the season before. Regular = half the club's minutes or more. A small sample: most of the signal comes from need against the current starters, and it does not yet add to the transfer-odds model.</p>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-report" aria-labelledby="smpt-report" hidden>
+      <div class="ph smp-ph"><span>Recruitment brief · FC Barcelona · Jan 2027</span><a class="btn btn--sm btn--line smp-open" href="reports/barcelona/" target="_blank" rel="noopener">Read the brief<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <div class="smp-body">
+        <p class="smp-q">Few shots against, but good ones.</p>
+        <div class="smp-kpis"><div><b>7.2</b><span>shots allowed per game, 1st of 20</span></div><div><b>33%</b><span>of them are big chances; La Liga 17%</span></div><div><b>4 of 18</b><span>goals conceded from fast breaks</span></div></div>
+        <ul class="smp-cases">
+          <li><b class="ok">1</b>A centre-back who wins headers and still passes<span>Jon Martín, Real Sociedad, 20 · fit 9.7</span></li>
+          <li><b class="ok">2</b>A defending full-back, so Eric García can go back to centre-back</li>
+          <li><b class="ok">3</b>A young ball-winner in front of the defence<span>Rodri is 30</span></li>
+        </ul>
+      </div>
+      <p class="smp-note">Written from my own event data, 16 La Liga matches into 2026-27. Weak spots first, then three player profiles with candidates from 12 leagues.</p>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-xg" aria-labelledby="smpt-xg" hidden>
+      <div class="ph smp-ph"><span>xG model · Lamine Yamal · 2025/26</span><span class="smp-ph-r"><span class="viz-stats" id="shotStats"></span><a class="btn btn--sm btn--line smp-open" href="xg-model/" target="_blank" rel="noopener">Open the xG model<svg class="ic"><use href="#i-arrow"/></svg></a></span></div>
     <div class="pitch-wrap"><svg id="shotmap" viewBox="0 0 680 345" role="img" aria-label="Lamine Yamal shot map">
           <defs>
             <linearGradient id="goalDot" x1="0" y1="0" x2="1" y2="1">
@@ -107,6 +158,32 @@ document.documentElement.setAttribute("data-style",v);})();</script>
           <span class="lg-size"><i></i><i></i><i></i> size = xG</span>
           <span class="lg-path"><i></i> shot path → goal</span>
         </div><div class="chart-tip" id="shotTip">Tap or hover a shot. Dot size is xG from my model; highlighted dots are goals.</div></div>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-rsoccer" aria-labelledby="smpt-rsoccer" hidden>
+      <div class="ph smp-ph"><span>RSoccer · four competitions, one site</span><a class="btn btn--sm btn--line smp-open" href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener">Open RSoccer<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <a class="smp-shot" href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/smp/rsoccer.webp" alt="RSoccer home: results, fixtures and league leaders across La Liga, Premier League, Champions League and Serie A" width="960" height="600" loading="lazy" /></a>
+      <div class="smp-kpis"><div><b>4,000+</b><span>matches since 2022-23</span></div><div><b>100,000+</b><span>shots valued by my xG</span></div><div><b>4</b><span>competitions, rebuilt on a schedule</span></div></div>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-winprob" aria-labelledby="smpt-winprob" hidden>
+      <div class="ph smp-ph"><span>Win probability · minute by minute</span><a class="btn btn--sm btn--line smp-open" href="winprob-model/" target="_blank" rel="noopener">Open the model<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <a class="smp-shot" href="winprob-model/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/smp/winprob-model.webp" alt="Win-probability model page" width="960" height="600" loading="lazy" /></a>
+      <div class="smp-kpis"><div><b>3,272</b><span>matches</span></div><div><b>864</b><span>tested blind</span></div><div><b>1</b><span>model, four sites</span></div></div>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-wc" aria-labelledby="smpt-wc" hidden>
+      <div class="ph smp-ph"><span>World Cup 2026 · tournament hub</span><a class="btn btn--sm btn--line smp-open" href="https://rshiri.github.io/XWORLDCUPTWIT/wc2026_dashboard/index.html" target="_blank" rel="noopener">Open the hub<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <a class="smp-shot" href="https://rshiri.github.io/XWORLDCUPTWIT/wc2026_dashboard/index.html" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/smp/wc2026.webp" alt="World Cup 2026 hub: group tables" width="960" height="600" loading="lazy" /></a>
+      <div class="smp-kpis"><div><b>104</b><span>matches</span></div><div><b>3</b><span>World Cups</span></div><div><b>every</b><span>shot and goal build-up</span></div></div>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-amb" aria-labelledby="smpt-amb" hidden>
+      <div class="ph smp-ph"><span>AMB · AI agent that designs LEGO</span><a class="btn btn--sm btn--line smp-open" href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener">Open the demo<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <a class="smp-shot" href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/smp/amb.webp" alt="AMB: describe a model and the agent designs it" width="960" height="600" loading="lazy" /></a>
+      <div class="smp-kpis"><div><b>97%</b><span>readable signs vs 39% baseline</span></div><div><b>191</b><span>tests</span></div><div><b>3</b><span>repair rounds max</span></div></div>
+    </div>
+    <div class="smp-pane" role="tabpanel" id="smp-nba" aria-labelledby="smpt-nba" hidden>
+      <div class="ph smp-ph"><span>NBA · Israeli players, updated daily</span><a class="btn btn--sm btn--line smp-open" href="https://rshiri.github.io/nba-dashboard/" target="_blank" rel="noopener">Open the dashboard<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+      <a class="smp-shot" href="https://rshiri.github.io/nba-dashboard/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/img/smp/nba.webp" alt="NBA dashboard: Deni Avdija season card" width="960" height="600" loading="lazy" /></a>
+      <div class="smp-kpis"><div><b>daily</b><span>GitHub Action refresh</span></div><div><b>14</b><span>shot zones</span></div><div><b>0</b><span>servers</span></div></div>
+    </div>
   </div>
 </section>
 
@@ -115,7 +192,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   <div class="grid">
     <a class="proj proj--xl" href="scout-finder/" target="_blank" rel="noopener">
       <img src="assets/img/scout-finder.png?v=2" alt="" loading="lazy" />
-      <span class="meta"><span class="tag">Recruitment</span><span class="pt">Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">Pick a player and see where he ranks in his position across 12 leagues, who plays like him somewhere cheaper, and a scouting note written only from the numbers. Back-tested against 1,469 real transfers.</span><span class="stack">Python · Pandas · FotMob data</span></span>
+      <span class="meta"><span class="tag">Recruitment</span><span class="pt">Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">Pick a player and see where he ranks in his position across 12 leagues, who plays like him somewhere cheaper, and a scouting note written only from the numbers. Back-tested against 1,469 real transfers, and its squad-fit score against 182 moves into La Liga and Premier League clubs.</span><span class="stack">Python · Pandas · FotMob data</span></span>
     </a>
     <a class="proj" href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener">
       <img src="assets/img/rsoccer.png?v=2" alt="" loading="lazy" />
@@ -314,7 +391,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Recruitment starts with a question like "who plays like this, somewhere cheaper?". After FBref lost its advanced stats in 2026 there was no free tool to answer it across leagues.</dd></div>
         <div><dt>Data</dt><dd>Per-match player stats from FotMob for three seasons in twelve leagues: the big five, Portugal, the Netherlands, Belgium, the Championship, Brazil, Argentina and Israel. 3,880 players in 2025-26.</dd></div>
-        <div><dt>Method</dt><dd>Season totals become per-90 rates, ranked within each of eight position groups. A league-strength factor fitted on 765 players who changed leagues makes a Belgian winger comparable with a Premier League one, and cosine similarity on z-scored rates finds the closest profiles anywhere. A back-test on 1,469 real transfers checks whether the numbers say anything about a move working out.</dd></div>
+        <div><dt>Method</dt><dd>Season totals become per-90 rates, ranked within each of eight position groups. A league-strength factor fitted on 765 players who changed leagues makes a Belgian winger comparable with a Premier League one, and cosine similarity on z-scored rates finds the closest profiles anywhere. A back-test on 1,469 real transfers checks whether the numbers say anything about a move working out, and a second one checks the squad-fit score: of 182 moves into La Liga and Premier League clubs, 54% of the top half by fit became regulars, against 36% of the bottom half.</dd></div>
         <div><dt>Result</dt><dd>Search any player for positional percentiles, a head to head, a replacement list with age, value and contract filters, and a scouting note written only from the numbers.</dd></div>
       </dl></details>
     </li>

@@ -799,6 +799,8 @@
 
   /* temporary design switch: flips between style C (styles.css) and style A (style-a.css) */
   var styleBtn = $("#styleSwitch");
+  /* visitors see one look; the switch shows for ?design or once style A was picked */
+  if (styleBtn && (/[?&]design\b/.test(location.search) || document.documentElement.getAttribute("data-style") === "a")) styleBtn.hidden = false;
   if (styleBtn) styleBtn.addEventListener("click", function () {
     var next = document.documentElement.getAttribute("data-style") === "a" ? "c" : "a";
     $("#styleA").disabled = next !== "a"; $("#styleC").disabled = next === "a";
@@ -828,4 +830,45 @@
     });
   }
   syncOffsiteStyle();
+  /* =====================================================================
+     Hero sampler: one real piece of each project, with a link to it.
+     Tabs follow the WAI-ARIA tabs pattern (arrow keys, Home, End).
+     ===================================================================== */
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("#sampler .smp-tab"));
+    if (!tabs.length) return;
+    function show(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(t); });
+      t.addEventListener("keydown", function (e) {
+        var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        show(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+
+    /* Scout Finder sample: one player's percentiles from the same file as the comparison below */
+    var bars = $("#smpSfBars"), who = $("#smpSfWho");
+    if (!bars) return;
+    fetch("assets/data/sf_compare.json?v=1", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+      var p = d.players.filter(function (x) { return x.n === "Lamine Yamal"; })[0] || d.players[0];
+      var labels = d.groups[p.g] || [];
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+      who.innerHTML = "<b>" + esc(p.n) + "</b><span>" + esc(p.t) + ", " + p.a + " · <em>#" + p.r + " of " + (d.of[p.g] || "?") + "</em> wingers</span>";
+      bars.innerHTML = labels.map(function (l, k) {
+        var v = p.p[k]; if (v == null) return "";
+        return '<div class="smp-bar' + (v < 50 ? " low" : "") + '"><span title="' + esc(l[1]) + '">' + esc(l[1]) + '</span><i style="--w:' + v + '%"></i><b>' + v + "</b></div>";
+      }).join("");
+    }).catch(function () { bars.innerHTML = '<p class="smp-note">The sample did not load. <a href="scout-finder/">Open Scout Finder</a>.</p>'; });
+  })();
 })();

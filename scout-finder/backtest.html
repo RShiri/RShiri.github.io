@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Transfer Back-test · Ram Shiri</title>
-<meta name="description" content="Does what we know about a player predict whether his transfer works out? A back-test on 1,469 real moves." />
+<meta name="description" content="Does what we know about a player predict whether his transfer works out? A back-test on 1,469 real moves, and of the squad-fit score on 182 moves into La Liga and Premier League clubs." />
 <meta name="author" content="Ram Shiri" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/brand/brand.css" />
@@ -52,7 +52,7 @@ footer { padding: 24px 0 48px; }
 <main class="wrap" id="app"><p>Loading…</p></main>
 <script>
 (function () {
-  var D, lang = "en";
+  var D, F, lang = "en";
   var pct = function (x) { return Math.round(x * 100) + "%"; };
   var num = function (x) { return x.toLocaleString("en-US"); };
   var T = {
@@ -167,15 +167,41 @@ footer { padding: 24px 0 48px; }
       "<section><h2>" + t.story + "</h2><ol>" + t.steps().map(function (x) { return "<li><b>" + x[0] + "</b> " + x[1] + "</li>"; }).join("") + "</ol></section>" +
       "<section><h2>" + t.verdict + '</h2><p>' + t.read(D.model_minus_prev_share, m.model, m.prev_share) + '</p><div class="scroll"><table dir="ltr"><thead><tr>' +
       t.metric.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + '</tbody></table></div><p class="note" style="margin-top:12px">' + t.ev() + "</p></section>" +
+      fitSection(F) +
       "<section><h2>" + t.desc + '</h2><div class="charts">' + charts + '</div><p class="note">' + t.overall() + "</p></section>" +
       "<section><h2>" + t.calib + "</h2><p>" + t.calibText + '</p><div class="calib">' + calibration(D.calibration, t) + '<div class="scroll"><table><thead><tr>' +
       t.calTable.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + cal + "</tbody></table></div></div></section>" +
       "<section><h2>" + t.limits + "</h2><ul>" + t.lim().map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></section>";
+    if (F && !jumped && location.hash === "#squad-fit") { jumped = true; document.getElementById("squad-fit").scrollIntoView(); }
+  }
+  var jumped = false;
+
+  /* Squad fit, checked the same way (backtest/squad_fit.py -> data/squad_fit_backtest.json). English only for now. */
+  function fitSection(F) {
+    if (!F) return "";
+    var q = F.quartiles, h = F.halves, a = F.auc;
+    var rows = [["Top half by fit", h.top], ["Bottom half by fit", h.bottom]].map(function (x) {
+      return { label: x[0], rate: x[1].success, n: x[1].n };
+    });
+    var qrows = ["Q1", "Q2", "Q3", "Q4"].map(function (k, i) {
+      return { label: ["Lowest quarter", "Second", "Third", "Highest quarter"][i], rate: q[k].success, n: q[k].n };
+    });
+    var names = { fit: "Squad fit", need: "Need part only (vs current starters)", style: "Style part only", score: "Player's overall score", prev_share: "Previous club minutes share" };
+    var trs = ["fit", "need", "style", "score", "prev_share"].map(function (k) {
+      return '<tr' + (k === "fit" ? ' class="model"' : "") + "><td>" + names[k] + "</td><td>" + a[k].auc.toFixed(3) + "</td><td>" + a[k].ci90[0].toFixed(3) + " to " + a[k].ci90[1].toFixed(3) + "</td></tr>";
+    }).join("");
+    return '<section id="squad-fit"><h2>Squad fit, checked the same way</h2>' +
+      "<p>Scout Finder's squad fit says how well a player suits a club: half style match, half need against the club's current starters at his position. Here it is scored for every move into a La Liga or Premier League club in " + F.season + ", using only that season's data: " + F.moves + " moves into " + F.clubs + " clubs, of which " + pct(F.success_rate) + " became regulars.</p>" +
+      '<div class="charts"><div class="chart"><h3>Became a regular</h3>' + bars(rows, T.en) + '</div><div class="chart"><h3>By quarter of fit</h3>' + bars(qrows, T.en) + "</div></div>" +
+      '<p style="margin-top:16px">Moves with a higher fit worked out more often: ' + pct(h.top.success) + " against " + pct(h.bottom.success) + " (90% interval for the gap " + pct(h.gap_ci90[0]) + " to " + pct(h.gap_ci90[1]) + "). But the signal is modest, and most of it is need and the player's own quality: fit and overall score correlate " + F.corr_fit_score.toFixed(2) + ", and style on its own is weak. Added to the transfer-odds model above, it does not improve it on this sample. So on the page, fit is a first filter and the odds sit next to it.</p>" +
+      '<div class="scroll"><table dir="ltr"><thead><tr><th>Score (no fitting)</th><th>AUC</th><th>90% interval</th></tr></thead><tbody>' + trs + "</tbody></table></div>" +
+      '<p class="note" style="margin-top:12px">Raw scores, nothing fitted, so there is no cross-validation to do; the intervals come from 4,000 bootstrap draws. ' + F.moves + " moves is a small sample. Players need 900+ minutes in " + F.season + " to have a profile. The test pair waits for the end of 2026-27, like the main back-test.</p></section>";
   }
 
   window.addEventListener("sitelangchange", function (e) { lang = e.detail === "he" ? "he" : "en"; render(); });
   lang = document.documentElement.getAttribute("data-site-lang") === "he" ? "he" : "en";
   fetch("data/backtest_train.json").then(function (r) { return r.json(); }).then(function (d) { D = d; render(); });
+  fetch("data/squad_fit_backtest.json").then(function (r) { return r.json(); }).then(function (d) { F = d; render(); }).catch(function () {});
 })();
 </script>
 </body>
