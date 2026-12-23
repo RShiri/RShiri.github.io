@@ -29,14 +29,14 @@ html[data-site-style="d"] {
   --rs-bg: #ffffff; --rs-bg-soft: #f3f5ef; --rs-panel: #f3f5ef; --rs-panel-2: #e8ebe2;
   --rs-line: #d9ddd2; --rs-line-strong: #a3aa99;
   --rs-ink: #11140f; --rs-body: #2f352b; --rs-muted: #565d50;
-  --rs-accent: #456b00; --rs-accent-ink: #ffffff; --rs-accent-soft: #eef7cf;
+  --rs-accent: #456b00; --rs-accent-ink: #ffffff; --rs-accent-soft: #f1f5e0;
   --rs-goal: #8746d6;
   --rs-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --rs-text: "Barlow", ui-sans-serif, system-ui, sans-serif;
   --rs-radius: 0px;
 }
 html[data-site-style="d"] .rs-bar { --rs-bg: #11140f; --rs-line: #343a30; --rs-line-strong: #4b5346; --rs-ink: #f7f9f3; --rs-muted: #a9b0a1;
-  --rs-accent: #d7ff3a; --rs-accent-soft: rgba(255, 255, 255, .08); color-scheme: dark; }
+  --rs-accent: #d5e3a1; --rs-accent-soft: rgba(255, 255, 255, .08); color-scheme: dark; }
 
 .rs-bar { position: relative; z-index: 1000; display: flex; align-items: center; gap: 20px; min-height: 44px; padding: 0 clamp(16px, 3vw, 32px);
   background: var(--rs-bg); border-bottom: 1px solid var(--rs-line); font: 500 12px/1 var(--rs-text); color: var(--rs-muted); }

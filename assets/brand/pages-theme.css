@@ -248,11 +248,11 @@ html.rs-explainer[data-site-style] .eyebrow .stage-no { display: inline-block; m
    4. Daylight (html[data-site-style="d"]): Matchday's shapes on a white page
    ========================================================================= */
 html.rs-page[data-site-style="d"] { color-scheme: light; }
-html.rs-page[data-site-style="d"] ::selection { background: #11140f; color: #d7ff3a; }
+html.rs-page[data-site-style="d"] ::selection { background: #11140f; color: #d5e3a1; }
 html.rs-page[data-site-style="d"] :focus-visible { outline-color: #11140f; }
 html.rs-page[data-site-style="d"] body { background: #fff; }
 html.rs-explainer[data-site-style="d"] {
-  --line-soft: #e4e7de; --floodlight-dim: #5a7a14; --floodlight-wash: #eef7cf;
+  --line-soft: #e4e7de; --floodlight-dim: #5a7a14; --floodlight-wash: #f1f5e0;
   --whistle: #a85400; --whistle-dim: #cf8a45; --whistle-wash: #fdf0e2;
   --dusk: #6a45c9; --dusk-dim: #9d85dc; --dusk-wash: #f0ebfc;
 }

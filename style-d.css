@@ -20,34 +20,34 @@
   --c: #456b00;
   --accent: #456b00;
   --accent-ink: #ffffff;
-  --accent-soft: #eef7cf;
+  --accent-soft: #f1f5e0;
   --goal: #456b00;
 }
 body { background-image: none; overflow-x: clip; }
-::selection { background: #11140f; color: #d7ff3a; }
+::selection { background: #11140f; color: #d5e3a1; }
 :focus-visible { outline-color: #11140f; }
 .btn--solid:hover { background: #365400; }
 .more:hover { color: #11140f; }
 
 /* the bar stays dark */
 .nav { --ink: #f7f9f3; --body: #d3d8cc; --muted: #a9b0a1; --line: #343a30; --line-strong: #4b5346; --bg: #11140f; --bg-soft: #1a1e17; --plate: #1a1e17;
-  --c: #d7ff3a; --accent: #d7ff3a; --accent-ink: #11140f; color-scheme: dark; background: #11140f; color: var(--body); }
-.nav :focus-visible { outline-color: #d7ff3a; }
+  --c: #d5e3a1; --accent: #d5e3a1; --accent-ink: #11140f; color-scheme: dark; background: #11140f; color: var(--body); }
+.nav :focus-visible { outline-color: #d5e3a1; }
 .nav .btn--solid:hover { background: #e6ff7a; }
 
 /* hero: one flat field of lime, edge to edge */
 .hero { position: relative; isolation: isolate; padding-bottom: clamp(40px, 6vh, 72px); }
-.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #d7ff3a; }
-.hero-copy { --c: #11140f; --accent-ink: #d7ff3a; --line: rgba(17, 20, 15, .28); --line-strong: #11140f; --muted: #2c3127; --body: #11140f; }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #d5e3a1; }
+.hero-copy { --c: #11140f; --accent-ink: #d5e3a1; --line: rgba(17, 20, 15, .28); --line-strong: #11140f; --muted: #2c3127; --body: #11140f; }
 .hero-copy .btn--solid:hover { background: #2c3127; }
 .hero-copy .hl { color: #11140f; box-shadow: inset 0 -.12em #11140f; }
 .hero-panel { background: #fff; }
 
 /* featured work: the caption sits on a dark strip over the picture */
-.proj { --ink: #fff; --body: #e2e6dc; --c: #d7ff3a; --accent-ink: #11140f; background: #11140f; }
+.proj { --ink: #fff; --body: #e2e6dc; --c: #d5e3a1; --accent-ink: #11140f; background: #11140f; }
 
 /* the contact block keeps the lime field */
-.contact { background: #d7ff3a; color: #11140f; --accent-ink: #11140f; --c: #d7ff3a; }
+.contact { background: #d5e3a1; color: #11140f; --accent-ink: #11140f; --c: #d5e3a1; }
 
 /* pitches: grass, with the light marks they were drawn with */
 :is(#shotmap, #takeonmap, #mcShotmap, #mcReplay) > rect:first-of-type { fill: #14522d; }
@@ -61,4 +61,4 @@ body { background-image: none; overflow-x: clip; }
 .mc-team i { border-color: rgba(17, 20, 15, .4); }
 .sfc-b em { color: #b3123a; }
 .smp-tab[aria-selected="true"] { color: #fff; }
-.tooltip { --ink: #f7f9f3; --body: #d3d8cc; --muted: #a9b0a1; --c: #d7ff3a; }
+.tooltip { --ink: #f7f9f3; --body: #d3d8cc; --muted: #a9b0a1; --c: #d5e3a1; }
