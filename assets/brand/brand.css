@@ -23,6 +23,21 @@ html[data-site-style="a"] {
   --rs-radius: 0px;
 }
 
+/* Daylight: white page, dark text, one flat lime field; the bar stays dark. Lime is unreadable on white, so text and
+   lines use its dark green. The same look as RSoccer's design D. */
+html[data-site-style="d"] {
+  --rs-bg: #ffffff; --rs-bg-soft: #f3f5ef; --rs-panel: #f3f5ef; --rs-panel-2: #e8ebe2;
+  --rs-line: #d9ddd2; --rs-line-strong: #a3aa99;
+  --rs-ink: #11140f; --rs-body: #2f352b; --rs-muted: #565d50;
+  --rs-accent: #456b00; --rs-accent-ink: #ffffff; --rs-accent-soft: #eef7cf;
+  --rs-goal: #8746d6;
+  --rs-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --rs-text: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --rs-radius: 0px;
+}
+html[data-site-style="d"] .rs-bar { --rs-bg: #11140f; --rs-line: #343a30; --rs-line-strong: #4b5346; --rs-ink: #f7f9f3; --rs-muted: #a9b0a1;
+  --rs-accent: #d7ff3a; --rs-accent-soft: rgba(255, 255, 255, .08); color-scheme: dark; }
+
 .rs-bar { position: relative; z-index: 1000; display: flex; align-items: center; gap: 20px; min-height: 44px; padding: 0 clamp(16px, 3vw, 32px);
   background: var(--rs-bg); border-bottom: 1px solid var(--rs-line); font: 500 12px/1 var(--rs-text); color: var(--rs-muted); }
 .rs-bar a { color: inherit; text-decoration: none; }
@@ -36,8 +51,8 @@ html[data-site-style="a"] {
 .rs-bar__style b { font-weight: 700; }
 .rs-bar__style b.on { color: var(--rs-accent); }
 .rs-bar :focus-visible { outline: 2px solid var(--rs-accent); outline-offset: 3px; }
-html[data-site-style="a"] .rs-bar__brand { font-style: italic; font-size: 18px; letter-spacing: .04em; }
-html[data-site-style="a"] .rs-bar__style { transform: skewX(-12deg); }
+html:is([data-site-style="a"], [data-site-style="d"]) .rs-bar__brand { font-style: italic; font-size: 18px; letter-spacing: .04em; }
+html:is([data-site-style="a"], [data-site-style="d"]) .rs-bar__style { transform: skewX(-12deg); }
 .rs-bar__about, .rs-bar__lang { padding: 6px 10px; border: 1px solid var(--rs-line-strong); background: transparent; color: var(--rs-ink);
   font: 600 11px/1 var(--rs-display); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
 .rs-bar__about { border-color: var(--rs-accent); color: var(--rs-accent); }
@@ -47,7 +62,7 @@ html[data-site-style="a"] .rs-bar__style { transform: skewX(-12deg); }
 .rs-bar[dir="rtl"] .rs-bar__back, .rs-bar[dir="rtl"] .rs-bar__about { font-family: "IBM Plex Sans Hebrew", var(--rs-text); letter-spacing: 0; font-size: 13px; }
 .rs-bar[dir="rtl"] .rs-bar__back span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
 html[data-site-lang="he"] [dir="auto"] { font-family: "IBM Plex Sans Hebrew", "IBM Plex Sans", system-ui, sans-serif; }
-html[data-site-style="a"] .rs-bar__about, html[data-site-style="a"] .rs-bar__lang { transform: skewX(-12deg); }
+html:is([data-site-style="a"], [data-site-style="d"]) :is(.rs-bar__about, .rs-bar__lang) { transform: skewX(-12deg); }
 
 /* About panel: a side sheet with the detailed explanation */
 .rs-about { position: fixed; inset: 0; z-index: 2000; }
@@ -60,7 +75,7 @@ html[data-site-style="a"] .rs-bar__about, html[data-site-style="a"] .rs-bar__lan
 .rs-about__close { float: inline-end; padding: 6px 12px; border: 1px solid var(--rs-line-strong); background: transparent; color: var(--rs-ink); font: 600 12px/1 var(--rs-text); cursor: pointer; }
 .rs-about h2 { margin: 6px 0 14px; font: 700 30px/1.05 var(--rs-display); text-transform: uppercase; color: var(--rs-ink); letter-spacing: 0; }
 .rs-about[dir="rtl"] h2, .rs-about[dir="rtl"] h3 { font-family: "IBM Plex Sans Hebrew", var(--rs-text); text-transform: none; letter-spacing: 0; }
-html[data-site-style="a"] .rs-about h2 { font-style: italic; font-size: 38px; }
+html:is([data-site-style="a"], [data-site-style="d"]) .rs-about h2 { font-style: italic; font-size: 38px; }
 .rs-about__intro { font-size: 17px; color: var(--rs-ink); margin: 0 0 22px; }
 .rs-about section { border-top: 1px solid var(--rs-line); padding: 16px 0 4px; }
 .rs-about h3 { margin: 0 0 6px; font: 600 13px/1.2 var(--rs-display); letter-spacing: .16em; text-transform: uppercase; color: var(--rs-accent); }
@@ -75,7 +90,7 @@ body.rs-about-open { overflow: hidden; }
   .rs-bar .rs-long { display: none; }
   .rs-bar .rs-short { display: inline; }
   .rs-bar__brand { font-size: 13px; letter-spacing: .14em; }
-  html[data-site-style="a"] .rs-bar__brand { font-size: 16px; }
+  html:is([data-site-style="a"], [data-site-style="d"]) .rs-bar__brand { font-size: 16px; }
   .rs-bar__back { font-size: 16px; padding: 4px 2px; }
   .rs-bar__about, .rs-bar__lang, .rs-bar__style { padding: 6px 8px; }
   .rs-bar__end { gap: 6px; }

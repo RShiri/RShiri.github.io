@@ -29,13 +29,7 @@
 .smp-bar.low i::after { background: var(--muted); }
 .smp-bar b { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-/* Squad Fit: two bars and four real moves */
-.smp-split { display: grid; gap: 9px; margin-bottom: 14px; }
-.smp-split div { display: grid; grid-template-columns: 11em 1fr 3em; align-items: center; gap: 10px; font-size: 13.5px; }
-.smp-split i { height: 12px; background: var(--line); position: relative; }
-.smp-split i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); }
-.smp-split div + div i::after { background: var(--muted); }
-.smp-split b { font: 700 20px/1 var(--font); color: var(--ink); text-align: right; }
+/* short lists */
 .smp-cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 14px; color: var(--ink); }
 .smp-cases li { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .smp-cases li span { color: var(--muted); font-size: 13px; }
@@ -58,7 +52,6 @@
   .smp-ph { flex-direction: column; align-items: flex-start; }
   .smp-ph-r { justify-content: flex-start; }
   .smp-bar { grid-template-columns: minmax(0, 9.5em) 1fr 2.2em; font-size: 12.5px; }
-  .smp-split div { grid-template-columns: 8.5em 1fr 2.6em; }
   .smp-kpis b { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .smp-shot img { transition: none; } }

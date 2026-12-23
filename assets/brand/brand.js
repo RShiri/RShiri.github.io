@@ -3,7 +3,7 @@
      <link rel="stylesheet" href="https://rshiri.github.io/assets/brand/brand.css">
      <script src="https://rshiri.github.io/assets/brand/brand.js"></script>
 
-   Look: sets html[data-site-style="c"|"a"] from localStorage "site-style" (shared with the
+   Look: sets html[data-site-style="c"|"a"|"d"] from localStorage "site-style" (shared with the
    portfolio; ?style=a|c in the URL wins and is remembered) and fires "sitestylechange".
 
    Language: sets html[data-site-lang="en"|"he"] from localStorage "site-lang" (?lang=he|en
@@ -34,7 +34,11 @@
   }
   function save(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
-  root.setAttribute("data-site-style", pref("site-style", "style", ["c", "a"], "c"));
+  /* D (Daylight, the light look) only where the page says it has it: <html data-rs-styles="c a d">.
+     Sites that load this file from elsewhere keep C and A until they add their own light colours. */
+  var STYLES = (root.getAttribute("data-rs-styles") || "c a").split(" ");
+  var NAMES = { c: "HUD", a: "Matchday", d: "Daylight" };
+  root.setAttribute("data-site-style", pref("site-style", "style", STYLES, "c"));
   /* Hebrew is parked for now (Ram, 2026-12-09): the switch is hidden and every page opens in
      English. The translations stay; ?lang=he still shows them for a check. Set true to bring it back. */
   var LANG_UI = false;
@@ -172,6 +176,7 @@
     ab.innerHTML = '<span class="rs-long">' + esc(u.about) + '</span><span class="rs-short">' + esc(u.aboutShort) + "</span>";
     var lb = bar.querySelector(".rs-bar__lang"); lb.textContent = u.lang; lb.setAttribute("aria-label", u.langLabel);
     bar.querySelectorAll(".rs-bar__style b").forEach(function (el) { el.classList.toggle("on", el.textContent.toLowerCase() === style()); });
+    var sb = bar.querySelector("button.rs-bar__style"); if (sb) sb.setAttribute("aria-label", "Switch design, now " + NAMES[style()]);
   }
   function setLang(v) {
     root.setAttribute("data-site-lang", v); save("site-lang", v);
@@ -195,7 +200,7 @@
       '<a class="rs-bar__back" href="' + HOME + '#builds"><span aria-hidden="true">&larr;</span> <span class="rs-long"></span></a>' +
       '<button class="rs-bar__about" type="button" hidden></button>' +
       '<span class="rs-bar__end"><button class="rs-bar__lang" type="button"></button>' +
-      '<button class="rs-bar__style" type="button" aria-label="Switch design" dir="ltr"><b>C</b><span aria-hidden="true">/</span><b>A</b></button></span>';
+      '<button class="rs-bar__style" type="button" aria-label="Switch design" dir="ltr">' + STYLES.map(function (s) { return "<b>" + s.toUpperCase() + "</b>"; }).join('<span aria-hidden="true">/</span>') + "</button></span>";
     document.body.insertBefore(bar, document.body.firstChild);
 
     var panel = document.createElement("div");
@@ -211,7 +216,7 @@
     if (!LANG_UI) bar.querySelector(".rs-bar__lang").hidden = true;
     bar.querySelector(".rs-bar__lang").addEventListener("click", function () { setLang(lang() === "he" ? "en" : "he"); });
     bar.querySelector(".rs-bar__style").addEventListener("click", function () {
-      var next = style() === "a" ? "c" : "a";
+      var next = STYLES[(STYLES.indexOf(style()) + 1) % STYLES.length];
       root.setAttribute("data-site-style", next); save("site-style", next); refreshBar();
       window.dispatchEvent(new CustomEvent("sitestylechange", { detail: next }));
     });

@@ -797,13 +797,11 @@
     } else load();
   })();
 
-  /* temporary design switch: flips between style C (styles.css) and style A (style-a.css) */
+  /* design switch: C (styles.css), A (style-a.css), D (style-a.css + style-d.css) */
   var styleBtn = $("#styleSwitch");
-  /* visitors see one look; the switch shows for ?design or once style A was picked */
-  if (styleBtn && (/[?&]design\b/.test(location.search) || document.documentElement.getAttribute("data-style") === "a")) styleBtn.hidden = false;
   if (styleBtn) styleBtn.addEventListener("click", function () {
-    var next = document.documentElement.getAttribute("data-style") === "a" ? "c" : "a";
-    $("#styleA").disabled = next !== "a"; $("#styleC").disabled = next === "a";
+    var next = { c: "a", a: "d", d: "c" }[document.documentElement.getAttribute("data-style")] || "c";
+    $("#styleA").disabled = next === "c"; $("#styleC").disabled = next !== "c"; $("#styleD").disabled = next !== "d";
     document.documentElement.setAttribute("data-style", next);
     try { localStorage.setItem("site-style", next); } catch (e) {}
     syncOffsiteStyle();
@@ -824,7 +822,7 @@
 
   /* the NBA app lives on another origin and can't read localStorage: pass the look in its URL */
   function syncOffsiteStyle() {
-    var v = document.documentElement.getAttribute("data-style") === "a" ? "a" : "c";
+    var v = document.documentElement.getAttribute("data-style") === "c" ? "c" : "a";
     $$('a[href*="streamlit.app"]').forEach(function (a) {
       var u = new URL(a.href); u.searchParams.set("style", v); a.href = u.toString();
     });

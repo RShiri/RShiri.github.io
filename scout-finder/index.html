@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="rs-page rs-scout">
+<html lang="en" class="rs-page rs-scout" data-rs-styles="c a d">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,6 +14,7 @@
    page follows the C (HUD) and A (Matchday) looks without its own theme file. */
 :root { --hi: #3ddc97; --lo: #ff6b6b; --maxw: 1180px; }
 html[data-site-style] { color-scheme: dark; }
+html[data-site-style="d"] { color-scheme: light; --hi: #0b7a3e; --lo: #c20f33; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--rs-bg); color: var(--rs-body); font: 15px/1.55 var(--rs-text); }
 html[data-site-lang="he"] body { font-family: "IBM Plex Sans Hebrew", var(--rs-text); }
@@ -24,7 +25,7 @@ button, input, select { font: inherit; color: inherit; }
 header.hero { padding: 40px 0 20px; border-bottom: 1px solid var(--rs-line); }
 .kicker { font: 600 12px/1 var(--rs-display); letter-spacing: .2em; text-transform: uppercase; color: var(--rs-accent); }
 h1 { margin: 10px 0 8px; font: 700 clamp(34px, 6vw, 58px)/1 var(--rs-display); color: var(--rs-ink); letter-spacing: .02em; text-transform: uppercase; }
-html[data-site-style="a"] h1, html[data-site-style="a"] h2 { font-style: italic; font-weight: 800; }
+html:is([data-site-style="a"], [data-site-style="d"]) :is(h1, h2) { font-style: italic; font-weight: 800; }
 .lead { max-width: 760px; margin: 0; color: var(--rs-body); }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font: 600 13px/1 var(--rs-display); letter-spacing: .1em; text-transform: uppercase; color: var(--rs-muted); }
 .stats b { color: var(--rs-ink); font-size: 18px; margin-inline-end: 6px; }
@@ -44,7 +45,7 @@ h2 { margin: 0 0 12px; font: 700 20px/1.1 var(--rs-display); letter-spacing: .08
 .hits .n { color: var(--rs-ink); font-weight: 600; }
 .chip { display: inline-block; padding: 3px 7px; border: 1px solid var(--rs-line-strong); font: 600 11px/1 var(--rs-display); letter-spacing: .1em; color: var(--rs-muted); white-space: nowrap; }
 .chip.g { color: var(--rs-accent); border-color: var(--rs-accent); }
-html[data-site-style="a"] .chip { transform: skewX(-10deg); }
+html:is([data-site-style="a"], [data-site-style="d"]) .chip { transform: skewX(-10deg); }
 
 /* profile */
 .profile { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
@@ -72,6 +73,7 @@ html[data-site-style="a"] .chip { transform: skewX(-10deg); }
 .radar .me { fill: var(--rs-accent-soft); stroke: var(--rs-accent); stroke-width: 2; }
 .radar .vs { fill: rgba(255, 61, 242, .10); stroke: var(--rs-goal); stroke-width: 1.5; stroke-dasharray: 5 4; }
 html[data-site-style="a"] .radar .vs { fill: rgba(255, 255, 255, .06); stroke: #f5f7fa; }
+html[data-site-style="d"] .radar .vs { fill: rgba(135, 70, 214, .10); }
 .radar text { fill: var(--rs-muted); font: 500 11px var(--rs-text); }
 .legend { display: flex; gap: 16px; justify-content: center; font-size: 13px; margin-top: 6px; }
 .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-inline-end: 6px; vertical-align: middle; background: var(--rs-accent); }
@@ -108,7 +110,7 @@ footer p { max-width: 860px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .btn { padding: 8px 12px; background: transparent; border: 1px solid var(--rs-line-strong); color: var(--rs-ink); cursor: pointer; font: 600 12px/1 var(--rs-display); letter-spacing: .1em; text-transform: uppercase; }
 .btn:hover, .btn:focus-visible { border-color: var(--rs-accent); color: var(--rs-accent); }
-html[data-site-style="a"] .btn { transform: skewX(-10deg); }
+html:is([data-site-style="a"], [data-site-style="d"]) .btn { transform: skewX(-10deg); }
 .chip.arch { color: var(--rs-accent-ink); background: var(--rs-accent); border-color: var(--rs-accent); }
 .h2h-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
 .h2h-head .side { min-width: 0; }
@@ -194,7 +196,7 @@ a.pc { text-decoration: none; } a.pc .n { text-decoration: underline; text-under
 .h2h-head .side > div { min-width: 0; }
 section.block > h2 { display: flex; align-items: center; gap: 10px; }
 section.block > h2::before { content: ""; width: 4px; height: 18px; background: var(--rs-accent); flex: none; }
-html[data-site-style="a"] section.block > h2::before { transform: skewX(-12deg); }
+html:is([data-site-style="a"], [data-site-style="d"]) section.block > h2::before { transform: skewX(-12deg); }
 .panel { box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 30px -18px rgba(0, 0, 0, .6); }
 th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
 @media (max-width: 640px) {

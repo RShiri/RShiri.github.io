@@ -455,7 +455,7 @@ img { max-width: 100%; display: block; }
 .style-switch { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; background: transparent; color: var(--muted);
   border: 1px solid var(--line-strong); cursor: pointer; font: 600 12px/1 var(--font); letter-spacing: .14em; text-transform: uppercase; }
 .style-switch b { color: var(--muted); font-weight: 700; }
-html[data-style="c"] .style-switch b:first-of-type, html[data-style="a"] .style-switch b:last-of-type { color: var(--c); }
+html[data-style="c"] .style-switch b:nth-of-type(1), html[data-style="a"] .style-switch b:nth-of-type(2), html[data-style="d"] .style-switch b:nth-of-type(3) { color: var(--c); }
 .style-switch:hover { border-color: var(--c); color: var(--ink); }
 @media (max-width: 1000px) { .style-switch { margin-left: auto; } .nav-inner .btn { margin-left: 0 !important; } }
 @media (max-width: 420px) { .style-switch { padding: 0 8px; letter-spacing: .06em; } .nav-inner { gap: 10px; } }

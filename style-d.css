@@ -1,0 +1,64 @@
+/* ===========================================================================
+   Ram Shiri - portfolio, style D "Daylight": a match played in the afternoon.
+   Loaded after style-a.css and uses its layout and shapes; only the colours
+   change. White page, dark text, a lime field at the top and in the contact
+   block, pitches in grass green. Lime is unreadable on white, so text, lines
+   and buttons use its dark green (#456b00). Same look as RSoccer's design D.
+   =========================================================================== */
+:root, html[data-theme="dark"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f3f5ef;
+  --bg-raise: #e8ebe2;
+  --plate: #f3f5ef;
+  --panel: #f3f5ef;
+  --line: #d9ddd2;
+  --line-strong: #a3aa99;
+  --ink: #11140f;
+  --body: #2f352b;
+  --muted: #565d50;
+  --c: #456b00;
+  --accent: #456b00;
+  --accent-ink: #ffffff;
+  --accent-soft: #eef7cf;
+  --goal: #456b00;
+}
+body { background-image: none; overflow-x: clip; }
+::selection { background: #11140f; color: #d7ff3a; }
+:focus-visible { outline-color: #11140f; }
+.btn--solid:hover { background: #365400; }
+.more:hover { color: #11140f; }
+
+/* the bar stays dark */
+.nav { --ink: #f7f9f3; --body: #d3d8cc; --muted: #a9b0a1; --line: #343a30; --line-strong: #4b5346; --bg: #11140f; --bg-soft: #1a1e17; --plate: #1a1e17;
+  --c: #d7ff3a; --accent: #d7ff3a; --accent-ink: #11140f; color-scheme: dark; background: #11140f; color: var(--body); }
+.nav :focus-visible { outline-color: #d7ff3a; }
+.nav .btn--solid:hover { background: #e6ff7a; }
+
+/* hero: one flat field of lime, edge to edge */
+.hero { position: relative; isolation: isolate; padding-bottom: clamp(40px, 6vh, 72px); }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #d7ff3a; }
+.hero-copy { --c: #11140f; --accent-ink: #d7ff3a; --line: rgba(17, 20, 15, .28); --line-strong: #11140f; --muted: #2c3127; --body: #11140f; }
+.hero-copy .btn--solid:hover { background: #2c3127; }
+.hero-copy .hl { color: #11140f; box-shadow: inset 0 -.12em #11140f; }
+.hero-panel { background: #fff; }
+
+/* featured work: the caption sits on a dark strip over the picture */
+.proj { --ink: #fff; --body: #e2e6dc; --c: #d7ff3a; --accent-ink: #11140f; background: #11140f; }
+
+/* the contact block keeps the lime field */
+.contact { background: #d7ff3a; color: #11140f; --accent-ink: #11140f; --c: #d7ff3a; }
+
+/* pitches: grass, with the light marks they were drawn with */
+:is(#shotmap, #takeonmap, #mcShotmap, #mcReplay) > rect:first-of-type { fill: #14522d; }
+.shot.blocked, .mc-shot.home.blocked, .mc-shot.away.blocked { fill: #0b2615; }
+.shot-path.goal { stroke: #d7ff3a; }
+.lg-path i { border-top-color: #456b00; }
+.lg-saved { border: 1px solid var(--line-strong); }
+.lg-line i { background: #14522d; }
+
+/* small texts that were light on dark */
+.mc-team i { border-color: rgba(17, 20, 15, .4); }
+.sfc-b em { color: #b3123a; }
+.smp-tab[aria-selected="true"] { color: #fff; }
+.tooltip { --ink: #f7f9f3; --body: #d3d8cc; --muted: #a9b0a1; --c: #d7ff3a; }

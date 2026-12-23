@@ -7,7 +7,7 @@ no dependencies. Published with **GitHub Pages** at <https://rshiri.github.io/>.
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole page (nav, hero, about, live analytics, projects, contact) |
-| `styles.css` | Base brand - Space Grotesk + Inter, indigo→cyan accent |
+| `styles.css`, `style-a.css`, `style-d.css` | The three designs the switch in the bar turns: C "HUD" (default), A "Matchday", D "Daylight" (A's layout, light colours). Project pages take theirs from `assets/brand/`; a page offers D with `<html data-rs-styles="c a d">` |
 | `main.js` | Nav, scrollspy, theme toggle, the interactive shot / take-on maps, the Argentina match centre (picker, stat bars, shot map, goal replays), and the F1 lap-by-lap race-progression chart |
 | `sample.html` | Redesign preview (loads `styles.css` + `sample.css`, `noindex`) - "player card" hero, richer project cards |
 | `sample.css` | Overrides layered on top of `styles.css` for the `sample.html` redesign |
