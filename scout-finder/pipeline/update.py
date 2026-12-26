@@ -35,7 +35,7 @@ def run(*args: str) -> None:
 
 
 def push() -> None:
-    files = ["data/seasons.json"] + [str(p.relative_to(ROOT)) for p in
+    files = ["data/seasons.json", "data/stints.csv", "data/page"] + [str(p.relative_to(ROOT)) for p in
                                      sorted((ROOT / "data").glob("universe_*.json"))]
     run("git", "add", *files)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
@@ -64,6 +64,9 @@ def main() -> None:
     sys.argv = ["fetch_players"]
     fetch_players.main()
     run(sys.executable, "-m", "pipeline.build", "--fotmob", "--elo-date", ELO_DATE)
+    # The page's own files: every season total first (the learned look-alikes read them), then the split.
+    run(sys.executable, "-m", "pipeline.export_stints")
+    run(sys.executable, "-m", "pipeline.page_data")
     if a.push:
         push()
 
