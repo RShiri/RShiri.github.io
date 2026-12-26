@@ -43,10 +43,12 @@ const OUT = process.env.SHOTS;  // optional folder for screenshots
     check(s.bars >= 3 && s.similar === 10 && s.finder > 0 && s.h2h >= 3 && s.note >= 2 && s.dots > 50 && /\d/.test(s.overall) && s.avatars >= 11 && s.fit === 10, `${name}: page incomplete ${JSON.stringify(s)}`);
     check(!s.overflow, `${name}: page scrolls sideways`);
     if (name === "c-en") {
+      await page.click("#askEx button"); await page.waitForSelector("#askRows li");
+      check(new URL(page.url()).searchParams.has("ask"), "c-en: the question is not in the address");
       // Search, open, then compare through the head-to-head picker.
       await page.fill("#q", "pedri"); await page.keyboard.press("Enter");
       await page.waitForFunction(() => document.querySelector("#card h2").textContent === "Pedri");
-      await page.fill("#q2", "rice"); await page.keyboard.press("Enter");
+      await page.fill("#q2", "declan rice"); await page.keyboard.press("Enter");
       await page.waitForFunction(() => /Rice/.test(document.querySelector("#h2h .side.b").textContent));
       check(decodeURIComponent(await page.evaluate(() => location.hash)).includes("~fotmob:654096"), "c-en: compare not in the URL");
       // Star Pedri: the shortlist section appears with one row, and survives a reload.
@@ -56,13 +58,15 @@ const OUT = process.env.SHOTS;  // optional folder for screenshots
       check(await page.$$eval("#shortlist tbody tr", (r) => r.length) === 1, "c-en: shortlist lost after reload");
       await page.click("#card [data-act=star]");
       check(await page.$eval("#slBlock", (e) => e.hidden), "c-en: shortlist not hidden when empty");
-      // The page's similarity must reproduce the pipeline's top-8 (rounding of per90 aside).
+      // "Same numbers" must reproduce the pipeline's top-8 (rounding of per90 aside).
+      await page.click("[data-sim=same]");
       const agree = await page.evaluate(async () => {
         const d = await (await fetch("data/universe_2025-26.json")).json();
         const sample = d.players.filter((_, i) => i % 97 === 0);
         let same = 0, total = 0;
         for (const p of sample) {
           location.hash = "#" + encodeURIComponent(p.id);
+          for (let i = 0; i < 100 && document.querySelector("#card h2").textContent !== p.name; i++) await new Promise((r) => setTimeout(r, 30));
           await new Promise((r) => setTimeout(r, 30));
           const shown = [...document.querySelectorAll("#similar tbody tr")].slice(0, 8).map((tr) => tr.dataset.id);
           const want = p.similar.map((x) => x.id);
