@@ -193,3 +193,9 @@ html:is([data-style="a"], [data-style="d"]) .flow-stage h3 { font-size: 22px; li
 .chart-list td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); }
 .chart-list :is(th, td):first-child { text-align: left; padding-left: 0; }
 .chart-list td:first-child { color: var(--ink); }
+
+/* the wide xG card: the screenshot sits on the right, the words on the left */
+@media (min-width: 761px) {
+  .proj--wide img, .proj--wide:hover img { left: auto; right: 0; width: 58%; opacity: .8; object-position: left top; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+  .proj--wide .meta { right: auto; max-width: 52%; }
+}

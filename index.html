@@ -49,7 +49,7 @@ if(!/^[acd]$/.test(v))v="c";
 var S=window.SITE_STYLES={A:"style-a.css?v=7",D:"style-d.css?v=3",write:function(k){document.write('<link rel="stylesheet" id="style'+k+'" href="'+S[k]+'">')}};
 document.documentElement.setAttribute("data-style",v);
 if(v!=="c"){document.getElementById("styleC").disabled=true;S.write("A");document.querySelector('meta[name="theme-color"]').content=v==="d"?"#11140f":"#0c0d10"}})();</script>
-<link rel="stylesheet" id="styleShared" href="sampler.css?v=3" data-rs-fonts />
+<link rel="stylesheet" id="styleShared" href="sampler.css?v=4" data-rs-fonts />
 <script>if(document.documentElement.getAttribute("data-style")==="d")SITE_STYLES.write("D");</script>
 <script src="assets/brand/brand.js" defer></script>
 <script src="main.js?v=27" defer></script>
@@ -225,7 +225,7 @@ if(v!=="c"){document.getElementById("styleC").disabled=true;S.write("A");documen
     <li>
       <p class="needs-n"><b data-fact="matches_analysed">4,000+</b><span>matches, two sources</span></p>
       <div><h3>Pipelines from source to site</h3>
-        <p>RSoccer collects seven competitions, merges two sources into one record per match, flags what is missing and publishes on a schedule. The same matches sit in a SQL warehouse<span hidden data-when="warehouse_matches,warehouse_tests"> of <span data-fact="warehouse_matches"></span> matches with <span data-fact="warehouse_tests"></span> data tests</span>.</p>
+        <p>RSoccer collects seven competitions, merges two sources into one record per match, flags what is missing and publishes on a schedule. The same matches sit in a SQL warehouse<span> of <span data-fact="warehouse_matches">4,374</span> matches with <span data-fact="warehouse_tests">28</span> data checks</span>.</p>
         <p class="needs-go"><a href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener">RSoccer<svg class="ic"><use href="#i-arrow"/></svg></a><a href="data-platform/" target="_blank" rel="noopener">Data warehouse<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
     </li>
     <li>
@@ -235,8 +235,7 @@ if(v!=="c"){document.getElementById("styleC").disabled=true;S.write("A");documen
         <p class="needs-go"><a href="scout-finder/" target="_blank" rel="noopener">Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
     </li>
     <li>
-      <p class="needs-n" data-unless="similarity_hit_learned"><b data-fact="similarity_hit_current" data-fmt="pct">32%</b><span>found again a year later, 2% by chance</span></p>
-      <p class="needs-n" hidden data-when="similarity_hit_learned"><b data-fact="similarity_hit_learned" data-fmt="pct"></b><span>found again a year later<span hidden data-when="similarity_hit_baseline">, <span data-fact="similarity_hit_baseline" data-fmt="pct"></span> before</span></span></p>
+            <p class="needs-n"><b data-fact="similarity_hit_learned" data-fmt="pct">45%</b><span>found again a year later, <span data-fact="similarity_hit_baseline" data-fmt="pct">24%</span> with my first method</span></p>
       <div><h3>Similarity search that is tested</h3>
         <p>"Who plays like him, somewhere cheaper?" only counts if the search recognises a player. So I search with one season and check whether the same player comes back from the other one.</p>
         <p class="needs-go"><a href="scout-finder/" target="_blank" rel="noopener">Find a look-alike<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
@@ -527,12 +526,12 @@ if(v!=="c"){document.getElementById("styleC").disabled=true;S.write("A");documen
       </dl></details>
     </li>
     <li data-skills="data">
-      <a href="data-platform/" target="_blank" rel="noopener"><span class="bimg bimg--text" aria-hidden="true">SQL</span><span class="n">03</span><span class="bt">Football data warehouse</span><span class="bd">RSoccer's files turned into tables you can question in SQL<span hidden data-when="warehouse_matches">: <span data-fact="warehouse_matches"></span> matches</span></span><span class="bw">SQL, DuckDB, Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a href="data-platform/" target="_blank" rel="noopener"><span class="bimg bimg--text" aria-hidden="true">SQL</span><span class="n">03</span><span class="bt">Football data warehouse</span><span class="bd">RSoccer's files turned into tables you can question in SQL<span>: <span data-fact="warehouse_matches">4,374</span> matches</span></span><span class="bw">SQL, DuckDB, Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>A site needs files that load fast; an analyst needs tables that join. Questions that cross seasons and competitions were slow to answer from one file per match.</dd></div>
         <div><dt>Data</dt><dd>The match, shot, pass and line-up files that RSoccer publishes for its competitions.</dd></div>
         <div><dt>Method</dt><dd>Three layers in SQL: the records as they came, cleaned tables with one name per club and player, and tables shaped for the questions. A second run skips what did not change.</dd></div>
-        <div><dt>Result</dt><dd>One place to ask football questions in SQL<span hidden data-when="warehouse_tests">, guarded by <span data-fact="warehouse_tests"></span> data tests</span>. The page shows the tables and the queries.</dd></div>
+        <div><dt>Result</dt><dd>One place to ask football questions in SQL<span>, guarded by <span data-fact="warehouse_tests">28</span> data checks</span>. The page shows the tables and the queries.</dd></div>
       </dl></details>
     </li>
     <li data-skills="recruitment data">

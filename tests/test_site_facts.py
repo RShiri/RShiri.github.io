@@ -123,9 +123,14 @@ def test_scout_finder_numbers():
     assert F["squad_fit_moves"] == fit["moves"]
     assert F["squad_fit_top_half"] == round(fit["halves"]["top"]["success"], 2)
     assert F["squad_fit_bottom_half"] == round(fit["halves"]["bottom"]["success"], 2)
-    if F["similarity_hit_learned"] is None:     # once the learned similarity is in, this number is not shown
-        hit = load("scout-finder/data/hit_rate.json")["pairs"][0]["shrunk"]
-        assert (F["similarity_hit_current"], F["similarity_hit_random"]) == (round(hit["hit"], 2), round(hit["random"], 2))
+    test = load("scout-finder/data/embedding_eval.json")["test"]["all"]["methods"]
+    assert round(F["similarity_hit_learned"], 3) == round(test["learned"]["hit8"], 3)
+    assert round(F["similarity_hit_baseline"], 3) == round(test["current"]["hit8"], 3)
+
+
+def test_warehouse_numbers_match_its_last_run():
+    assert F["warehouse_tests"] == len(load("data-platform/out/checks.json"))
+    assert str(F["warehouse_matches"]) in json.dumps(load("data-platform/out/counts.json"))
 
 
 def test_rounded_claims_stay_below_the_counts():

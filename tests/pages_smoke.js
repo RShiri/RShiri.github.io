@@ -112,9 +112,8 @@ async function filled() {
   const facts = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/data/site_facts.json"), "utf8"));
   Object.assign(facts.facts, { similarity_hit_learned: 0.44, similarity_hit_baseline: 0.31, warehouse_matches: 4321, warehouse_tests: 57 });
   const p = await open("", "home with every number", facts), t = p.d.querySelector("#needs").textContent.replace(/\s+/g, " ");
-  check(/warehouse of 4,321 matches with 57 data tests\./.test(t), "filled: warehouse sentence");
-  check(/44%/.test(t) && /31% before/.test(t), "filled: similarity");
-  check(p.d.querySelector('[data-unless="similarity_hit_learned"]').hidden, "filled: the old similarity number stays");
+  check(/warehouse of 4,321 matches with 57 data checks\./.test(t), "filled: warehouse sentence");
+  check(/44%/.test(t) && /31% with my first method/.test(t), "filled: similarity");
   p.done();
 }
 
