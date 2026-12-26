@@ -1,0 +1,696 @@
+[
+ {
+  "id": "finishing",
+  "title": "Who finishes better than the chances say?",
+  "answer": "Phil Foden leads with 53 goals from 34.4 expected. The z column keeps it honest: of 142 players with 150 shots or more, 13 are more than two standard deviations from what their chances promised, and luck alone would put about 6 there.",
+  "note": "No penalties. Seasons since 2022-23, only in the competitions collected here, so part of a career.",
+  "label": "player",
+  "value": "above_xg",
+  "sql": "SELECT\n  player_name                     AS player,\n  shots,\n  goals,\n  round(xg, 1)                    AS xg,\n  round(goals_above_xg, 1)        AS above_xg,\n  round(z, 1)                     AS z,\n  count(*) OVER ()                AS tested,\n  count(*) FILTER (WHERE abs(z) > 2) OVER () AS unusual,\n  round(0.0455 * count(*) OVER ())::INTEGER  AS by_luck\nFROM gold.player_finishing\nWHERE shots >= 150 AND comparable\nORDER BY goals_above_xg DESC\nLIMIT 12",
+  "columns": [
+   "player",
+   "shots",
+   "goals",
+   "xg",
+   "above_xg",
+   "z"
+  ],
+  "rows": [
+   [
+    "Phil Foden",
+    324,
+    53,
+    34.4,
+    18.6,
+    3.7
+   ],
+   [
+    "Raphinha",
+    447,
+    77,
+    59.0,
+    18.0,
+    2.9
+   ],
+   [
+    "Alexander Sorloth",
+    334,
+    74,
+    58.4,
+    15.6,
+    2.5
+   ],
+   [
+    "Matheus Cunha",
+    347,
+    44,
+    29.5,
+    14.5,
+    3.1
+   ],
+   [
+    "Harvey Barnes",
+    289,
+    47,
+    32.9,
+    14.1,
+    2.9
+   ],
+   [
+    "Erling Haaland",
+    603,
+    125,
+    112.6,
+    12.4,
+    1.5
+   ],
+   [
+    "Kylian Mbappe",
+    507,
+    80,
+    68.2,
+    11.8,
+    1.7
+   ],
+   [
+    "Harry Kane",
+    270,
+    47,
+    35.5,
+    11.5,
+    2.3
+   ],
+   [
+    "Federico Valverde",
+    281,
+    27,
+    15.8,
+    11.2,
+    3.1
+   ],
+   [
+    "Declan Rice",
+    230,
+    25,
+    15.3,
+    9.7,
+    2.7
+   ],
+   [
+    "Antoine Griezmann",
+    324,
+    49,
+    39.9,
+    9.1,
+    1.7
+   ],
+   [
+    "Fermin Lopez",
+    252,
+    39,
+    29.9,
+    9.1,
+    2.0
+   ]
+  ]
+ },
+ {
+  "id": "points_and_xg",
+  "title": "Which teams won more points than their chances deserved?",
+  "answer": "xG difference explains 82% of the points in 160 finished league seasons by a club. Girona 2023-24 beat the line by the most: 81 points, 18.4 more than the line gives.",
+  "note": "Premier League and La Liga, finished seasons only. The line is a least-squares fit, done in SQL.",
+  "label": "club_season",
+  "value": "above_line",
+  "sql": "WITH finished AS (\n  SELECT t.*, t.points + t.deducted AS won\n  FROM gold.team_seasons t\n  JOIN silver.competitions c USING (competition)\n  WHERE t.played = 38 AND t.matches_with_events = 38 AND c.comparable AND NOT c.is_cup\n), line AS (\n  SELECT regr_slope(won, xg_difference) AS slope, regr_intercept(won, xg_difference) AS start,\n         regr_r2(won, xg_difference) AS r2, count(*) AS seasons\n  FROM finished\n)\nSELECT\n  team_name || ' ' || season                                   AS club_season,\n  team_name                                                    AS club,\n  season,\n  won                                                          AS points,\n  round(xg_difference, 1)                                      AS xg_difference,\n  round(won - (start + slope * xg_difference), 1)              AS above_line,\n  round(100 * r2)::INTEGER                                     AS explained,\n  seasons\nFROM finished, line\nORDER BY above_line DESC\nLIMIT 10",
+  "columns": [
+   "club_season",
+   "club",
+   "season",
+   "points",
+   "xg_difference",
+   "above_line"
+  ],
+  "rows": [
+   [
+    "Girona 2023-24",
+    "Girona",
+    "2023-24",
+    81,
+    12.6,
+    18.4
+   ],
+   [
+    "West Ham United 2023-24",
+    "West Ham United",
+    "2023-24",
+    52,
+    -22.9,
+    18.3
+   ],
+   [
+    "Fulham 2022-23",
+    "Fulham",
+    "2022-23",
+    52,
+    -21.8,
+    17.4
+   ],
+   [
+    "Manchester United 2023-24",
+    "Manchester United",
+    "2023-24",
+    60,
+    -11.6,
+    17.1
+   ],
+   [
+    "Nottingham Forest 2024-25",
+    "Nottingham Forest",
+    "2024-25",
+    65,
+    -3.5,
+    15.5
+   ],
+   [
+    "Real Madrid 2023-24",
+    "Real Madrid",
+    "2023-24",
+    95,
+    35.1,
+    14.2
+   ],
+   [
+    "Aston Villa 2023-24",
+    "Aston Villa",
+    "2023-24",
+    68,
+    3.4,
+    12.9
+   ],
+   [
+    "Aston Villa 2025-26",
+    "Aston Villa",
+    "2025-26",
+    65,
+    -0.1,
+    12.7
+   ],
+   [
+    "Sunderland 2025-26",
+    "Sunderland",
+    "2025-26",
+    54,
+    -13.5,
+    12.7
+   ],
+   [
+    "Wolverhampton Wanderers 2023-24",
+    "Wolverhampton Wanderers",
+    "2023-24",
+    46,
+    -22.9,
+    12.3
+   ]
+  ]
+ },
+ {
+  "id": "set_pieces",
+  "title": "Who lives off set pieces this season?",
+  "answer": "Lecce get 34.7% of their xG from corners and free kicks. The average across the 96 clubs is 20.4%.",
+  "note": "Season 2026-27 so far, five leagues, penalties left out.",
+  "label": "club",
+  "value": "set_piece_share",
+  "sql": "SELECT\n  t.team_name                                       AS club,\n  c.name                                            AS league,\n  round(t.set_piece_xg_for, 1)                      AS set_piece_xg,\n  round(t.np_xg_for, 1)                             AS all_xg,\n  round(100 * t.set_piece_share, 1)                 AS set_piece_share,\n  round(100 * sum(set_piece_xg_for) OVER () / sum(np_xg_for) OVER (), 1) AS average,\n  count(*) OVER ()                                  AS clubs\nFROM gold.team_seasons t\nJOIN silver.competitions c USING (competition)\nWHERE t.season = '2026-27' AND c.comparable AND NOT c.is_cup\nORDER BY set_piece_share DESC\nLIMIT 12",
+  "columns": [
+   "club",
+   "league",
+   "set_piece_xg",
+   "all_xg",
+   "set_piece_share"
+  ],
+  "rows": [
+   [
+    "Lecce",
+    "Serie A",
+    6.9,
+    20.0,
+    34.7
+   ],
+   [
+    "Juventus",
+    "Serie A",
+    7.4,
+    21.2,
+    34.7
+   ],
+   [
+    "Union Berlin",
+    "Bundesliga",
+    4.5,
+    13.1,
+    34.5
+   ],
+   [
+    "Everton",
+    "Premier League",
+    7.8,
+    22.8,
+    34.3
+   ],
+   [
+    "Parma",
+    "Serie A",
+    3.9,
+    12.1,
+    32.0
+   ],
+   [
+    "Hamburger SV",
+    "Bundesliga",
+    4.7,
+    15.3,
+    30.7
+   ],
+   [
+    "Troyes",
+    "Ligue 1",
+    5.0,
+    16.9,
+    29.8
+   ],
+   [
+    "Mainz 05",
+    "Bundesliga",
+    6.9,
+    23.5,
+    29.2
+   ],
+   [
+    "Eintracht Frankfurt",
+    "Bundesliga",
+    6.7,
+    23.3,
+    28.9
+   ],
+   [
+    "Sunderland",
+    "Premier League",
+    5.0,
+    17.2,
+    28.8
+   ],
+   [
+    "Bologna",
+    "Serie A",
+    6.2,
+    22.8,
+    27.4
+   ],
+   [
+    "Aston Villa",
+    "Premier League",
+    6.5,
+    24.4,
+    26.8
+   ]
+  ]
+ },
+ {
+  "id": "pressing",
+  "title": "Does pressing win points?",
+  "answer": "Teams that press the most (fifth 1) take 1.58 points a match, those that press the least 1.15. Compared with itself, though, a team takes only 0.1 points a match more in the half of its games where it presses harder. Much of the gap is that good teams press, not that pressing makes a team good.",
+  "note": "PPDA is the passes a side allows for each defensive action, so low means a hard press. Sides that trail press more, which hides part of the effect inside one team.",
+  "label": "pressing",
+  "value": "points_per_match",
+  "sql": "WITH rows_ AS (\n  SELECT m.*, avg(ppda) OVER season AS season_ppda, median(ppda) OVER season AS usual_ppda\n  FROM gold.team_matches m\n  JOIN silver.competitions c USING (competition)\n  WHERE m.has_events AND m.counts_for_table AND c.comparable\n  WINDOW season AS (PARTITION BY m.competition, m.season, m.team_id)\n), teams AS (\n  SELECT competition, season, team_id, season_ppda, avg(points) AS ppm, avg(np_xg_for - np_xg_against) AS xgd,\n         avg(points) FILTER (WHERE ppda < usual_ppda) - avg(points) FILTER (WHERE ppda > usual_ppda) AS own_gain\n  FROM rows_ GROUP BY ALL\n), ranked AS (\n  SELECT *, ntile(5) OVER (ORDER BY season_ppda) AS fifth, avg(own_gain) OVER () AS gain FROM teams\n)\nSELECT\n  'Fifth ' || fifth                       AS pressing,\n  count(*)                                AS team_seasons,\n  round(avg(season_ppda), 1)              AS ppda,\n  round(avg(ppm), 2)                      AS points_per_match,\n  round(avg(xgd), 2)                      AS xg_diff_per_match,\n  round(any_value(gain), 2)               AS own_gain\nFROM ranked\nGROUP BY fifth\nORDER BY fifth",
+  "columns": [
+   "pressing",
+   "team_seasons",
+   "ppda",
+   "points_per_match",
+   "xg_diff_per_match"
+  ],
+  "rows": [
+   [
+    "Fifth 1",
+    73,
+    7.4,
+    1.58,
+    0.35
+   ],
+   [
+    "Fifth 2",
+    73,
+    8.7,
+    1.57,
+    0.2
+   ],
+   [
+    "Fifth 3",
+    73,
+    9.8,
+    1.33,
+    -0.01
+   ],
+   [
+    "Fifth 4",
+    73,
+    10.8,
+    1.33,
+    -0.14
+   ],
+   [
+    "Fifth 5",
+    72,
+    12.8,
+    1.15,
+    -0.4
+   ]
+  ]
+ },
+ {
+  "id": "scoreline",
+  "title": "How does the scoreline change a team's shooting?",
+  "answer": "Behind, a team shoots most: 13.2 times per 90 minutes, against 11.3 when ahead. But its shots are worse, 0.100 xG each against 0.124, so the side that leads still creates more.",
+  "note": "Better sides are ahead more often, so part of this is who leads and not the score itself.",
+  "label": "state",
+  "value": "shots_per_90",
+  "sql": "SELECT\n  g.state,\n  sum(minutes)                                       AS minutes,\n  sum(shots)                                         AS shots,\n  round(90 * sum(shots) / sum(minutes), 1)           AS shots_per_90,\n  round(sum(xg) / sum(shots), 3)                     AS xg_per_shot,\n  round(90 * sum(xg) / sum(minutes), 2)              AS xg_per_90,\n  round(90 * sum(goals) / sum(minutes), 2)           AS goals_per_90\nFROM gold.game_states g\nJOIN silver.competitions c USING (competition)\nWHERE c.comparable\nGROUP BY g.state\nORDER BY CASE g.state WHEN 'ahead' THEN 1 WHEN 'level' THEN 2 ELSE 3 END",
+  "columns": [
+   "state",
+   "minutes",
+   "shots",
+   "shots_per_90",
+   "xg_per_shot",
+   "xg_per_90",
+   "goals_per_90"
+  ],
+  "rows": [
+   [
+    "ahead",
+    220854,
+    27820,
+    11.3,
+    0.124,
+    1.41,
+    1.48
+   ],
+   [
+    "level",
+    373060,
+    50747,
+    12.2,
+    0.106,
+    1.29,
+    1.27
+   ],
+   [
+    "behind",
+    220854,
+    32301,
+    13.2,
+    0.1,
+    1.31,
+    1.25
+   ]
+  ]
+ },
+ {
+  "id": "xg_margin",
+  "title": "How often does the side with the better chances win?",
+  "answer": "With an edge under 0.5 xG it wins only 43% of the time. With 2 xG or more it wins 88%, and still loses 3%.",
+  "note": "Every match with events except Ligat HaAl, by the gap in xG between the two sides.",
+  "label": "xg_margin",
+  "value": "won",
+  "sql": "WITH better AS (\n  SELECT xg_for - xg_against AS margin, points\n  FROM gold.team_matches m\n  JOIN silver.competitions c USING (competition)\n  WHERE m.has_events AND c.comparable AND xg_for > xg_against\n), banded AS (\n  SELECT *, least(floor(margin / 0.5), 4) AS band FROM better\n)\nSELECT\n  CASE band WHEN 0 THEN 'under 0.5' WHEN 1 THEN '0.5 to 1.0' WHEN 2 THEN '1.0 to 1.5'\n            WHEN 3 THEN '1.5 to 2.0' ELSE '2.0 or more' END       AS xg_margin,\n  count(*)                                                       AS matches,\n  round(100 * avg((points = 3)::INTEGER))::INTEGER               AS won,\n  round(100 * avg((points = 1)::INTEGER))::INTEGER               AS drawn,\n  round(100 * avg((points = 0)::INTEGER))::INTEGER               AS lost\nFROM banded\nGROUP BY band\nORDER BY band",
+  "columns": [
+   "xg_margin",
+   "matches",
+   "won",
+   "drawn",
+   "lost"
+  ],
+  "rows": [
+   [
+    "under 0.5",
+    1421,
+    43,
+    30,
+    27
+   ],
+   [
+    "0.5 to 1.0",
+    1091,
+    54,
+    27,
+    19
+   ],
+   [
+    "1.0 to 1.5",
+    749,
+    69,
+    21,
+    10
+   ],
+   [
+    "1.5 to 2.0",
+    480,
+    75,
+    17,
+    8
+   ],
+   [
+    "2.0 or more",
+    529,
+    88,
+    9,
+    3
+   ]
+  ]
+ },
+ {
+  "id": "into_the_box",
+  "title": "Who passes the ball into the box this season?",
+  "answer": "Inigo Vicente completes 4.7 passes into the penalty area per 90 minutes for Racing Santander. Counted from 749,467 passes.",
+  "note": "Season 2026-27 so far, five leagues, at least 900 minutes. A pass counts when it starts outside the area and is completed inside it. Corners are left out, free kicks are in.",
+  "label": "player",
+  "value": "per_90",
+  "sql": "WITH season AS (\n  SELECT p.*, format('{:,}', sum(p.passes) OVER ()::BIGINT) AS passes_read\n  FROM gold.player_seasons p\n  JOIN silver.competitions c USING (competition)\n  WHERE p.season = '2026-27' AND c.comparable AND NOT c.is_cup\n)\nSELECT\n  player_name                                     AS player,\n  team_name                                       AS club,\n  minutes,\n  passes_into_box                                 AS into_box,\n  round(90 * passes_into_box / minutes, 2)        AS per_90,\n  key_passes,\n  passes_read\nFROM season\nWHERE minutes >= 900\nORDER BY per_90 DESC, minutes DESC\nLIMIT 12",
+  "columns": [
+   "player",
+   "club",
+   "minutes",
+   "into_box",
+   "per_90",
+   "key_passes"
+  ],
+  "rows": [
+   [
+    "Inigo Vicente",
+    "Racing Santander",
+    1436,
+    75,
+    4.7,
+    51
+   ],
+   [
+    "Michael Olise",
+    "Bayern München",
+    1009,
+    51,
+    4.55,
+    42
+   ],
+   [
+    "Arda Guler",
+    "Real Madrid",
+    1209,
+    50,
+    3.72,
+    66
+   ],
+   [
+    "Florian Thauvin",
+    "Lens",
+    1307,
+    49,
+    3.37,
+    56
+   ],
+   [
+    "Federico Dimarco",
+    "Inter",
+    1072,
+    39,
+    3.27,
+    35
+   ],
+   [
+    "Nicolo Barella",
+    "Inter",
+    1252,
+    45,
+    3.23,
+    26
+   ],
+   [
+    "Bruno Fernandes",
+    "Manchester United",
+    1434,
+    50,
+    3.14,
+    49
+   ],
+   [
+    "Emanuele Valeri",
+    "Parma",
+    1358,
+    47,
+    3.11,
+    39
+   ],
+   [
+    "Lamine Yamal",
+    "Barcelona",
+    1273,
+    44,
+    3.11,
+    43
+   ],
+   [
+    "Alex Iwobi",
+    "Fulham",
+    1226,
+    40,
+    2.94,
+    29
+   ],
+   [
+    "Mattia Zaccagni",
+    "Lazio",
+    1149,
+    37,
+    2.9,
+    34
+   ],
+   [
+    "Anthony Caci",
+    "Mainz 05",
+    1033,
+    33,
+    2.88,
+    20
+   ]
+  ]
+ },
+ {
+  "id": "moved_players",
+  "title": "Which season totals are filed under the wrong club?",
+  "answer": "74 of them. Cole Palmer is the clearest: 22 goals in 2023-24, listed under Manchester City, after 19 minutes there, and not under Chelsea.",
+  "note": "A question about the data and not about football. The published totals keep one row per player and season; the warehouse counts from line-ups and splits by club.",
+  "label": "player",
+  "value": "minutes_at_main",
+  "sql": "SELECT\n  player_name            AS player,\n  season,\n  listed_club            AS listed_under,\n  minutes_there,\n  main_club              AS played_for,\n  minutes_at_main,\n  published_goals        AS goals,\n  count(*) OVER ()       AS rows_found\nFROM gold.season_totals_at_wrong_club\nORDER BY published_goals DESC, minutes_at_main DESC\nLIMIT 10",
+  "columns": [
+   "player",
+   "season",
+   "listed_under",
+   "minutes_there",
+   "played_for",
+   "minutes_at_main",
+   "goals"
+  ],
+  "rows": [
+   [
+    "Cole Palmer",
+    "2023-24",
+    "Manchester City",
+    19,
+    "Chelsea",
+    2775,
+    22
+   ],
+   [
+    "Samu Aghehowa",
+    "2023-24",
+    "Granada",
+    80,
+    "Deportivo Alavés",
+    2020,
+    9
+   ],
+   [
+    "Eberechi Eze",
+    "2025-26",
+    "Crystal Palace",
+    83,
+    "Arsenal",
+    1917,
+    7
+   ],
+   [
+    "Karl Etta Eyong",
+    "2025-26",
+    "Villarreal",
+    265,
+    "Levante",
+    1547,
+    7
+   ],
+   [
+    "Portu",
+    "2023-24",
+    "Getafe",
+    129,
+    "Girona",
+    1320,
+    7
+   ],
+   [
+    "Neal Maupay",
+    "2023-24",
+    "Everton",
+    121,
+    "Brentford",
+    1485,
+    6
+   ],
+   [
+    "Morgan Gibbs-White",
+    "2022-23",
+    "Wolverhampton Wanderers",
+    193,
+    "Nottingham Forest",
+    3136,
+    5
+   ],
+   [
+    "Luis Rioja",
+    "2024-25",
+    "Deportivo Alavés",
+    30,
+    "Valencia",
+    2938,
+    5
+   ],
+   [
+    "Eric Garcia",
+    "2023-24",
+    "Barcelona",
+    70,
+    "Girona",
+    2791,
+    5
+   ],
+   [
+    "Alex Iwobi",
+    "2023-24",
+    "Everton",
+    145,
+    "Fulham",
+    2291,
+    5
+   ]
+  ]
+ }
+]

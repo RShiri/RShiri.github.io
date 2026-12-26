@@ -1,0 +1,80 @@
+[
+ {
+  "run_id": "20261226T021429Z",
+  "started_utc": "2026-12-26T02:14:29",
+  "source": "7f31ff56 2026-12-25",
+  "files": {
+   "files": 4401,
+   "new": 0,
+   "changed": 0,
+   "unchanged": 4401,
+   "removed": 0,
+   "bytes": 348216884
+  },
+  "models_built": 0,
+  "models_unchanged": 21,
+  "checks": {
+   "pass": 16,
+   "known finding": 12,
+   "fail": 0
+  },
+  "seconds": {
+   "load": 0.4,
+   "models": 0.0,
+   "checks": 0.2,
+   "total": 0.6
+  }
+ },
+ {
+  "run_id": "20261226T021419Z",
+  "started_utc": "2026-12-26T02:14:19",
+  "source": "7f31ff56 2026-12-25",
+  "files": {
+   "files": 4401,
+   "new": 0,
+   "changed": 392,
+   "unchanged": 4009,
+   "removed": 0,
+   "bytes": 348216884
+  },
+  "models_built": 19,
+  "models_unchanged": 2,
+  "checks": {
+   "pass": 16,
+   "known finding": 12,
+   "fail": 0
+  },
+  "seconds": {
+   "load": 5.2,
+   "models": 4.0,
+   "checks": 0.2,
+   "total": 9.4
+  }
+ },
+ {
+  "run_id": "20261226T021330Z",
+  "started_utc": "2026-12-26T02:13:30",
+  "source": "449bc4a8 2026-12-24",
+  "files": {
+   "files": 4401,
+   "new": 4401,
+   "changed": 0,
+   "unchanged": 0,
+   "removed": 0,
+   "bytes": 348220363
+  },
+  "models_built": 21,
+  "models_unchanged": 0,
+  "checks": {
+   "pass": 16,
+   "known finding": 12,
+   "fail": 0
+  },
+  "seconds": {
+   "load": 44.7,
+   "models": 3.7,
+   "checks": 0.2,
+   "total": 48.6
+  }
+ }
+]
