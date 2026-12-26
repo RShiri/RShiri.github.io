@@ -1,0 +1,109 @@
+{
+ "cut": "2026-10-14",
+ "last_match": "2026-12-21",
+ "matches_after": 447,
+ "players_compared": 1834,
+ "players_in_both": 2121,
+ "same_shots_and_key_passes": 0.9967,
+ "links_refused": 0,
+ "rows_without_link": 0.0191,
+ "minutes_ratio": 1.047,
+ "metrics": [
+  {
+   "metric": "shots",
+   "ratio": 1.0,
+   "r": 1.0,
+   "identical": 0.998,
+   "passes": true,
+   "used": true
+  },
+  {
+   "metric": "key_passes",
+   "ratio": 1.0,
+   "r": 1.0,
+   "identical": 0.999,
+   "passes": true,
+   "used": true
+  },
+  {
+   "metric": "dribbles",
+   "ratio": 0.997,
+   "r": 0.9991,
+   "identical": 0.988,
+   "passes": true,
+   "used": true
+  },
+  {
+   "metric": "passes",
+   "ratio": 1.0,
+   "r": 1.0,
+   "identical": 0.933,
+   "passes": true,
+   "used": true
+  },
+  {
+   "metric": "interceptions",
+   "ratio": 1.001,
+   "r": 0.9987,
+   "identical": 0.981,
+   "passes": true,
+   "used": true
+  },
+  {
+   "metric": "aerials_won",
+   "ratio": 0.999,
+   "r": 0.9997,
+   "identical": 0.987,
+   "passes": true,
+   "used": true
+  },
+  {
+   "metric": "clearances",
+   "ratio": 0.999,
+   "r": 0.9998,
+   "identical": 0.974,
+   "passes": true,
+   "used": true
+  },
+  {
+   "metric": "touches",
+   "ratio": 1.002,
+   "r": 1.0,
+   "identical": 0.695,
+   "passes": true,
+   "used": false
+  },
+  {
+   "metric": "fouls",
+   "ratio": 1.0,
+   "r": 0.9999,
+   "identical": 0.998,
+   "passes": true,
+   "used": false
+  },
+  {
+   "metric": "tackles",
+   "ratio": 1.454,
+   "r": 0.9576,
+   "identical": 0.27,
+   "passes": false,
+   "used": false
+  },
+  {
+   "metric": "xg",
+   "ratio": 0.963,
+   "r": 0.9798,
+   "identical": 0.593,
+   "passes": false,
+   "used": false
+  },
+  {
+   "metric": "xa",
+   "ratio": 0.753,
+   "r": 0.9708,
+   "identical": 0.534,
+   "passes": false,
+   "used": false
+  }
+ ]
+}

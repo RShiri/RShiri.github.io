@@ -79,12 +79,41 @@ def boot_gain(out, n90, over, clubs, mask=None, draws=1000, seed=7):
     return [float(x) for x in np.percentile(g, [5, 95])]
 
 
+def held(fc, out, n90, m):
+    """For every row: did the truth fall inside the 80% range?"""
+    lo, hi = fc.spread(m, out["model"][m], out["base"][m], n90)
+    return (out["truth"][m] >= lo - 1e-9) & (out["truth"][m] <= hi + 1e-9)
+
+
 def coverage(fc, out, n90, mask=None):
-    """How often the truth fell inside the 80% range."""
     mask = np.ones(len(n90), bool) if mask is None else np.asarray(mask)
-    res = {}
-    for m in METRICS:
-        lo, hi = fc.spread(m, out["model"][m], out["base"][m], n90)
-        ok = (out["truth"][m] >= lo - 1e-9) & (out["truth"][m] <= hi + 1e-9)
-        res[m] = float(ok[mask].mean())
-    return res
+    return {m: float(held(fc, out, n90, m)[mask].mean()) for m in METRICS}
+
+
+def boot_metric_gain(out, n90, over, clubs, m, mask, draws=2000, seed=7):
+    """The same for one metric."""
+    one = {k: {m: out[k][m]} for k in ("model", over, "truth")}
+    w = M.weight(np.asarray(n90)[mask])
+    ids, inv = np.unique(np.asarray(clubs)[mask], return_inverse=True)
+    e = {k: np.bincount(inv, w * (one[k][m][mask] - one["truth"][m][mask]) ** 2, len(ids)) for k in ("model", over)}
+    c = np.random.default_rng(seed).multinomial(len(ids), np.full(len(ids), 1 / len(ids)), draws)
+    g = 1 - (c @ e["model"]) / (c @ e[over])
+    point = 1 - e["model"].sum() / e[over].sum()
+    return [round(float(x), 4) for x in (point, *np.percentile(g, [5, 95]))]
+
+
+def slope(x, y, w):
+    mx, my = np.average(x, weights=w), np.average(y, weights=w)
+    return float(np.average((x - mx) * (y - my), weights=w) / np.average((x - mx) ** 2, weights=w))
+
+
+def kept(own, true, n90_after, draws=1000, seed=7):
+    """Of a player's edge over the average in his position and league, the share still there afterwards.
+
+    The slope of "after" on "before", both as multiples of the average: 1 means all of it, 0 means none. It includes
+    plain luck in last season's number, which is why players who stay do not keep all of it either."""
+    x, y, w = np.asarray(own, float), np.asarray(true, float), M.weight(n90_after)
+    rng = np.random.default_rng(seed)
+    b = [slope(x[i], y[i], w[i]) for i in rng.integers(0, len(x), (draws, len(x)))]
+    return {"kept": round(slope(x, y, w), 3), "low": round(float(np.percentile(b, 5)), 3),
+            "high": round(float(np.percentile(b, 95)), 3), "n": len(x)}

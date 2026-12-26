@@ -3,12 +3,14 @@ import duckdb
 import numpy as np
 import pandas as pd
 
+from .clubs import CLUBS
 from .settings import METRICS, ROOT, STINTS
 
 
-def build(stints=STINTS):
+def build(stints=STINTS, clubs=CLUBS):
     con = duckdb.connect()
     con.execute("SET VARIABLE stints = ?", [str(stints)])
+    con.execute("SET VARIABLE clubs = ?", [str(clubs)])
     for f in sorted((ROOT / "sql").glob("*.sql")):
         con.execute(f.read_text())
     return {t: con.execute(f"SELECT * FROM {t} ORDER BY ALL").df() for t in ("spells", "pairs", "league_level", "club_level")}

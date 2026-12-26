@@ -1,0 +1,2134 @@
+player_id,league,name,team,clubs,matches,shots,key_passes,dribbles,passes,interceptions,aerials_won,clearances,n90
+fotmob:1000428,GER1,Isak Johannesson,1. FC Köln,1,9,2,5,0,263,6,8,17,5.656
+fotmob:1002039,ENG1,Aaron Hickey,Brentford,1,4,1,0,0,67,1,7,10,1.751
+fotmob:1002058,GER1,Nico Schlotterbeck,Borussia Dortmund,1,9,4,3,3,629,6,17,46,8.946
+fotmob:1002617,FRA1,Saud Abdulhamid,Lens,1,8,2,11,3,207,4,1,8,5.996
+fotmob:1002618,ESP1,Ander Barrenetxea,Real Sociedad,1,4,4,8,5,86,0,0,0,2.356
+fotmob:1003254,GER1,Joel Schmied,1. FC Köln,1,6,3,1,0,198,7,7,15,4.68
+fotmob:1003368,ITA1,Junior Messias,Genoa,1,10,10,12,11,182,6,9,7,6.983
+fotmob:1010426,ENG1,Keane Lewis-Potter,Brentford,1,10,23,13,5,305,4,9,13,7.991
+fotmob:1011026,FRA1,Jim Allevinah,Angers,1,7,5,5,3,76,4,3,2,2.876
+fotmob:1011117,ESP1,Robert Navarro,Athletic Club,1,10,11,12,10,220,8,3,3,6.091
+fotmob:1012842,ITA1,Gianluca Gaetano,Atalanta,1,6,4,3,2,126,4,2,1,2.229
+fotmob:1013021,ITA1,Marco Carnesecchi,Atalanta,1,5,0,1,0,163,1,2,12,4.988
+fotmob:1014980,ITA1,Daniel Braganca,Torino,1,9,4,6,3,263,8,8,16,6.261
+fotmob:1015185,ESP1,Eduardo Camavinga,Real Madrid,1,9,4,5,5,256,3,3,9,4.945
+fotmob:1016093,ITA1,Gustav Isaksen,Lazio,1,10,26,12,12,270,3,5,7,8.172
+fotmob:1016132,ITA1,Manu Kone,Roma,1,5,7,7,8,249,4,1,3,3.98
+fotmob:1017401,ITA1,Roberto Piccoli,Bologna,1,6,6,3,1,24,0,4,2,1.974
+fotmob:1018564,GER1,Nicolas Capaldo,Hamburger SV,1,5,6,3,4,168,11,7,13,4.149
+fotmob:1020026,ESP1,Sebastian Caceres,Celta Vigo,1,5,1,0,1,277,4,12,25,4.415
+fotmob:1020963,ITA1,Nicolo Rovella,Lazio,1,5,3,1,2,84,1,1,1,1.804
+fotmob:1021382,ENG1,Joao Pedro,Chelsea,1,2,4,0,0,33,0,8,1,1.38
+fotmob:1021929,ENG1,Jacob Ramsey,Newcastle United,1,8,6,7,2,246,3,8,12,5.391
+fotmob:1022649,ENG1,Dan Ndoye,Nottingham Forest,1,9,16,4,3,94,2,5,5,5.359
+fotmob:1024292,GER1,Marco Grull,Werder Bremen,1,7,12,13,8,236,3,5,8,6.049
+fotmob:1024432,ITA1,Andrea Adorante,Venezia,1,3,5,0,2,24,0,6,2,1.305
+fotmob:1024672,GER1,Nicolas Seiwald,RB Leipzig,1,6,2,0,0,104,0,2,1,2.186
+fotmob:1024946,ITA1,Tomas Bobcek,Frosinone,1,5,10,2,1,55,1,8,9,3.364
+fotmob:1025462,GER1,Fabio Vieira,Hamburger SV,1,7,12,8,1,138,1,1,3,3.799
+fotmob:1025603,ENG1,Tatsuhiro Sakamoto,Coventry City,1,10,12,6,10,179,4,18,16,8.426
+fotmob:1026135,ESP1,Tajon Buchanan,Villarreal,1,6,15,9,0,164,4,3,5,5.38
+fotmob:1027194,GER1,Alexander Prass,Hoffenheim,1,8,14,14,14,252,3,2,14,6.367
+fotmob:1027594,ITA1,Konan NDri,Lecce,1,10,19,10,22,143,4,4,1,7.216
+fotmob:1029029,ESP1,Zakaria Eddahchouri,Deportivo A Coruña,1,1,2,0,0,4,0,0,0,0.138
+fotmob:1029063,GER1,Michael Olise,Bayern München,1,7,24,27,11,406,4,1,3,6.293
+fotmob:1030212,ITA1,Sebastiano Esposito,Sassuolo,1,10,12,12,3,242,6,2,7,5.996
+fotmob:1030829,ENG1,Jarrad Branthwaite,Everton,1,9,6,6,1,380,13,37,68,8.872
+fotmob:1030830,ENG1,Jack Rudoni,Coventry City,1,10,19,23,15,328,10,10,12,9.148
+fotmob:1030836,GER1,Rihito Yamamoto,Freiburg,1,3,0,0,1,26,0,0,2,0.69
+fotmob:1030945,FRA1,Iron Gomis,Troyes,1,5,1,0,1,28,0,0,0,0.753
+fotmob:1031325,ENG1,Martin Zubimendi,Arsenal,1,3,0,0,0,25,0,0,0,0.393
+fotmob:1033099,FRA1,Hicham Boudaoui,Nice,1,7,8,6,7,260,11,3,10,7.057
+fotmob:1033111,GER1,Kaishu Sano,Mainz 05,1,8,2,5,3,305,21,7,15,7.652
+fotmob:1034808,GER1,Sacha Boey,Bayern München,1,6,3,3,3,177,5,2,7,2.887
+fotmob:1035208,GER1,Victor Boniface,Bayer Leverkusen,1,1,1,1,0,5,0,0,0,0.138
+fotmob:1037537,ESP1,Jesus Areso,Athletic Club,1,5,0,0,0,105,5,5,4,2.611
+fotmob:1037539,FRA1,Pavel Sulc,Lyon,1,1,1,0,2,18,0,0,2,0.849
+fotmob:1038058,FRA1,Timothe Nkada,Troyes,1,7,10,5,1,59,2,5,1,3.407
+fotmob:1039219,FRA1,Samir Chergui,Paris FC,1,5,2,0,1,291,8,5,4,3.948
+fotmob:1039403,ITA1,Santiago Pierotti,Lecce,1,1,0,1,0,10,1,1,0,0.265
+fotmob:1039458,FRA1,Paolo Gozzi,Troyes,1,3,1,0,1,79,1,0,3,2.356
+fotmob:1039807,FRA1,Alexandre Lauray,Le Mans,1,3,0,1,1,80,0,0,2,1.443
+fotmob:1040889,GER1,Junior Dina Ebimbe,Schalke 04,1,6,7,1,2,81,5,4,10,2.961
+fotmob:1041508,ITA1,Corrie Ndaba,Lecce,1,3,0,0,0,54,2,1,9,1.38
+fotmob:1041522,ITA1,Fali Cande,Sassuolo,1,5,1,0,2,192,0,4,15,2.823
+fotmob:1044029,ITA1,Nicolo Cambiaghi,Bologna,1,10,13,10,10,224,6,2,3,8.256
+fotmob:1044470,FRA1,Hakon Haraldsson,Lille,1,8,6,15,8,295,7,0,2,7.004
+fotmob:1047664,GER1,Adil Aouchiche,Schalke 04,1,8,20,16,4,219,4,2,3,6.272
+fotmob:1047667,GER1,Maximilian Beier,Borussia Dortmund,1,9,12,10,1,221,7,6,15,6.76
+fotmob:1047670,GER1,Andrej Ilic,Union Berlin,1,6,14,3,1,90,1,20,7,4.372
+fotmob:1047676,ENG1,Yeremy Pino,Crystal Palace,1,9,15,12,9,264,7,8,10,7.312
+fotmob:1048023,ITA1,Strahinja Pavlovic,Milan,1,8,2,2,5,404,7,20,25,6.251
+fotmob:1049679,GER1,David Moller Wolfe,Hamburger SV,1,9,5,6,4,289,3,19,22,8.999
+fotmob:1049999,ENG1,Enzo Le Fee,Sunderland,1,6,9,6,7,180,4,2,1,5.529
+fotmob:1050158,GER1,Fabio Silva,Borussia Dortmund,1,9,15,8,3,187,2,12,3,5.985
+fotmob:1050163,ITA1,Lorenzo Colombo,Genoa,1,5,1,1,1,13,1,2,1,0.976
+fotmob:1050166,ENG1,Anthony Elanga,Newcastle United,1,8,7,5,1,94,0,8,4,4.722
+fotmob:1050178,ITA1,Lazar Samardzic,Atalanta,1,4,5,3,3,77,1,0,0,1.38
+fotmob:1050828,ESP1,Mario Soriano,Deportivo A Coruña,1,9,11,6,3,434,11,2,13,7.174
+fotmob:1052330,ESP1,Manu Sanchez,Levante,1,4,1,2,1,119,6,0,10,3.64
+fotmob:1052898,ENG1,Destiny Udogie,Tottenham Hotspur,1,6,0,3,2,137,1,7,6,2.388
+fotmob:1053676,ITA1,Abdoulaye Ndiaye,Parma,1,6,1,1,1,173,6,9,45,4.627
+fotmob:1053678,FRA1,Moustapha Mbow,Paris FC,1,6,0,0,0,102,2,1,14,2.441
+fotmob:1053679,ENG1,Zion Suzuki,Aston Villa,1,10,0,0,0,385,0,6,19,10.114
+fotmob:1053714,ITA1,Nicola Zalewski,Atalanta,1,10,13,18,9,351,12,3,15,7.514
+fotmob:1054114,ITA1,El Bilal Toure,Parma,1,9,11,3,6,100,3,30,8,6.495
+fotmob:1054786,ESP1,Aimar Oroz,Osasuna,1,5,10,5,6,148,3,2,5,4.287
+fotmob:1055183,ITA1,Andrea Ghion,Sassuolo,1,1,0,0,0,9,1,0,2,0.244
+fotmob:1056461,ESP1,Ville Koski,Deportivo Alavés,1,9,2,0,0,343,14,16,40,9.18
+fotmob:1057433,FRA1,Tanner Tessmann,Lyon,1,8,11,7,3,502,5,8,23,8.055
+fotmob:1057703,FRA1,Youssouf Ndayishimiye,Nice,1,8,2,0,1,546,5,20,48,8.182
+fotmob:1059657,ESP1,Sergi Cardona,Villarreal,1,8,1,7,3,228,1,3,8,4.447
+fotmob:1061249,FRA1,Vitinha,Paris Saint-Germain,1,6,8,9,0,658,7,1,4,4.839
+fotmob:1065640,ESP1,Giorgi Guliashvili,Racing Santander,1,3,1,2,1,8,0,0,0,0.414
+fotmob:1066260,GER1,Mario Vuskovic,Hamburger SV,1,4,1,0,1,195,5,13,27,3.905
+fotmob:1067256,ENG1,Djordje Petrovic,AFC Bournemouth,1,10,0,0,1,299,0,2,12,10.124
+fotmob:1067763,ENG1,Trai Hume,Sunderland,1,10,12,10,1,254,9,21,35,9.901
+fotmob:1068902,FRA1,Yasser Larouci,Le Mans,1,3,0,0,0,39,0,0,3,0.966
+fotmob:1070052,ENG1,Amad Diallo,Manchester United,1,7,13,5,8,147,3,2,4,4.531
+fotmob:1070404,FRA1,Maurits Kjaergaard,Lille,1,5,3,0,0,36,2,0,1,1.051
+fotmob:1070617,FRA1,Tanguy Nianzou,Lille,1,4,2,1,0,195,1,4,14,3.226
+fotmob:1070712,ENG1,Josko Gvardiol,Manchester City,1,10,10,7,2,350,10,18,19,7.354
+fotmob:1071179,FRA1,Giovanni Reyna,Strasbourg,1,7,8,6,4,217,2,12,4,4.786
+fotmob:1071186,GER1,Angelo Stiller,VfB Stuttgart,1,6,4,10,1,501,5,8,7,5.317
+fotmob:1072054,ITA1,Daniel Maldini,Cagliari,1,10,12,14,16,223,8,4,6,7.238
+fotmob:1072068,ENG1,Konstantinos Tzolakis,Hull City,1,10,0,2,1,399,0,5,17,10.092
+fotmob:1072117,FRA1,Kaito Mizuta,Le Havre,1,7,7,18,4,152,3,3,6,4.468
+fotmob:1072200,ESP1,Rodrigo Riquelme,Real Betis,1,6,9,5,5,92,0,1,1,2.239
+fotmob:1073498,GER1,Patrick Wimmer,Hoffenheim,1,4,7,1,2,84,1,4,8,2.473
+fotmob:1073742,ENG1,Julio Enciso,Ipswich Town,1,10,28,16,23,234,3,4,1,9.031
+fotmob:1073905,FRA1,Rassoul Ndiaye,Le Havre,1,6,5,5,2,146,3,2,8,3.81
+fotmob:1073941,GER1,Lilian Brassier,Eintracht Frankfurt,1,9,13,5,3,527,12,26,63,8.989
+fotmob:1073980,ENG1,David Affengruber,Fulham,1,10,5,1,1,668,16,21,63,9.891
+fotmob:1074750,ENG1,Milan van Ewijk,Coventry City,1,10,3,7,4,289,15,14,27,9.742
+fotmob:1074968,GER1,Jamie Leweling,VfB Stuttgart,1,9,12,7,13,172,4,3,12,5.434
+fotmob:1075815,GER1,Patrick Osterhage,Freiburg,1,3,2,1,0,32,1,3,2,1.008
+fotmob:1076647,ITA1,Lucas da Cunha,Como,1,10,14,11,7,555,5,3,12,8.84
+fotmob:1076756,ENG1,Brennan Johnson,Everton,1,9,3,1,1,20,1,1,0,2.101
+fotmob:1077894,ESP1,Jude Bellingham,Real Madrid,1,9,25,20,17,449,8,12,10,8.394
+fotmob:1077911,GER1,Maximilian Rohr,Elversberg,1,9,6,4,1,576,18,17,52,8.957
+fotmob:1077977,ESP1,Giacomo Quagliata,Deportivo A Coruña,1,9,6,11,14,217,9,5,24,8.023
+fotmob:1078788,ENG1,Neco Williams,Nottingham Forest,1,10,7,5,2,220,13,18,27,8.49
+fotmob:1078846,ITA1,Andrea Cambiaso,Juventus,1,9,6,9,1,281,6,1,4,5.105
+fotmob:1079103,ENG1,Jacob Greaves,Ipswich Town,1,5,2,1,0,162,1,7,22,4.086
+fotmob:1079456,ENG1,Costinha,Brighton & Hove Albion,1,8,5,1,4,232,10,17,16,6.113
+fotmob:1079485,ITA1,Beto,Fiorentina,1,10,8,3,0,26,0,6,0,1.847
+fotmob:1079501,ITA1,Cas Odenthal,Sassuolo,1,2,2,0,0,89,1,2,4,1.974
+fotmob:1079539,FRA1,Dilane Bakwa,Lille,1,7,4,8,7,114,4,0,1,2.685
+fotmob:1079548,FRA1,Joris Chotard,Brest,1,8,5,15,1,344,20,3,25,7.535
+fotmob:1079554,FRA1,Anthony Rouault,Rennes,1,7,8,0,0,459,5,18,28,7.206
+fotmob:1079557,ENG1,Amine Adli,AFC Bournemouth,1,8,9,9,1,103,2,8,2,2.388
+fotmob:1079892,GER1,Rayan Philippe,Paderborn,1,6,8,4,2,27,1,1,3,1.242
+fotmob:1080669,ITA1,Nadir Zortea,Bologna,1,10,10,12,4,215,5,6,10,8.405
+fotmob:1080983,ENG1,Ilia Gruev,Leeds United,1,2,0,0,0,3,0,0,0,0.17
+fotmob:1081025,FRA1,Mads Bidstrup,Lyon,1,4,3,1,1,84,5,0,8,3.194
+fotmob:1082102,ENG1,Igor Jesus,Nottingham Forest,1,6,8,3,6,120,1,9,9,3.247
+fotmob:1082597,ITA1,Ignace Van der Brempt,Sassuolo,1,7,2,1,4,174,4,4,14,5.89
+fotmob:1082957,ESP1,Ramon Enriquez,Málaga,1,7,0,2,1,286,0,2,3,3.863
+fotmob:1083185,ENG1,Femi Azeez,Brighton & Hove Albion,1,1,0,0,0,2,0,0,0,0.149
+fotmob:1083323,ESP1,Pedri,Barcelona,1,9,5,18,8,664,4,1,5,7.153
+fotmob:1083562,ITA1,Juan Cabal,Juventus,1,6,5,2,0,136,7,11,5,3.014
+fotmob:1083796,ENG1,Kevin Schade,Brentford,1,10,11,3,4,73,2,9,7,5.858
+fotmob:1084981,ENG1,Noni Madueke,Arsenal,1,10,26,16,22,273,3,4,4,8.554
+fotmob:1086012,FRA1,Ansu Fati,Monaco,1,3,3,1,0,30,0,0,0,1.061
+fotmob:1086647,FRA1,Cameron Archer,Auxerre,1,8,16,6,15,139,3,2,2,8.065
+fotmob:1087966,ENG1,Evann Guessand,Crystal Palace,1,3,2,1,1,43,0,3,0,1.21
+fotmob:1089685,GER1,Carney Chukwuemeka,Borussia Dortmund,1,7,5,7,4,130,2,3,4,2.78
+fotmob:1089686,ENG1,Kaine Kesler-Hayden,Coventry City,1,1,0,0,0,6,0,0,0,0.127
+fotmob:1089691,ENG1,Elliot Anderson,Manchester City,1,10,11,16,18,698,7,17,14,9.042
+fotmob:1091193,ITA1,Maduka Okoye,Udinese,1,10,0,0,0,316,0,5,6,9.944
+fotmob:1091907,ITA1,Fisayo Dele-Bashiru,Lazio,1,9,8,10,7,212,1,1,1,4.054
+fotmob:1092403,ENG1,Melvin Bard,Leeds United,1,5,0,1,0,91,5,4,7,2.08
+fotmob:1093782,GER1,Lukas Petkov,Elversberg,1,9,30,14,15,210,7,28,8,8.67
+fotmob:1095432,ITA1,Charles De Ketelaere,Atalanta,1,10,23,18,13,347,3,13,5,8.564
+fotmob:1096353,ENG1,Cole Palmer,Chelsea,1,10,27,18,11,380,5,2,2,9.381
+fotmob:1096400,ENG1,Levi Colwill,Chelsea,1,10,9,1,0,643,7,23,31,9.275
+fotmob:1097229,ESP1,Orri Oskarsson,Real Sociedad,1,9,21,6,2,97,1,8,6,5.975
+fotmob:1097361,GER1,Luca Sirch,Elversberg,1,9,2,8,1,308,8,10,21,6.399
+fotmob:1097446,FRA1,Noah Cadiou,Lorient,1,8,14,5,3,464,9,4,10,7.45
+fotmob:1097466,ENG1,Micky van de Ven,Tottenham Hotspur,1,9,4,7,6,801,5,22,37,9.084
+fotmob:1098096,ENG1,Evanilson,AFC Bournemouth,1,10,26,14,8,182,6,15,10,8.596
+fotmob:1098365,ESP1,Jorge Herrando,Osasuna,1,3,1,0,0,83,1,2,6,2.505
+fotmob:1098607,ENG1,Jake O'Brien,Everton,1,7,4,1,3,169,4,18,38,5.709
+fotmob:1102240,FRA1,Casper Tengstedt,Toulouse,1,8,25,7,5,162,2,8,7,7.949
+fotmob:1102289,ESP1,Juan Iglesias,Sevilla,1,9,7,11,8,254,9,5,25,8.66
+fotmob:1102708,ESP1,German Valera,Elche,1,9,10,10,6,324,5,6,3,8.437
+fotmob:1102732,ESP1,Ferran Jutgla,Celta Vigo,1,7,10,3,2,104,0,7,4,4.669
+fotmob:1103837,FRA1,Issa Soumare,Rennes,1,5,3,2,1,38,0,2,1,1.687
+fotmob:1104053,ENG1,Rayan Cherki,Manchester City,1,7,8,11,5,240,1,1,1,3.47
+fotmob:1104441,FRA1,Niels Nkounkou,Nice,1,8,12,10,9,272,12,6,23,7.673
+fotmob:1105912,ENG1,Riccardo Calafiori,Arsenal,1,8,1,5,0,225,9,22,15,5.964
+fotmob:1106074,ITA1,Mario Gila,Milan,1,7,1,1,3,367,7,6,25,5.954
+fotmob:1106563,ITA1,Nick Woltemade,Juventus,1,10,16,9,8,183,3,12,4,7.673
+fotmob:1106742,ESP1,Sergio Carreira,Celta Vigo,1,8,2,6,4,291,7,4,16,5.975
+fotmob:1106866,FRA1,Jacen Russell-Rowe,Toulouse,1,8,12,2,4,119,3,6,6,5.306
+fotmob:1106916,ITA1,Oier Zarraga,Udinese,1,5,1,0,0,70,1,2,1,2.133
+fotmob:1107257,FRA1,Souleymane Faye,Lorient,1,8,8,2,1,134,5,3,2,4.224
+fotmob:1107280,ITA1,Pape Matar Sarr,Juventus,1,7,0,1,1,172,2,5,5,3.131
+fotmob:1107286,ITA1,Wilfried Gnonto,Fiorentina,1,8,9,6,3,115,2,1,6,2.971
+fotmob:1107620,GER1,Jarell Quansah,Bayer Leverkusen,1,9,11,7,6,466,7,12,27,8.564
+fotmob:1107648,ENG1,James McAtee,Nottingham Forest,1,6,12,6,5,239,5,2,5,5.338
+fotmob:1107910,ENG1,Tino Livramento,Newcastle United,1,4,1,0,2,37,1,2,5,1.719
+fotmob:1108031,FRA1,Kandet Diawara,Troyes,1,8,7,5,8,101,0,1,1,4.457
+fotmob:1108863,ESP1,David Larrubia,Málaga,1,9,6,12,14,268,6,1,7,7.312
+fotmob:1109046,ESP1,Ilaix Moriba,Celta Vigo,1,9,4,6,3,357,12,3,9,7.482
+fotmob:1109171,ITA1,Yan Couto,Como,1,9,4,11,3,501,9,3,12,7.142
+fotmob:1110044,ITA1,Exequiel Zeballos,Monza,1,6,7,2,7,28,1,1,1,1.921
+fotmob:1110045,ITA1,Gaetano Oristanio,Torino,1,5,4,3,1,32,0,1,2,1.656
+fotmob:1111980,GER1,Youri Regeer,Werder Bremen,1,8,7,9,2,359,12,13,16,7.068
+fotmob:1112072,ESP1,Jon Pacheco,Real Sociedad,1,1,0,0,0,44,0,1,2,0.509
+fotmob:1112684,ITA1,Nathan Patterson,Torino,1,7,1,3,3,152,4,3,16,4.839
+fotmob:1113694,ITA1,Jonathan Rowe,Atalanta,1,10,10,9,8,105,5,3,5,4.309
+fotmob:1113724,FRA1,Tyler Morton,Lyon,1,1,0,2,0,36,0,0,0,0.955
+fotmob:1113784,FRA1,Pierre Ekwah,Auxerre,1,6,2,6,2,219,10,3,7,4.478
+fotmob:1113790,ENG1,Oscar Bobb,Fulham,1,5,11,9,13,152,3,0,0,4.107
+fotmob:1113809,FRA1,Mika Biereth,Monaco,1,1,0,0,0,3,0,0,0,0.223
+fotmob:1113903,ENG1,Liam Delap,Nottingham Forest,1,9,24,7,9,106,0,10,3,7.662
+fotmob:1114635,ITA1,Luis Henrique,Inter,1,3,3,1,2,69,0,0,0,0.966
+fotmob:1117058,ITA1,Ilario Monterisi,Frosinone,1,9,6,1,0,238,19,44,36,7.163
+fotmob:1117069,ESP1,Georges Mikautadze,Villarreal,1,9,26,14,7,188,2,1,0,6.909
+fotmob:1117310,ITA1,Edoardo Corvi,Parma,1,2,0,0,0,56,0,1,1,2.027
+fotmob:1118199,ESP1,Zaid Romero,Getafe,1,5,4,4,3,210,7,14,21,5.062
+fotmob:1119461,GER1,Loic Bade,Bayer Leverkusen,1,5,2,1,0,285,10,15,15,3.279
+fotmob:1119643,GER1,Jan Thielmann,1. FC Köln,1,6,1,2,0,51,6,0,5,1.656
+fotmob:1120224,ENG1,Tyrick Mitchell,Crystal Palace,1,7,1,6,5,205,10,4,16,6.558
+fotmob:1121170,GER1,Ransford Konigsdorffer,Mainz 05,1,9,12,1,4,114,3,14,10,4.372
+fotmob:1122424,ITA1,Noel Tornqvist,Monza,1,5,0,0,0,156,0,0,2,4.977
+fotmob:1123505,FRA1,Amine El Ouazzani,Angers,1,6,12,1,2,74,1,9,3,3.969
+fotmob:1123969,ITA1,Andrea Carboni,Monza,1,9,1,2,1,315,8,10,26,6.548
+fotmob:1124825,GER1,Tim Lemperle,Hoffenheim,1,8,6,5,8,119,1,3,2,4.086
+fotmob:1125076,FRA1,Ruben Kluivert,Lyon,1,6,2,2,1,216,6,10,12,2.908
+fotmob:1125187,GER1,Ramon Hendriks,VfB Stuttgart,1,7,2,5,0,410,10,19,40,6.611
+fotmob:1125720,ENG1,Robin Roefs,Sunderland,1,10,0,1,0,343,0,4,13,10.167
+fotmob:1126058,GER1,Malik Tillman,Bayer Leverkusen,1,9,6,8,0,166,3,5,8,3.714
+fotmob:1126768,GER1,Raphael Onyedika,Eintracht Frankfurt,1,9,9,7,5,411,6,12,13,8.681
+fotmob:1127125,FRA1,Obed Nkambadio,Paris FC,1,1,0,0,0,47,0,0,3,1.04
+fotmob:1127224,ESP1,Fer Nino,Elche,1,9,14,3,1,130,1,21,8,7.036
+fotmob:1128945,ENG1,Rodrigo Muniz,Fulham,1,9,17,4,2,92,1,47,7,5.996
+fotmob:1128965,ENG1,Charly Alcaraz,Everton,1,5,4,1,1,32,0,0,0,0.764
+fotmob:1129081,ENG1,Marcelino Nunez,Ipswich Town,1,2,0,1,0,9,0,0,0,0.223
+fotmob:1130330,ITA1,Josh Doig,Sassuolo,1,10,4,2,2,210,4,1,19,5.932
+fotmob:1130600,ITA1,Filip Stankovic,Venezia,1,10,0,0,0,371,1,3,17,10.007
+fotmob:1130691,ITA1,Kamaldeen Sulemana,Atalanta,1,3,1,1,2,20,1,0,0,0.541
+fotmob:1130991,ESP1,Isaac Romero,Sevilla,1,8,11,4,0,72,1,8,4,3.428
+fotmob:1131217,ITA1,Pierre Kalulu,Juventus,1,9,2,5,0,381,7,12,28,8.458
+fotmob:1131957,ESP1,Jon Ander Olasagasti,Levante,1,10,12,18,6,460,13,6,21,9.498
+fotmob:1131987,ENG1,Bart Verbruggen,Brighton & Hove Albion,1,10,0,0,0,438,0,3,10,9.997
+fotmob:1132355,ESP1,Alvaro Nunez,Celta Vigo,1,2,1,1,0,97,0,2,2,1.486
+fotmob:1132607,ESP1,Peque Fernandez,Sevilla,1,5,1,2,5,40,0,0,1,1.284
+fotmob:1132818,GER1,Seol Young-Woo,Augsburg,1,6,2,2,0,64,1,0,1,1.528
+fotmob:1133081,FRA1,Sinaly Diomande,Auxerre,1,5,1,0,1,186,8,9,43,5.009
+fotmob:1133381,GER1,Albert Gronbaek,Hamburger SV,1,9,14,18,16,253,8,5,13,6.94
+fotmob:1134206,FRA1,Mohammed Amoura,Nice,1,8,17,14,2,217,2,7,11,6.728
+fotmob:1134467,GER1,Yuito Suzuki,Freiburg,1,8,15,10,8,186,1,3,3,6.474
+fotmob:1134871,ENG1,Maxim De Cuyper,Brighton & Hove Albion,1,10,21,25,3,344,8,5,5,8.989
+fotmob:1135820,ITA1,Daniel Birligea,Frosinone,1,5,14,3,3,53,0,6,3,2.313
+fotmob:1137106,ENG1,Lucas Gourna-Douath,Hull City,1,7,2,3,1,132,6,5,3,5.327
+fotmob:1137272,ITA1,Yunus Musah,Milan,1,10,5,5,3,417,6,7,6,7.927
+fotmob:1137364,GER1,Justin Njinmah,Werder Bremen,1,4,8,3,1,44,1,0,3,2.038
+fotmob:1137407,ENG1,Malick Thiaw,Newcastle United,1,9,4,4,2,381,13,31,41,8.012
+fotmob:1137667,ENG1,Piero Hincapie,Arsenal,1,7,3,3,0,123,5,6,11,3.576
+fotmob:1137668,ENG1,Moises Caicedo,Chelsea,1,10,3,10,6,693,21,7,9,9.052
+fotmob:1137670,FRA1,Willian Pacho,Paris Saint-Germain,1,6,0,0,0,342,4,7,13,4.5
+fotmob:1137705,ENG1,Enzo Fernandez,Manchester City,1,10,17,16,4,450,8,2,6,7.28
+fotmob:113836,ENG1,Danny Welbeck,Chelsea,1,10,6,2,2,39,0,1,1,3.937
+fotmob:1138725,GER1,Noel Futkeu,Elversberg,1,7,14,8,2,48,0,4,3,3.194
+fotmob:1140003,FRA1,Illia Zabarnyi,Paris Saint-Germain,1,6,4,1,0,507,6,11,22,6.017
+fotmob:1145714,GER1,Sander Tangvik,Hamburger SV,1,1,0,0,0,37,0,0,2,0.998
+fotmob:1146376,GER1,Eren Dinkci,Werder Bremen,1,9,16,8,6,217,3,4,3,7.28
+fotmob:1146500,ITA1,Matteo Cancellieri,Lazio,1,7,3,2,3,34,0,2,0,1.602
+fotmob:115067,ITA1,Nemanja Matic,Sassuolo,1,9,4,15,4,570,14,4,4,7.535
+fotmob:1152455,ENG1,Florian Wirtz,Liverpool,1,10,25,41,13,516,10,4,6,9.36
+fotmob:1155066,GER1,Satoshi Tanaka,Schalke 04,1,7,3,1,3,173,8,4,7,4.733
+fotmob:1155130,ENG1,Luca Netz,Nottingham Forest,1,5,1,3,2,54,3,0,2,1.878
+fotmob:1156141,GER1,Jamal Musiala,Bayern München,1,1,2,0,1,6,1,0,0,0.244
+fotmob:1156569,FRA1,Sebastian Nanasi,Strasbourg,1,6,11,9,6,144,3,1,0,3.099
+fotmob:1157236,ENG1,Yehor Yarmoliuk,Brentford,1,7,1,3,2,235,5,4,3,3.332
+fotmob:1157237,ENG1,Christos Tzolis,Arsenal,1,7,10,8,2,145,2,14,2,4.553
+fotmob:1158945,FRA1,Nuno Mendes,Paris Saint-Germain,1,4,3,3,2,162,0,1,0,2.197
+fotmob:1159233,ITA1,Alieu Fadera,Cagliari,1,9,5,5,8,92,5,1,0,3.247
+fotmob:1161211,GER1,Fabian Rieder,Augsburg,1,9,16,23,9,515,8,8,4,8.957
+fotmob:1161885,ENG1,Bobby Thomas,Coventry City,1,8,5,2,2,278,9,31,62,7.63
+fotmob:1163219,ITA1,Ardon Jashari,Milan,1,10,7,5,1,349,4,3,8,4.786
+fotmob:1163501,ITA1,Filippo Terracciano,Milan,1,3,0,0,0,30,0,1,3,0.488
+fotmob:1164506,GER1,Tiago Tomas,VfB Stuttgart,1,6,7,6,5,57,3,2,1,2.303
+fotmob:1165232,ITA1,Giuseppe Aurelio,Cagliari,1,1,0,0,0,0,0,0,0,0.085
+fotmob:116555,ITA1,Duvan Zapata,Torino,1,6,5,4,1,31,0,11,4,1.921
+fotmob:1166344,ITA1,Kevin Carlos,Cagliari,1,6,4,0,2,25,0,7,3,1.082
+fotmob:1167220,ESP1,Joan Garcia,Barcelona,1,10,0,1,0,250,0,1,15,9.604
+fotmob:1167529,ITA1,Rafa Obrador,Sassuolo,1,8,1,4,4,198,3,0,10,4.086
+fotmob:1168311,ENG1,Yasin Ayari,Brighton & Hove Albion,1,10,21,10,4,193,4,2,2,6.76
+fotmob:1168852,ESP1,Inigo Sainz-Maza,Racing Santander,1,3,1,0,1,27,1,0,1,0.562
+fotmob:1169596,ESP1,Raul Moro,Osasuna,1,9,12,11,10,133,1,0,1,5.72
+fotmob:1169692,FRA1,Usman Simbakoli,Angers,1,4,3,0,0,16,1,0,1,1.114
+fotmob:1171140,ENG1,Jaidon Anthony,Brentford,1,9,22,7,9,210,5,7,10,6.686
+fotmob:1173250,ITA1,Arthur Theate,Bologna,1,10,9,4,0,470,9,20,39,8.883
+fotmob:1173678,ESP1,Johnny Cardoso,Atletico Madrid,1,7,6,4,2,232,10,4,3,3.98
+fotmob:1174337,ENG1,Savio,Tottenham Hotspur,1,1,1,0,0,3,0,0,0,0.276
+fotmob:1174672,ENG1,Joao Gomes,Aston Villa,1,9,7,3,1,282,3,7,5,5.869
+fotmob:1174726,GER1,Rocco Reitz,RB Leipzig,1,8,6,10,3,158,4,2,5,4.033
+fotmob:1175610,ESP1,Arsen Zakharyan,Real Sociedad,1,6,5,3,0,63,1,0,0,1.284
+fotmob:1175708,GER1,Ansgar Knauff,Eintracht Frankfurt,1,9,11,4,11,269,17,8,10,6.325
+fotmob:1175939,GER1,Paul Nebel,Mainz 05,1,8,2,2,1,80,1,2,2,2.43
+fotmob:1175969,ESP1,Hugo Novoa,Deportivo Alavés,1,4,2,3,1,38,1,2,1,1.22
+fotmob:1176780,GER1,Nnamdi Collins,Eintracht Frankfurt,1,4,1,1,2,129,2,7,9,2.367
+fotmob:1177358,ENG1,Adrien Truffert,AFC Bournemouth,1,10,6,6,9,460,8,11,34,10.124
+fotmob:1177359,FRA1,Ismael Boura,Troyes,1,5,4,2,0,119,7,4,23,3.396
+fotmob:1177779,FRA1,Alidu Seidu,Nice,1,7,2,1,2,382,5,8,19,6.325
+fotmob:1178314,ITA1,Nikola Stulic,Lecce,1,8,7,1,0,53,0,9,0,2.802
+fotmob:1178324,ENG1,Jaouen Hadjam,Brighton & Hove Albion,1,5,0,1,3,39,4,7,5,1.167
+fotmob:1178325,FRA1,Ousmane Camara,Angers,1,7,0,0,2,389,4,11,61,6.994
+fotmob:1178332,FRA1,Ismael Doukoure,Strasbourg,1,4,2,1,0,250,0,6,5,3.056
+fotmob:1178512,GER1,Chrislain Matsima,Augsburg,1,5,5,2,0,271,8,9,20,4.659
+fotmob:1178602,ENG1,Senne Lammens,Manchester United,1,10,0,1,0,318,0,2,8,10.103
+fotmob:1179182,GER1,Adrian Gantenbein,Schalke 04,1,4,3,0,0,40,2,2,8,1.772
+fotmob:1179331,FRA1,Mohamed Abdelmonem,Nice,1,7,0,1,7,411,8,4,24,6.474
+fotmob:1179368,ESP1,Saba Sazonov,Getafe,1,1,0,0,0,21,0,0,3,0.509
+fotmob:1180288,GER1,Ismael Saibari,Bayern München,1,3,8,1,3,39,0,0,0,1.284
+fotmob:1180321,ITA1,Devyne Rensch,Roma,1,5,0,2,1,86,4,1,4,2.377
+fotmob:1180547,FRA1,Isaak Toure,Lorient,1,6,8,9,4,379,13,14,32,5.763
+fotmob:1180718,ENG1,Mohamed-Ali Cho,Hull City,1,8,5,4,3,52,0,3,0,3.046
+fotmob:1181101,ESP1,Tyrhys Dolan,Espanyol,1,6,2,5,3,76,4,1,4,2.696
+fotmob:1183148,ENG1,Emmanuel Emegha,Chelsea,1,6,11,2,1,21,0,3,0,2.971
+fotmob:1183650,ESP1,Francho Serrano,Getafe,1,9,2,3,0,104,3,1,5,3.937
+fotmob:1184458,ITA1,Mario Mitaj,Genoa,1,6,3,10,3,273,7,8,21,5.094
+fotmob:1184693,ESP1,Couhaib Driouech,Celta Vigo,1,6,1,3,3,80,1,2,0,2.611
+fotmob:1184694,ESP1,Alberto Moleiro,Villarreal,1,9,18,15,6,244,0,0,1,5.816
+fotmob:1184772,ESP1,Angel Fortuno,Espanyol,1,9,0,0,2,355,0,1,15,9.095
+fotmob:1184777,ESP1,Jofre Carreras,Espanyol,1,3,2,0,1,20,0,0,2,0.881
+fotmob:1185211,ENG1,Mamadou Sangare,Brentford,1,10,6,2,5,362,14,9,9,6.951
+fotmob:1185260,ITA1,Jamil Siebert,Lecce,1,10,6,3,1,285,6,17,46,7.768
+fotmob:1185336,ITA1,Francisco Conceicao,Juventus,1,5,8,3,2,68,0,1,1,2.25
+fotmob:1185568,GER1,Benedict Hollerbach,Mainz 05,1,8,5,2,3,38,0,3,0,1.518
+fotmob:1185609,GER1,Robin Fellhauer,Augsburg,1,9,5,10,6,290,8,2,13,7.291
+fotmob:1185902,GER1,Jens Castrop,Borussia Mönchengladbach,1,7,8,1,5,142,14,4,17,4.871
+fotmob:1186228,ITA1,Josip Sutalo,Lazio,1,5,1,0,1,332,13,13,27,4.372
+fotmob:1186444,FRA1,Charlie Cresswell,Rennes,1,6,1,1,1,496,5,18,40,6.102
+fotmob:1186553,FRA1,Alexsandro,Lille,1,6,3,2,1,396,6,8,28,6.017
+fotmob:1186685,ITA1,Devis Vasquez,Roma,1,1,0,0,0,19,0,0,0,0.976
+fotmob:1186978,ENG1,Lukas Hornicek,Newcastle United,1,10,1,1,0,344,0,4,14,10.198
+fotmob:1187044,ESP1,Luiz Junior,Villarreal,1,2,0,0,0,62,0,1,1,1.985
+fotmob:1187213,ENG1,James Trafford,Leeds United,1,10,0,0,0,332,0,1,17,10.039
+fotmob:1187227,FRA1,CJ Egan-Riley,Marseille,1,8,1,1,1,539,9,21,45,8.172
+fotmob:1187236,ENG1,Carl Rushworth,Coventry City,1,10,0,1,1,425,0,7,11,10.082
+fotmob:1187478,ESP1,Jose Salinas,Málaga,1,6,1,3,2,95,1,3,15,2.908
+fotmob:1187691,ITA1,Joel Monteiro,Lecce,1,9,9,7,4,79,4,9,2,4.011
+fotmob:1187702,ESP1,Leo Roman,Deportivo A Coruña,1,9,0,0,0,280,0,5,8,8.989
+fotmob:1187734,ESP1,Enzo Boyomo,Osasuna,1,9,4,1,0,287,6,5,37,8.256
+fotmob:1188375,ESP1,Natan,Real Betis,1,7,3,1,0,347,7,14,39,7.11
+fotmob:1189223,ITA1,Patrizio Masini,Frosinone,1,8,9,5,4,234,12,16,29,7.28
+fotmob:1189288,ITA1,Federico Gatti,Juventus,1,9,3,1,0,123,4,4,15,3.067
+fotmob:1189856,FRA1,Abdallah Sima,Lens,1,4,17,1,3,49,2,10,1,2.303
+fotmob:1190023,ITA1,Omari Forson,Monza,1,1,0,1,0,1,0,0,0,0.064
+fotmob:1190025,ESP1,Alvaro Carreras,Real Madrid,1,3,1,2,1,134,3,2,1,1.581
+fotmob:1190029,ITA1,Thomas Kristensen,Atalanta,1,7,0,0,1,288,5,13,42,6.123
+fotmob:1190113,FRA1,Otavio,Paris FC,1,8,2,1,2,366,10,3,24,5.72
+fotmob:1190371,ITA1,Matija Frigan,Parma,1,7,6,1,0,24,1,1,1,2.091
+fotmob:1190867,ENG1,Romeo Lavia,Chelsea,1,9,5,5,3,509,15,4,5,7.758
+fotmob:1191093,ITA1,Lorenzo Bernasconi,Atalanta,1,6,2,3,1,207,3,1,16,4.553
+fotmob:1191194,FRA1,Jhoanner Chavez,Lens,1,3,1,0,0,235,3,2,5,2.77
+fotmob:1191407,ESP1,Aitor Paredes,Athletic Club,1,7,2,1,1,406,7,8,17,5.816
+fotmob:1192393,ESP1,Victor Chust,Elche,1,9,5,7,2,749,5,7,42,8.999
+fotmob:1192406,GER1,Lorenz Assignon,VfB Stuttgart,1,4,7,2,3,109,2,3,4,2.642
+fotmob:1192854,FRA1,Naouirou Ahamada,Auxerre,1,8,9,6,3,297,5,6,4,7.429
+fotmob:1194892,ESP1,Arnau Martinez,Valencia,1,8,4,2,0,210,9,7,19,6.028
+fotmob:1195281,ENG1,Milos Kerkez,Liverpool,1,10,3,7,8,419,10,19,26,9.148
+fotmob:1197039,ESP1,Martin Satriano,Getafe,1,9,18,8,9,167,7,10,13,8.214
+fotmob:1197250,ENG1,Malo Gusto,Chelsea,1,7,3,4,0,119,5,2,3,2.589
+fotmob:1197347,ENG1,Nicolas Jackson,Aston Villa,1,10,28,14,16,165,2,11,2,8.734
+fotmob:1197655,ENG1,Lewis Hall,Newcastle United,1,10,5,10,10,399,19,10,40,10.071
+fotmob:1198712,ITA1,Martin Vitik,Bologna,1,6,1,2,0,76,2,3,13,2.144
+fotmob:1199272,ITA1,Rasmus Hojlund,Napoli,1,9,28,9,5,132,0,18,4,7.726
+fotmob:1199283,GER1,Eric Martel,Mainz 05,1,9,8,5,2,166,3,16,7,4.181
+fotmob:1199360,ITA1,Franco Carboni,Parma,1,3,2,1,0,57,1,5,11,2.218
+fotmob:1199383,ITA1,Ange-Yoan Bonny,Inter,1,8,14,5,5,60,0,11,3,2.43
+fotmob:1199649,ESP1,Alvaro Mantilla,Racing Santander,1,3,1,2,0,121,2,2,9,2.292
+fotmob:1199947,GER1,Leopold Querfeld,Union Berlin,1,5,6,0,0,185,5,25,29,4.744
+fotmob:1199959,GER1,Equi Fernandez,Bayer Leverkusen,1,9,5,10,7,446,7,3,12,7.482
+fotmob:1200591,ITA1,Tommaso Baldanzi,Genoa,1,5,6,4,5,86,0,0,2,2.388
+fotmob:1200630,ITA1,Koni De Winter,Milan,1,10,2,1,1,594,17,17,60,9.976
+fotmob:1200941,ESP1,Abde Rebbach,Deportivo Alavés,1,9,10,7,3,174,5,2,9,6.145
+fotmob:1200984,FRA1,Filip Jorgensen,Strasbourg,1,8,0,0,1,314,0,1,5,8.097
+fotmob:1201760,FRA1,Marvin Senaya,Auxerre,1,6,4,3,0,122,17,6,13,4.585
+fotmob:1202070,FRA1,Isak Jensen,Lorient,1,3,2,3,1,22,1,1,2,0.669
+fotmob:1202114,ITA1,Omri Gandelman,Lecce,1,3,3,2,0,37,1,9,3,1.242
+fotmob:1202358,ITA1,Giorgio Scalvini,Atalanta,1,8,0,1,1,556,16,15,45,8.044
+fotmob:1202525,ESP1,Bryan Zaragoza,Espanyol,1,7,12,9,6,128,1,0,4,5.041
+fotmob:1202587,ESP1,Ramon Terrats,Getafe,1,9,12,11,6,163,3,11,2,5.38
+fotmob:1202595,GER1,Warmed Omari,Hamburger SV,1,7,1,3,1,365,22,11,40,7.015
+fotmob:1202891,FRA1,Raul Torrente,Le Mans,1,5,1,0,0,161,5,5,18,3.619
+fotmob:1203189,FRA1,Fredrik Oppegard,Auxerre,1,8,4,4,1,170,7,3,13,6.081
+fotmob:1203194,GER1,Johan Bakayoko,RB Leipzig,1,1,1,0,0,4,0,0,0,0.085
+fotmob:1203512,ENG1,Tim Iroegbunam,Hull City,1,5,4,0,1,73,5,1,2,3.354
+fotmob:1203614,ESP1,Nico Serrano,Athletic Club,1,1,0,1,0,1,0,0,0,0.127
+fotmob:1203661,ITA1,Radu Dragusin,Fiorentina,1,10,2,1,2,485,12,32,57,10.05
+fotmob:1203665,ENG1,Alejandro Garnacho,Aston Villa,1,1,1,1,0,2,0,0,0,0.096
+fotmob:1203946,ESP1,Ivan Azon,Getafe,1,8,12,4,1,85,2,13,7,3.672
+fotmob:1204447,ESP1,Luismi Cruz,Deportivo A Coruña,1,9,7,10,4,119,4,3,2,4.011
+fotmob:1206806,ITA1,Kialonda Gaspar,Lecce,1,6,5,3,0,209,8,19,58,6.017
+fotmob:1207992,FRA1,Vanderson,Monaco,1,7,12,13,4,418,6,7,3,6.887
+fotmob:1208708,ESP1,Omar El Hilali,Espanyol,1,8,0,5,6,337,13,9,29,7.959
+fotmob:1209228,GER1,Daniel Svensson,Borussia Dortmund,1,7,3,8,0,193,7,3,16,5.794
+fotmob:1209399,ESP1,Abde Ezzalzouli,Real Betis,1,9,19,11,14,329,3,7,6,8.341
+fotmob:1209421,ESP1,Carlos Dotor,Málaga,1,5,7,4,2,201,3,1,6,4.277
+fotmob:1209441,ESP1,Ivan Romero,Levante,1,10,17,10,11,198,5,11,5,7.927
+fotmob:1210384,ENG1,Merlin Rohl,Everton,1,10,4,3,5,212,6,10,14,7.98
+fotmob:1210647,ESP1,Benat Turrientes,Real Sociedad,1,9,9,7,5,265,2,0,4,4.394
+fotmob:1210653,ITA1,Riccardo Ciervo,Cagliari,1,1,0,1,0,4,0,0,1,0.17
+fotmob:1210893,GER1,Igor Matanovic,Freiburg,1,9,28,5,9,135,3,25,6,6.155
+fotmob:1212179,ESP1,Facu Gonzalez,Racing Santander,1,3,1,1,0,56,0,4,10,1.433
+fotmob:1212630,ITA1,Lorenzo Lucca,Napoli,1,6,11,0,1,24,0,8,4,2.409
+fotmob:1213430,FRA1,Elye Wahi,Nice,1,8,24,5,4,118,1,5,1,7.439
+fotmob:1214915,ENG1,Brooke Norton-Cuffy,Hull City,1,10,2,1,2,94,6,3,11,4.839
+fotmob:1215057,ITA1,Vitinha,Genoa,1,9,7,3,8,77,5,5,5,3.661
+fotmob:1215064,ITA1,Martin Baturina,Como,1,8,10,12,3,212,1,2,4,5.009
+fotmob:1215410,ENG1,Ibrahim Osman,Brighton & Hove Albion,1,3,0,0,0,9,0,1,0,0.297
+fotmob:1215652,ITA1,Omari Hutchinson,Milan,1,10,5,6,4,169,4,0,3,4.372
+fotmob:121633,ITA1,David Alaba,Udinese,1,5,1,2,0,127,2,4,9,2.006
+fotmob:1216798,ESP1,Nathan Saliba,Villarreal,1,2,2,0,0,18,0,1,0,0.446
+fotmob:1218556,ITA1,Kian Fitz-Jim,Torino,1,4,2,2,2,97,3,1,0,2.08
+fotmob:1219540,GER1,Fisnik Asllani,Hoffenheim,1,9,29,11,14,255,11,7,9,7.11
+fotmob:1220187,ESP1,Jesus Vazquez,Valencia,1,4,0,0,0,10,0,1,2,0.499
+fotmob:1224237,ITA1,Mateo Pellegrino,Fiorentina,1,10,31,12,2,129,0,23,14,8.904
+fotmob:1225417,ESP1,Juan Carlos Arana,Racing Santander,1,2,1,0,0,3,0,0,0,0.159
+fotmob:1225704,FRA1,Noah Mbamba,Lorient,1,4,5,0,2,27,1,1,1,0.732
+fotmob:1225995,GER1,Robin Hranac,Hoffenheim,1,4,1,0,1,131,2,11,18,3.131
+fotmob:1226147,ESP1,Giuliano Simeone,Atletico Madrid,1,10,13,8,7,405,5,11,7,8.872
+fotmob:1226189,ESP1,Martim Neto,Elche,1,8,6,6,2,221,4,2,2,5.126
+fotmob:1226783,ESP1,Hugo Gonzalez,Celta Vigo,1,4,4,4,1,35,1,1,0,1.337
+fotmob:1229176,ESP1,Benat Prados,Athletic Club,1,9,5,4,2,168,5,2,3,3.343
+fotmob:1231029,ITA1,Rafik Belghali,Torino,1,7,5,6,6,184,4,2,13,5.041
+fotmob:1231075,ENG1,James McConnell,Liverpool,1,2,0,0,0,6,1,0,0,0.064
+fotmob:1231090,ENG1,Mohamed Belloumi,Hull City,1,9,23,10,19,175,8,11,8,7.28
+fotmob:1231677,GER1,Zeno Van den Bosch,Union Berlin,1,8,4,0,1,262,7,7,51,7.577
+fotmob:1231904,ITA1,Elias Havel,Genoa,1,1,0,0,0,0,0,0,0,0.117
+fotmob:1231909,FRA1,Mamady Diambou,Brest,1,6,2,1,0,28,1,0,1,1.252
+fotmob:1233655,ENG1,Alex Scott,AFC Bournemouth,1,6,6,6,6,202,2,8,11,3.64
+fotmob:1233748,ITA1,David Romero,Parma,1,6,9,4,1,29,0,2,0,3.12
+fotmob:1233931,FRA1,Quentin Merlin,Rennes,1,3,2,1,0,83,0,0,2,1.189
+fotmob:1235421,ITA1,Anthony Oyono,Frosinone,1,9,11,8,13,299,9,6,24,8.49
+fotmob:1238154,ESP1,Pablo Ibanez,Deportivo Alavés,1,8,15,6,4,200,10,4,6,6.42
+fotmob:1239590,FRA1,Flavio Nazinho,Monaco,1,8,2,7,4,304,11,8,10,5.54
+fotmob:1239595,FRA1,Dario Essugo,Strasbourg,1,5,6,2,0,135,7,3,4,3.736
+fotmob:1239749,ITA1,Mandela Keita,Parma,1,10,8,4,10,290,16,10,11,9.7
+fotmob:1242139,ESP1,Jonathan Dubasin,Osasuna,1,6,5,3,4,103,2,2,7,3.194
+fotmob:1242198,GER1,Marin Ljubicic,Union Berlin,1,2,0,0,0,2,0,0,0,0.096
+fotmob:1242587,FRA1,Amine Sbai,Angers,1,8,15,11,15,157,5,0,1,6.293
+fotmob:1244272,ESP1,Arouna Sangante,Sevilla,1,3,1,0,0,35,1,1,3,0.934
+fotmob:1244864,FRA1,Jean Vercruysse,Le Mans,1,8,5,4,1,174,4,3,2,4.871
+fotmob:1245692,GER1,Lasse Gunther,Elversberg,1,9,8,7,1,337,9,10,30,8.023
+fotmob:1246009,ITA1,Cher Ndour,Fiorentina,1,10,12,5,1,384,13,12,14,8.925
+fotmob:1248482,GER1,Antonio Nusa,RB Leipzig,1,9,24,20,30,300,1,4,1,6.919
+fotmob:1249185,GER1,Soufiane El-Faouzi,Schalke 04,1,8,6,7,8,331,7,2,6,7.471
+fotmob:1249284,ESP1,Jon Aramburu,Real Sociedad,1,8,2,1,2,193,5,8,16,4.521
+fotmob:1249665,ESP1,Nicolas Valentini,Deportivo Alavés,1,5,6,1,1,186,6,15,23,3.513
+fotmob:1250253,ENG1,Dango Ouattara,Brentford,1,10,14,13,10,152,6,14,9,7.439
+fotmob:1250443,GER1,Maxime Esteve,RB Leipzig,1,5,2,1,0,227,2,7,15,2.833
+fotmob:1250485,ENG1,Tarik Muharemovic,Leeds United,1,10,7,4,5,706,9,39,81,10.039
+fotmob:1250492,FRA1,Matthis Abline,Monaco,1,8,23,4,7,74,2,6,2,6.378
+fotmob:1250568,ITA1,Wisdom Amey,Frosinone,1,3,0,1,0,31,1,2,4,0.807
+fotmob:1251334,ENG1,Jack Hinshelwood,Brighton & Hove Albion,1,9,15,3,1,102,1,2,7,4.054
+fotmob:1252070,FRA1,Nathan Ngoy,Lille,1,8,8,2,3,519,11,5,30,7.959
+fotmob:1253852,GER1,Castello Lukeba,RB Leipzig,1,6,0,1,2,398,11,6,26,5.083
+fotmob:1253890,ESP1,Arda Guler,Real Madrid,1,10,28,39,21,486,5,3,4,8.267
+fotmob:1254166,ESP1,Alejandro Balde,Barcelona,1,3,0,2,8,69,2,1,2,1.411
+fotmob:1254218,ESP1,Hugo Sotelo,Levante,1,3,1,2,0,51,1,0,1,1.687
+fotmob:1254234,GER1,Ethan Nwaneri,Borussia Dortmund,1,6,4,2,5,51,0,2,0,1.327
+fotmob:1254297,ITA1,Andy Diouf,Inter,1,8,8,7,14,226,1,0,1,4.818
+fotmob:1255090,ESP1,Jozhua Vertrouwd,Rayo Vallecano,1,4,0,1,1,56,3,1,2,1.549
+fotmob:1255209,FRA1,Lucas Beraldo,Paris Saint-Germain,1,6,2,3,0,113,3,1,4,1.571
+fotmob:1255860,FRA1,Amir Richardson,Le Havre,1,8,7,6,7,205,5,12,11,5.136
+fotmob:1256463,ESP1,Alex Pastor,Málaga,1,3,2,0,0,91,2,5,12,2.027
+fotmob:1256478,ESP1,Adria Alti,Deportivo A Coruña,1,8,0,6,6,259,8,5,17,7.333
+fotmob:1256534,ITA1,Antonio Raimondo,Frosinone,1,7,16,2,1,62,0,5,3,3.948
+fotmob:1257648,ENG1,Aurele Amenda,Coventry City,1,1,0,0,0,12,2,0,2,0.679
+fotmob:1257826,GER1,Nahuel Noll,Paderborn,1,9,0,1,0,431,0,3,14,8.957
+fotmob:1258092,ENG1,William Osula,Newcastle United,1,9,7,7,2,57,1,5,4,6.654
+fotmob:1258292,ITA1,Nicolo Bertola,Udinese,1,1,1,0,1,24,1,3,2,0.658
+fotmob:1260010,ESP1,Angel Recio,Málaga,1,7,3,1,2,337,7,5,30,6.58
+fotmob:1265626,ENG1,Abdul Fatawu Issahaku,Ipswich Town,1,10,15,8,20,172,1,5,4,7.068
+fotmob:1265963,FRA1,Igor Paixao,Marseille,1,8,27,13,10,234,6,14,8,8.055
+fotmob:1269329,ITA1,James Abankwah,Udinese,1,9,5,1,2,324,10,12,31,8.554
+fotmob:1269497,GER1,Yannik Engelhardt,Freiburg,1,8,1,9,2,430,3,5,12,7.291
+fotmob:1270002,GER1,Luca Jaquez,VfB Stuttgart,1,6,6,0,0,222,9,10,22,4.245
+fotmob:1272349,ENG1,Elliot Stroud,Hull City,1,6,3,3,1,119,6,2,7,4.606
+fotmob:1272440,ENG1,Valentin Barco,Chelsea,1,4,2,3,0,49,0,0,0,0.658
+fotmob:1272740,ESP1,Williot Swedberg,Celta Vigo,1,9,6,13,2,80,2,1,2,4.001
+fotmob:1274060,GER1,Neil El Aynaoui,RB Leipzig,1,9,7,9,10,503,9,7,10,7.641
+fotmob:1276315,FRA1,Dermane Karim,Troyes,1,8,7,4,6,400,10,6,11,8.023
+fotmob:1276331,GER1,Fabio Chiarodia,Borussia Mönchengladbach,1,9,5,2,3,421,11,15,66,8.585
+fotmob:1276453,GER1,Gabriel Vidovic,Paderborn,1,8,7,3,6,193,0,1,1,4.585
+fotmob:1276505,ITA1,Giovanni Fabbian,Parma,1,8,5,5,1,88,0,15,7,4.245
+fotmob:1276626,FRA1,Samson Baidoo,Lens,1,7,6,2,0,411,9,16,35,6.42
+fotmob:1276988,GER1,Dariusz Stalmach,Werder Bremen,1,4,0,0,1,14,2,1,2,0.446
+fotmob:1277343,ESP1,Federico Redondo,Elche,1,8,6,1,3,476,10,4,26,6.983
+fotmob:1279040,ESP1,Gavi,Barcelona,1,8,2,1,1,146,1,1,0,1.836
+fotmob:1279557,ESP1,Clemens Riedel,Espanyol,1,5,5,1,2,227,5,7,35,5.083
+fotmob:1280020,ESP1,Julen Agirrezabala,Racing Santander,1,9,0,0,0,227,1,7,11,9.02
+fotmob:1280082,ITA1,Matias Soule,Roma,1,10,22,27,24,460,0,4,2,8.256
+fotmob:1280132,ENG1,Nico Gonzalez,Newcastle United,1,8,2,2,3,293,10,11,13,5.625
+fotmob:1280225,FRA1,Esteban Lepaul,Rennes,1,5,21,7,4,81,0,2,2,4.351
+fotmob:1280560,GER1,Lukas Pinckert,Elversberg,1,9,6,2,1,461,2,26,47,8.384
+fotmob:1280756,ESP1,Lucas Cepeda,Elche,1,7,15,7,2,236,3,0,3,5.136
+fotmob:1281090,GER1,Philipp Treu,Freiburg,1,8,2,5,0,311,9,6,26,7.28
+fotmob:1281100,GER1,Noah Atubolu,Eintracht Frankfurt,1,8,1,1,0,281,0,3,8,7.97
+fotmob:1281107,GER1,Max Rosenfelder,Freiburg,1,5,1,0,1,40,2,0,5,1.008
+fotmob:1281108,GER1,Jordy Makengo,Freiburg,1,6,1,4,11,240,7,7,17,5.985
+fotmob:1281256,GER1,Frederik Schmahl,Elversberg,1,4,2,2,1,32,0,0,1,1.836
+fotmob:1281452,ENG1,Shea Charles,Fulham,1,10,7,11,5,525,11,16,16,9.594
+fotmob:1281461,ESP1,Jose Angel Carmona,Sevilla,1,2,0,0,0,10,0,0,0,0.329
+fotmob:1282008,ITA1,Santiago Castro,Roma,1,9,15,6,4,92,1,5,3,3.778
+fotmob:1282285,ITA1,Tijjani Noslin,Lazio,1,10,23,11,7,259,2,16,5,8.607
+fotmob:1282582,GER1,Tom Rothe,Union Berlin,1,6,1,6,5,196,8,12,14,5.147
+fotmob:1282665,FRA1,Ibrahima Balde,Lorient,1,4,6,0,1,31,0,5,2,2.377
+fotmob:1283034,ENG1,Loum Tchaouna,Coventry City,1,1,1,0,0,3,0,0,0,0.106
+fotmob:1283403,GER1,Oskar Wojcik,Werder Bremen,1,5,2,0,0,56,1,3,7,1.602
+fotmob:1283407,GER1,Bilal Nadir,Hamburger SV,1,2,3,1,3,57,1,3,5,1.624
+fotmob:1283469,ITA1,Oussama El Azzouzi,Bologna,1,2,0,1,1,32,2,1,2,0.722
+fotmob:1284429,ESP1,Javi Guerra,Valencia,1,9,8,20,11,203,2,2,8,8.065
+fotmob:1284430,ESP1,Fran Perez,Rayo Vallecano,1,3,2,0,0,11,1,0,2,0.626
+fotmob:1285119,ITA1,Anouar El Azzouzi,Frosinone,1,3,2,0,0,54,0,0,0,0.637
+fotmob:1285732,ITA1,Sadik Fofana,Lecce,1,4,2,1,0,54,1,3,1,1.157
+fotmob:1285784,FRA1,Bradley Locko,Brest,1,8,5,5,3,292,10,7,20,8.002
+fotmob:1285866,ENG1,Habib Diarra,Sunderland,1,4,3,0,0,43,0,1,0,1.602
+fotmob:1285872,GER1,Jonas Urbig,Bayern München,1,7,0,0,0,240,0,2,2,6.463
+fotmob:1285926,GER1,Nicolas Kristof,Elversberg,1,9,0,0,0,408,0,2,10,8.999
+fotmob:1286183,GER1,Tom Bischof,Bayern München,1,8,15,12,4,654,6,2,6,6.399
+fotmob:1286471,ESP1,Roger Brugue,Levante,1,10,17,2,3,159,3,9,9,8.405
+fotmob:1287010,ENG1,Nilson Angulo,Sunderland,1,9,5,3,5,81,8,2,2,4.34
+fotmob:1287373,GER1,Jobe Bellingham,Borussia Dortmund,1,9,10,9,4,327,8,4,18,7.047
+fotmob:1287871,GER1,Zakaria El Ouahdi,Hamburger SV,1,9,11,8,7,217,5,5,9,7.206
+fotmob:1288111,ENG1,Mathys Tel,Tottenham Hotspur,1,6,12,7,17,144,3,6,1,3.438
+fotmob:1288195,GER1,Cole Campbell,Elversberg,1,5,6,3,7,41,0,0,0,1.772
+fotmob:1288450,ENG1,Rico Lewis,Manchester City,1,1,0,0,0,21,0,0,0,0.52
+fotmob:1288907,FRA1,Yacine Titraoui,Lens,1,8,6,1,1,286,10,3,9,5.593
+fotmob:1289655,ITA1,Lorenzo Palmisani,Frosinone,1,10,0,0,0,255,0,4,12,9.954
+fotmob:1289961,ITA1,Adam Obert,Cagliari,1,9,6,11,6,436,13,16,38,8.883
+fotmob:1290968,ITA1,Antoine Hainaut,Venezia,1,10,11,10,7,266,8,15,42,8.851
+fotmob:1292092,ENG1,Antonio Silva,AFC Bournemouth,1,10,11,7,2,628,8,40,76,10.124
+fotmob:1292354,FRA1,Theo Le Bris,Lorient,1,5,3,2,4,82,4,1,7,2.335
+fotmob:1292810,ENG1,Kobbie Mainoo,Manchester United,1,7,7,8,11,339,6,9,4,5.603
+fotmob:1292833,ENG1,Tyler Dibling,Everton,1,6,8,5,4,124,2,4,5,4.213
+fotmob:1293912,ESP1,Pablo Marin,Real Sociedad,1,3,1,1,3,28,0,0,2,1.581
+fotmob:1296650,ENG1,Adam Wharton,Crystal Palace,1,10,6,8,3,404,12,12,18,9.965
+fotmob:1296763,ENG1,Lewis Miley,Newcastle United,1,8,6,7,1,287,12,19,19,7.471
+fotmob:1297165,ENG1,Bradley Barcola,Liverpool,1,9,19,11,12,199,8,3,8,7.036
+fotmob:1297989,ESP1,Arnau Ortiz,Atletico Madrid,1,4,5,2,3,44,0,0,1,1.528
+fotmob:1298186,ITA1,Redouane Halhal,Venezia,1,10,6,3,1,442,5,20,50,10.007
+fotmob:1299869,ITA1,Mohamed Kaba,Lecce,1,6,5,3,1,107,1,8,1,2.95
+fotmob:1300329,GER1,Calvin Brackelmann,Augsburg,1,6,3,2,0,233,9,5,27,4.86
+fotmob:1300526,ENG1,Nico O'Reilly,Manchester City,1,8,6,5,1,169,3,7,8,3.778
+fotmob:1301633,ITA1,Emirhan Ilkhan,Torino,1,3,0,2,0,31,1,0,1,0.7
+fotmob:1302005,ENG1,Igor Thiago,Brentford,1,7,14,6,1,128,1,23,8,6.091
+fotmob:1302666,GER1,Derry Scherhant,Freiburg,1,6,12,8,6,94,2,1,3,4.945
+fotmob:1302715,FRA1,Martial Godo,Strasbourg,1,7,15,7,21,142,0,1,1,5.158
+fotmob:1302821,ESP1,Petar Ratkov,Levante,1,8,5,2,4,57,2,13,2,3.82
+fotmob:1305543,FRA1,Kevin Danois,Auxerre,1,6,0,6,7,177,5,1,7,3.661
+fotmob:1305618,FRA1,Maghnes Akliouche,Paris Saint-Germain,1,7,8,2,5,284,2,0,4,4.075
+fotmob:1305787,FRA1,Elias Jelert,Le Havre,1,3,0,0,1,94,3,2,7,2.6
+fotmob:1306664,ITA1,Danilo Veiga,Lecce,1,9,3,14,7,265,9,8,34,9.01
+fotmob:1308414,ESP1,Hugo Alvarez,Celta Vigo,1,9,8,9,3,262,2,1,2,6.272
+fotmob:1308909,ITA1,Cristian Volpato,Sassuolo,1,3,1,1,3,18,0,1,0,0.722
+fotmob:1310001,GER1,Ezechiel Banzuzi,RB Leipzig,1,8,11,3,7,247,5,17,9,6.166
+fotmob:1310103,GER1,Anton Kade,Augsburg,1,9,31,11,9,171,8,7,5,7.896
+fotmob:1310270,FRA1,Kamory Doumbia,Brest,1,7,8,6,2,165,6,0,0,5.349
+fotmob:1310440,ESP1,Javi Rueda,Celta Vigo,1,9,8,7,6,232,4,9,10,6.346
+fotmob:1311670,FRA1,Harold Voyer,Le Mans,1,5,1,3,0,302,6,2,19,4.351
+fotmob:1311915,ESP1,Ilias Akhomach,Villarreal,1,3,7,3,6,54,3,0,0,1.496
+fotmob:1311977,ITA1,Amar Fatah,Lecce,1,9,13,3,17,115,2,11,1,5.338
+fotmob:1311985,ESP1,Cesar Tarrega,Valencia,1,9,8,3,1,330,17,21,71,8.999
+fotmob:1313884,ITA1,Rafa Marin,Napoli,1,6,3,3,1,346,12,13,20,5.571
+fotmob:1314412,GER1,Romulo,RB Leipzig,1,9,21,9,3,173,4,5,14,6.028
+fotmob:1315344,GER1,Chuki,Werder Bremen,1,9,14,9,3,171,6,7,2,5.508
+fotmob:1315477,FRA1,Omari Kellyman,Strasbourg,1,2,1,0,1,8,1,1,0,0.318
+fotmob:1315711,ESP1,Nelson Deossa,Real Betis,1,9,11,2,6,208,6,6,4,4.765
+fotmob:1316088,ITA1,Benja Dominguez,Sassuolo,1,7,5,4,4,53,0,0,0,1.963
+fotmob:1317318,FRA1,Lucas Calodat,Le Mans,1,8,7,12,17,217,6,1,13,7.216
+fotmob:1317624,ESP1,Dani Lorenzo,Málaga,1,8,6,7,8,226,3,2,4,4.776
+fotmob:1318400,ENG1,Kevin,Fulham,1,3,3,4,3,48,1,0,0,1.836
+fotmob:1319204,ESP1,Yeremay Hernandez,Deportivo A Coruña,1,9,7,6,15,124,5,0,1,5.158
+fotmob:1319972,ENG1,Mike Penders,Chelsea,1,4,0,0,0,104,0,4,4,3.417
+fotmob:1320176,ITA1,Wesley,Roma,1,8,4,12,2,257,6,4,13,4.776
+fotmob:1320863,ITA1,Antonio Vergara,Napoli,1,5,0,1,2,50,1,0,2,1.751
+fotmob:1320949,ENG1,Emersonn,Ipswich Town,1,9,11,4,4,84,0,28,4,5.837
+fotmob:1321149,FRA1,Mouhamed Diop,Troyes,1,8,13,8,5,190,4,5,5,7.28
+fotmob:1321553,GER1,Stefano Marino,Paderborn,1,9,16,2,11,134,3,9,4,6.357
+fotmob:1321562,FRA1,Diego Coppola,Paris FC,1,8,7,1,3,659,13,28,44,8.161
+fotmob:1321605,ESP1,Mario Martin,Getafe,1,8,8,4,4,221,2,16,7,5.487
+fotmob:1322858,ESP1,Pablo Duran,Celta Vigo,1,8,24,3,3,112,3,4,6,6.017
+fotmob:1323305,ENG1,Archie Gray,Tottenham Hotspur,1,9,5,7,2,269,6,5,12,6.484
+fotmob:1323398,ESP1,Abel Bretones,Osasuna,1,4,1,4,4,169,3,6,12,3.958
+fotmob:1323827,ESP1,Jon Gorrotxategi,Real Sociedad,1,9,4,6,4,546,12,7,5,6.919
+fotmob:1323863,ESP1,Iker Munoz,Osasuna,1,6,3,4,3,97,3,6,9,2.759
+fotmob:1323897,ESP1,Marc Pubill,Atletico Madrid,1,8,5,2,2,435,11,14,21,6.675
+fotmob:1324082,GER1,Martin Adeline,Hamburger SV,1,9,4,7,7,383,18,12,12,7.662
+fotmob:1324871,ENG1,Ben Gannon-Doak,AFC Bournemouth,1,5,0,1,1,22,0,0,2,0.796
+fotmob:1327006,ESP1,Johaneko Louis-Jean,Athletic Club,1,6,4,0,2,94,0,3,1,2.112
+fotmob:1327150,GER1,Arijon Ibrahimovic,Augsburg,1,6,18,12,6,152,3,6,4,3.566
+fotmob:1327319,ENG1,Chris Rigg,Sunderland,1,8,7,5,3,131,4,10,17,5.72
+fotmob:1327406,ENG1,Alvaro Rodriguez,AFC Bournemouth,1,5,3,0,1,21,0,5,1,0.849
+fotmob:1327489,ESP1,Kike Salas,Sevilla,1,9,9,6,0,406,18,26,54,8.999
+fotmob:1327513,ITA1,Giorgio Cittadini,Frosinone,1,7,3,0,3,141,16,20,24,5.38
+fotmob:1329007,ENG1,Dario Osorio,Crystal Palace,1,8,8,9,6,87,3,2,2,3.269
+fotmob:1329255,FRA1,Louis Mouton,Angers,1,4,1,1,1,41,1,0,1,0.934
+fotmob:1329406,ESP1,Jeanuel Belocian,Racing Santander,1,9,6,2,2,309,6,8,49,7.949
+fotmob:1329487,ITA1,Jacopo Fazzini,Cagliari,1,7,3,4,5,146,3,5,4,3.258
+fotmob:1330035,ESP1,Ruben Sanchez,Elche,1,3,1,3,2,49,3,1,7,1.443
+fotmob:1330942,FRA1,Lucas Maronnier,Troyes,1,8,4,0,2,228,6,8,12,7.471
+fotmob:1331097,FRA1,Pablo Pagis,Paris FC,1,7,16,20,4,262,3,2,5,6.208
+fotmob:1332025,ESP1,Lucas Noubi,Deportivo A Coruña,1,2,0,0,1,114,4,3,13,1.995
+fotmob:1332538,ITA1,Oumar Ngom,Lecce,1,10,11,7,4,323,16,8,14,8.692
+fotmob:1332540,ESP1,Enzo Bardeli,Levante,1,5,1,3,1,84,1,0,3,2.865
+fotmob:1332850,ITA1,Enzo Tchato,Frosinone,1,5,1,5,2,86,1,3,9,2.335
+fotmob:1333066,ITA1,Rahim Alhassane,Bologna,1,6,2,3,0,88,3,1,6,2.887
+fotmob:1333331,ITA1,Oliver Provstgaard,Lazio,1,8,6,1,0,475,9,27,39,7.248
+fotmob:1334534,FRA1,Junior Kadile,Lens,1,4,2,0,1,16,1,2,1,0.817
+fotmob:1334805,FRA1,Lamine Sy,Auxerre,1,5,1,0,3,91,3,0,5,2.897
+fotmob:1335765,FRA1,Patrick Beach,Troyes,1,1,0,0,0,15,0,0,0,1.008
+fotmob:1336529,GER1,Oscar Hojlund,Eintracht Frankfurt,1,2,0,1,0,45,1,0,1,0.838
+fotmob:1336566,ESP1,Facundo Buonanotte,Elche,1,3,3,1,2,63,0,4,2,1.539
+fotmob:1336582,ITA1,Maximo Perrone,Como,1,10,0,6,0,523,4,2,12,5.879
+fotmob:1336846,FRA1,Mateo del Blanco,Strasbourg,1,3,7,5,1,156,3,1,7,2.515
+fotmob:1337143,GER1,Zento Uno,Borussia Mönchengladbach,1,9,11,3,4,191,15,2,10,8.012
+fotmob:1337884,ITA1,Konstantinos Koulierakis,Roma,1,7,7,1,0,246,3,12,9,3.29
+fotmob:1337914,ESP1,Roy Revivo,Elche,1,9,11,5,6,352,7,5,24,8.564
+fotmob:1338016,ESP1,Valentin Gomez,Real Betis,1,2,1,0,0,84,4,2,7,1.985
+fotmob:1338192,ESP1,Pablo Barrios,Atletico Madrid,1,10,8,8,12,481,15,5,10,7.301
+fotmob:1338390,FRA1,Ernest Nuamah,Lyon,1,7,11,7,8,159,1,3,1,5.391
+fotmob:1338696,ESP1,Alex Freeman,Villarreal,1,9,3,12,9,457,11,6,18,7.46
+fotmob:1338740,ESP1,Tani Oluwaseyi,Villarreal,1,6,11,2,1,77,3,6,9,4.457
+fotmob:1338957,GER1,Bambase Conte,Hoffenheim,1,7,8,8,6,131,3,4,3,3.746
+fotmob:1339208,FRA1,Desire Doue,Paris Saint-Germain,1,4,12,5,6,146,2,0,0,2.738
+fotmob:1339269,ENG1,Hugo Larsson,Fulham,1,6,3,0,1,85,1,0,1,1.953
+fotmob:1339372,ITA1,Cesare Casadei,Torino,1,7,8,7,1,157,4,28,11,4.616
+fotmob:1340071,FRA1,Jeyland Mitchell,Strasbourg,1,4,3,1,0,220,3,9,8,3.354
+fotmob:1340895,GER1,Bilal El Khannouss,VfB Stuttgart,1,9,20,14,5,329,1,4,3,6.283
+fotmob:1341475,ENG1,Antonin Kinsky,Tottenham Hotspur,1,10,0,1,0,329,0,1,10,10.103
+fotmob:1342748,ITA1,Giorgi Kvernadze,Frosinone,1,8,21,17,18,173,3,5,2,5.975
+fotmob:1342754,ITA1,Diego Moreira,Milan,1,8,18,17,19,329,5,5,13,7.927
+fotmob:1342757,FRA1,Joao Neves,Paris Saint-Germain,1,6,5,3,2,350,7,2,6,3.725
+fotmob:1342983,FRA1,Antoine Mille,Troyes,1,8,12,15,8,283,9,7,3,8.129
+fotmob:1343053,ENG1,Abdoul Ouattara,Ipswich Town,1,10,4,6,4,360,8,9,31,9.541
+fotmob:1343195,ESP1,Abiel Osorio,Elche,1,8,5,0,0,43,0,8,2,2.727
+fotmob:1343749,GER1,Rodrigo Ribeiro,Augsburg,1,8,11,7,5,72,1,7,1,3.194
+fotmob:1343750,ESP1,Renato Veiga,Villarreal,1,5,0,1,1,320,2,6,17,4.563
+fotmob:1344246,ITA1,Jay Enem,Bologna,1,1,1,1,0,8,0,0,0,0.69
+fotmob:1344550,ITA1,Willy Kambwala,Como,1,2,0,0,0,55,0,1,1,0.605
+fotmob:1345875,GER1,Fares Chaibi,Eintracht Frankfurt,1,9,31,34,4,326,10,12,12,8.394
+fotmob:1347229,FRA1,Basar Onal,Lille,1,1,1,1,0,13,0,0,1,0.276
+fotmob:1347241,ITA1,Jayden Addai,Como,1,4,3,0,2,57,1,0,0,1.539
+fotmob:1347574,ITA1,Nico Paz,Como,1,9,29,13,12,386,5,8,2,7.683
+fotmob:1347791,FRA1,Yassin Belkhdim,Angers,1,8,4,1,1,206,9,2,9,7.269
+fotmob:1351065,FRA1,Nathaniel Adjei,Lorient,1,6,2,1,2,270,4,6,24,5.731
+fotmob:1351569,GER1,Hugo Bolin,Borussia Mönchengladbach,1,5,5,8,0,71,1,1,4,2.653
+fotmob:1352713,ENG1,Carlos Baleba,Manchester United,1,3,3,0,1,109,5,2,2,2.133
+fotmob:1352744,ITA1,Joel Schingtienne,Venezia,1,1,0,0,0,3,0,0,2,0.244
+fotmob:1352996,GER1,Mio Backhaus,Freiburg,1,9,0,0,0,359,0,3,12,8.967
+fotmob:1353000,GER1,Adam Daghim,Hoffenheim,1,9,14,4,14,202,10,9,12,6.633
+fotmob:1353104,FRA1,Tochukwu Nnadi,Marseille,1,8,5,3,4,377,8,5,12,7.503
+fotmob:1353289,ITA1,Ivan Smolcic,Como,1,9,0,2,1,171,6,4,12,2.642
+fotmob:1353457,GER1,Arthur,Werder Bremen,1,8,3,9,7,356,12,5,18,7.524
+fotmob:1354177,ITA1,Benjamin Cremaschi,Parma,1,3,0,4,1,40,3,1,10,1.507
+fotmob:1354561,ENG1,Diego Gomez,Brighton & Hove Albion,1,10,29,20,7,348,8,32,18,8.872
+fotmob:1355552,ITA1,Alisson Santos,Napoli,1,3,9,5,2,40,1,0,1,0.976
+fotmob:1356312,ENG1,Mateus Fernandes,Tottenham Hotspur,1,8,6,8,1,457,3,8,9,6.081
+fotmob:1356589,GER1,David Herold,Borussia Mönchengladbach,1,4,0,0,0,18,0,2,3,0.647
+fotmob:1358581,ENG1,Leny Yoro,Manchester United,1,8,2,8,2,311,11,9,25,6.219
+fotmob:1359649,ENG1,Noah Sadiki,Sunderland,1,9,3,5,3,250,8,1,19,8.076
+fotmob:1362417,GER1,Fabio Gruber,Mainz 05,1,5,3,1,2,241,2,24,27,4.956
+fotmob:1362492,GER1,Santiago Castaneda,Paderborn,1,9,14,7,4,403,21,19,19,8.957
+fotmob:1362516,FRA1,Santiago Hidalgo,Toulouse,1,7,7,5,7,51,0,2,3,2.515
+fotmob:1362622,FRA1,Junior Mwanga,Le Havre,1,7,2,3,4,271,19,8,20,6.187
+fotmob:1362998,ENG1,Abdukodir Khusanov,Manchester City,1,9,4,2,2,583,14,13,37,8.384
+fotmob:1363232,ESP1,Maguette Gueye,Racing Santander,1,1,0,0,0,4,0,0,0,0.096
+fotmob:1364042,ENG1,Lewis Koumas,Liverpool,1,9,3,1,1,24,0,3,2,1.443
+fotmob:1364069,ENG1,Malick Fofana,Sunderland,1,3,0,0,1,9,0,0,2,1.082
+fotmob:1366338,GER1,Felix Keidel,Elversberg,1,9,10,22,5,274,13,6,14,8.585
+fotmob:1366602,GER1,Dzenan Pejcinovic,VfB Stuttgart,1,8,11,3,4,80,1,2,4,2.897
+fotmob:1366936,FRA1,Stanis Idumbo,Monaco,1,2,0,2,7,31,1,0,1,0.775
+fotmob:1367047,GER1,Afonso Moreira,Bayer Leverkusen,1,9,21,11,4,236,1,1,8,7.036
+fotmob:1367587,GER1,Laurin Ulrich,Paderborn,1,7,4,4,3,131,3,1,0,3.152
+fotmob:1367615,FRA1,Warren Zaire-Emery,Paris Saint-Germain,1,8,7,13,6,570,6,4,7,7.662
+fotmob:1367618,ITA1,Francesco Pio Esposito,Inter,1,10,17,13,2,149,1,12,4,5.89
+fotmob:1367619,ESP1,Dean Huijsen,Real Madrid,1,9,3,2,1,583,16,18,50,8.861
+fotmob:1367924,GER1,Can Uzun,Eintracht Frankfurt,1,6,18,9,7,282,1,0,0,4.786
+fotmob:1368304,FRA1,Julien Duranville,Lyon,1,5,6,3,5,75,0,0,1,2.473
+fotmob:1368318,FRA1,Luca Koleosho,Paris FC,1,7,14,7,8,230,4,1,1,5.497
+fotmob:1368654,ENG1,Chemsdine Talbi,Sunderland,1,8,10,3,3,104,1,0,3,5.2
+fotmob:1368655,ESP1,David Mella,Deportivo A Coruña,1,7,9,3,5,135,9,7,10,5.561
+fotmob:1368710,FRA1,Noah Nartey,Lyon,1,7,6,2,2,116,0,0,1,2.239
+fotmob:1369279,ITA1,Luca Lipani,Sassuolo,1,5,2,1,0,108,5,3,5,1.942
+fotmob:1372921,ENG1,Andrey Santos,Manchester United,1,8,4,5,1,297,6,7,5,5.423
+fotmob:1377949,ENG1,Jens Hjerto-Dahl,Hull City,1,3,1,1,1,10,0,0,0,0.849
+fotmob:1379468,ITA1,Albion Rrahmani,Venezia,1,6,2,2,3,33,0,1,2,1.178
+fotmob:1381853,GER1,Tim Oermann,Bayer Leverkusen,1,1,0,0,0,8,0,0,1,0.17
+fotmob:1382000,ITA1,Petar Sucic,Inter,1,9,11,9,6,424,2,4,4,6.229
+fotmob:1382364,FRA1,Srdjan Kuzmic,Lorient,1,6,1,0,0,100,3,1,4,2.494
+fotmob:1382375,ITA1,Vasilije Adzic,Sassuolo,1,3,0,1,0,59,2,1,2,1.772
+fotmob:1382392,ITA1,Yanis Massolin,Cagliari,1,5,2,1,4,63,0,0,1,1.56
+fotmob:1384881,ITA1,Alex Valle,Como,1,9,1,2,1,305,4,1,8,4.712
+fotmob:1384883,ESP1,Marc Casado,Deportivo A Coruña,1,6,1,1,0,138,4,3,4,3.725
+fotmob:1385856,ITA1,Davide Bartesaghi,Milan,1,7,3,5,3,129,1,5,12,3.757
+fotmob:1385897,FRA1,Edan Diop,Monaco,1,7,4,4,0,139,0,2,6,3.343
+fotmob:1386006,ITA1,Daniele Ghilardi,Roma,1,8,2,5,4,90,2,4,7,2.494
+fotmob:1386775,ENG1,Lucas Bergvall,Tottenham Hotspur,1,4,1,2,0,39,1,1,1,1.189
+fotmob:1388039,ITA1,Richie Sagrado,Venezia,1,2,0,0,0,18,0,0,1,0.467
+fotmob:1388071,ITA1,Reda Belahyane,Lazio,1,10,2,6,13,619,8,3,12,9.7
+fotmob:1388072,FRA1,Daouda Traore,Le Mans,1,7,12,5,7,176,4,0,4,5.158
+fotmob:1388474,ITA1,Gaby Jean,Lecce,1,1,0,0,0,1,0,0,0,0.117
+fotmob:1388678,FRA1,Clement Akpa,Auxerre,1,5,1,2,3,220,5,8,8,3.799
+fotmob:1390336,FRA1,Robin Risser,Lens,1,8,1,1,0,300,0,2,3,8.065
+fotmob:1391052,FRA1,Eliezer Mayenda,Rennes,1,6,8,5,5,51,1,1,1,2.791
+fotmob:1391209,ENG1,Jair Cunha,Nottingham Forest,1,10,5,6,6,511,6,14,32,9.944
+fotmob:1392232,ESP1,Marc Aguado,Elche,1,4,0,0,0,122,5,1,5,2.25
+fotmob:1392779,ESP1,Karl Etta Eyong,Levante,1,9,13,4,3,49,0,11,1,3.449
+fotmob:1393542,ITA1,Christian Ordonez,Parma,1,8,4,4,5,84,7,3,4,2.961
+fotmob:1393669,ESP1,Quilindschy Hartman,Espanyol,1,7,3,4,0,369,10,5,12,6.134
+fotmob:1393672,ENG1,Jean-Matteo Bahoya,Leeds United,1,2,1,1,0,7,0,0,0,0.18
+fotmob:1395447,GER1,Nathaniel Brown,Bayern München,1,9,17,14,11,293,2,4,4,7.354
+fotmob:1395704,GER1,Guela Doue,Bayer Leverkusen,1,4,1,0,2,20,1,1,4,0.414
+fotmob:1395728,ITA1,Medon Berisha,Lecce,1,2,4,1,2,33,0,1,1,0.934
+fotmob:1395964,ESP1,Carlos Romero,Villarreal,1,7,8,4,6,216,5,1,10,5.656
+fotmob:1396084,ITA1,Raphael Kofler,Cagliari,1,4,0,1,0,98,4,1,13,3.067
+fotmob:1396089,ESP1,Matteo Prati,Racing Santander,1,9,3,4,4,364,7,5,11,7.142
+fotmob:1396091,ITA1,Gabriele Bracaglia,Frosinone,1,8,5,3,0,146,16,8,24,6.208
+fotmob:1396372,FRA1,Mika Godts,Paris Saint-Germain,1,7,14,12,12,266,5,1,2,5.232
+fotmob:1396375,ITA1,Ibrahim Sulemana,Sassuolo,1,8,5,3,3,200,6,9,8,5.518
+fotmob:1398377,ESP1,Lucas Stassin,Sevilla,1,8,13,9,7,127,1,8,0,5.763
+fotmob:1398392,ENG1,Thierno Barry,Everton,1,10,25,5,6,116,1,39,10,9.19
+fotmob:1398483,GER1,Lukas Ullrich,Borussia Mönchengladbach,1,4,4,2,2,102,5,1,14,3.82
+fotmob:1399218,ESP1,Robbie Ure,Sevilla,1,7,9,1,0,33,0,5,1,2.589
+fotmob:1399969,ITA1,Lennon Miller,Udinese,1,6,3,2,1,92,2,0,1,1.91
+fotmob:1399999,FRA1,Dembo Sylla,Lorient,1,8,5,8,4,275,7,6,16,7.694
+fotmob:1400216,ENG1,Josh Acheampong,Chelsea,1,9,6,4,9,343,11,13,26,8.363
+fotmob:1400227,ENG1,Yankuba Minteh,Brighton & Hove Albion,1,5,3,0,3,30,0,0,1,1.199
+fotmob:1401205,FRA1,Junior Diaz,Troyes,1,6,1,1,2,202,6,9,40,6.07
+fotmob:1401248,FRA1,Remy Labeau Lascary,Auxerre,1,5,7,0,6,42,2,5,2,2.738
+fotmob:1402900,ITA1,Samuel Mbangula,Bologna,1,7,8,10,4,131,2,1,0,3.831
+fotmob:1402924,ITA1,Luis Hasa,Frosinone,1,4,5,2,1,42,0,0,0,0.987
+fotmob:1403328,ITA1,Costantino Favasuli,Napoli,1,4,3,3,4,88,3,2,4,1.985
+fotmob:1403332,GER1,Aljoscha Kemlein,Union Berlin,1,7,1,0,0,76,1,2,5,1.815
+fotmob:1403691,ENG1,Cesar Palacios,Fulham,1,9,4,2,10,89,3,0,2,2.642
+fotmob:1403692,ESP1,Youssef Enriquez,Deportivo Alavés,1,7,2,2,0,106,3,2,14,3.651
+fotmob:1403695,ESP1,Adrian Nino,Málaga,1,9,27,6,9,102,1,9,7,8.331
+fotmob:1404077,ITA1,Sebastian Otoa,Genoa,1,2,0,0,0,73,5,1,7,1.709
+fotmob:1404415,ESP1,Fermin Lopez,Barcelona,1,8,25,14,8,370,2,2,3,6.336
+fotmob:1405996,ITA1,David Puczka,Genoa,1,2,1,0,0,34,0,1,4,1.157
+fotmob:1406419,FRA1,Franjo Ivanovic,Lens,1,6,3,2,7,56,1,3,2,2.069
+fotmob:1406428,FRA1,Christian Mawissa,Monaco,1,6,1,0,5,176,1,4,7,3.088
+fotmob:1406436,ENG1,Myles Lewis-Skelly,Arsenal,1,7,1,2,1,133,0,0,2,2.197
+fotmob:1406645,FRA1,Ismaelo Ganiou,Lens,1,5,3,1,2,213,4,7,18,3.502
+fotmob:1406729,ESP1,Endrick,Real Madrid,1,6,8,1,2,32,1,0,0,1.401
+fotmob:1407250,GER1,Mikey Moore,1. FC Köln,1,9,19,5,17,165,1,5,6,6.346
+fotmob:1407468,ESP1,Santiago Mourino,Villarreal,1,8,5,3,1,446,12,12,18,6.272
+fotmob:1408529,ESP1,Diego Murillo,Málaga,1,4,1,1,2,234,11,3,21,3.99
+fotmob:1410437,ITA1,Aleksandar Stankovic,Inter,1,4,3,1,2,211,2,6,8,2.388
+fotmob:1411553,FRA1,Hugo Picard,Troyes,1,6,8,4,4,89,0,0,2,2.367
+fotmob:1412132,ITA1,Kenan Yildiz,Juventus,1,1,0,0,0,2,0,0,0,0.096
+fotmob:1412933,GER1,Maurice Krattenmacher,Elversberg,1,9,14,8,13,121,4,2,2,4.892
+fotmob:1412956,FRA1,Paris Brunner,Monaco,1,4,5,2,0,46,0,2,3,2.982
+fotmob:1413846,ENG1,Jorrel Hato,Chelsea,1,2,0,1,2,51,1,1,4,1.645
+fotmob:1413847,ENG1,Gonzalo Garcia,Fulham,1,9,9,5,1,112,1,6,6,5.317
+fotmob:1413963,ITA1,Jacobo Ramon,Como,1,10,15,1,0,860,14,33,56,9.318
+fotmob:1413996,ENG1,Luka Vuskovic,Brighton & Hove Albion,1,10,10,3,3,674,15,52,51,9.445
+fotmob:1414124,ITA1,Olaf Gorter,Lecce,1,3,3,4,4,34,1,0,1,1.284
+fotmob:1414777,ESP1,Sebastian Boselli,Getafe,1,6,6,0,0,175,7,17,31,5.189
+fotmob:1415326,ITA1,Gabriele Calvani,Frosinone,1,9,4,5,5,193,18,28,26,7.089
+fotmob:1415373,GER1,Tjark Scheller,Paderborn,1,9,5,7,3,615,14,20,50,8.957
+fotmob:1415623,ITA1,Leonardo Colombo,Monza,1,8,10,5,1,371,18,4,8,7.185
+fotmob:1417101,ITA1,Paco Esteban,Lecce,1,6,8,1,3,20,0,1,1,1.921
+fotmob:1417802,FRA1,Pape Diop,Strasbourg,1,8,8,6,4,383,11,3,6,5.317
+fotmob:1418073,FRA1,Sam Amo-Ameyaw,Strasbourg,1,6,5,5,4,64,1,1,0,1.634
+fotmob:1419969,ESP1,Rodrigo Mendoza,Atletico Madrid,1,7,2,0,1,121,0,5,4,2.048
+fotmob:1421505,ITA1,Gvidas Gineitis,Torino,1,10,4,11,3,210,5,11,15,6.229
+fotmob:1421821,GER1,Elias Baum,Eintracht Frankfurt,1,8,5,7,6,219,9,8,21,6.569
+fotmob:1422593,ENG1,Josh King,Fulham,1,8,12,6,7,199,2,3,6,6.049
+fotmob:1424875,ENG1,Tyrique George,Everton,1,10,9,6,15,183,3,2,3,5.688
+fotmob:1425173,ESP1,Benat Gerenabarrena,Athletic Club,1,9,3,3,1,296,5,8,10,5.656
+fotmob:1425182,ENG1,Ousmane Diomande,Nottingham Forest,1,5,3,0,0,216,6,17,34,4.988
+fotmob:1425206,ESP1,Maroan Sannadi,Athletic Club,1,5,4,0,2,32,0,4,1,2.282
+fotmob:1425693,ITA1,Adam Bakoune,Monza,1,4,0,1,1,47,1,3,3,1.465
+fotmob:1425769,ESP1,Alejandro Rego,Athletic Club,1,8,0,1,1,116,3,5,4,2.048
+fotmob:1425989,ESP1,Lorenzo Amatucci,Deportivo A Coruña,1,8,2,5,4,338,16,8,8,6.516
+fotmob:1425998,GER1,Leo Sauer,VfB Stuttgart,1,3,1,2,3,35,0,2,0,0.87
+fotmob:1426060,GER1,Laurin Curda,Paderborn,1,7,10,11,3,289,8,20,23,6.972
+fotmob:1426170,ESP1,Mamadou Sarr,Real Sociedad,1,9,3,4,3,620,11,12,22,7.821
+fotmob:1426809,FRA1,Ethan Mbappe,Lille,1,7,7,8,5,195,2,1,4,5.062
+fotmob:1427819,ESP1,Hugo Rincon,Athletic Club,1,9,6,9,3,331,8,13,26,7.938
+fotmob:1427828,ESP1,Javi Hernandez,Espanyol,1,9,13,13,14,146,5,2,4,6.261
+fotmob:1428153,FRA1,Ngal'ayel Mukau,Lille,1,7,4,2,2,211,11,2,8,4.956
+fotmob:1428420,FRA1,Emmanuel Biumla,Angers,1,5,1,1,3,124,4,5,21,3.035
+fotmob:1428426,ITA1,Arthur Atta,Fiorentina,1,4,2,4,10,91,0,2,0,1.857
+fotmob:1428427,ENG1,Nobel Mendy,Hull City,1,8,4,1,0,234,9,15,63,8.087
+fotmob:1428849,ESP1,Manu Bueno,Sevilla,1,4,4,0,4,60,0,1,1,1.433
+fotmob:1429871,ITA1,Ali Dembele,Lecce,1,4,0,0,0,62,2,1,4,2.335
+fotmob:1429912,ENG1,Michael Kayode,Brentford,1,10,4,8,9,315,11,6,26,9.954
+fotmob:1430151,GER1,Brajan Gruda,RB Leipzig,1,9,17,22,42,288,3,3,2,6.781
+fotmob:1430406,ESP1,Andres Garcia,Getafe,1,9,9,13,25,204,9,4,12,7.843
+fotmob:1431121,ESP1,Asier Osambela,Osasuna,1,7,5,2,3,35,0,5,2,1.528
+fotmob:1431307,ESP1,Selu Diallo,Deportivo Alavés,1,1,0,0,0,11,0,0,4,0.34
+fotmob:1434474,ESP1,Rafa Rodriguez,Málaga,1,7,3,4,8,128,3,6,6,2.918
+fotmob:1434889,ITA1,Assane Diao,Como,1,3,8,1,4,36,0,1,0,1.656
+fotmob:1435439,ESP1,Javi Rodriguez,Celta Vigo,1,8,4,7,2,401,6,6,22,7.078
+fotmob:1436133,ESP1,Facundo Bernal,Real Betis,1,1,0,0,0,13,0,0,3,0.562
+fotmob:1436258,ENG1,Trey Nyoni,Liverpool,1,10,9,4,2,415,9,1,13,5.487
+fotmob:1436260,ENG1,Shea Lacey,Manchester United,1,5,6,2,3,42,0,0,0,1.242
+fotmob:1436270,ITA1,Unai Gomez,Udinese,1,5,3,2,0,26,0,2,1,1.263
+fotmob:1436305,FRA1,Lamine Camara,Monaco,1,8,10,10,4,529,7,3,11,7.726
+fotmob:1436436,ITA1,Alessandro Marcandalli,Genoa,1,10,2,3,1,336,12,15,37,8.872
+fotmob:1436730,GER1,Keisuke Goto,Freiburg,1,8,4,1,0,35,0,3,1,2.101
+fotmob:1436942,FRA1,Lucas Hogsberg,Strasbourg,1,6,1,4,0,429,5,2,8,6.081
+fotmob:1438609,FRA1,Erwan Colas,Le Mans,1,5,6,2,2,33,0,4,3,1.73
+fotmob:1441582,FRA1,Arthur Piedfort,Auxerre,1,7,2,4,1,78,5,5,2,2.632
+fotmob:1441955,FRA1,Giovani Versini,Brest,1,6,2,5,3,51,0,0,0,2.6
+fotmob:1444231,ENG1,Matias Fernandez-Pardo,Newcastle United,1,5,7,5,2,64,0,1,2,2.589
+fotmob:1445163,ITA1,Seydou Fini,Frosinone,1,4,3,1,6,15,0,0,1,0.828
+fotmob:1445416,GER1,Mats Rots,Hoffenheim,1,8,2,9,3,306,9,5,24,6.229
+fotmob:1445650,ITA1,Alphadjo Cisse,Milan,1,9,12,4,7,144,1,5,3,4.139
+fotmob:1447050,GER1,Younes Ebnoutalib,Eintracht Frankfurt,1,9,23,5,8,125,3,4,3,6.495
+fotmob:1447089,ESP1,Julio Diaz,Sevilla,1,1,0,0,0,2,0,0,0,0.106
+fotmob:1450999,ITA1,Juan Arizala,Udinese,1,6,3,1,2,43,0,0,2,1.528
+fotmob:1451196,ITA1,Niccolo Pisilli,Roma,1,10,7,12,2,259,3,5,5,4.192
+fotmob:1451265,ENG1,El Hadji Malick Diouf,Brentford,1,9,1,2,2,70,6,6,4,2.122
+fotmob:1453218,GER1,Mert Komur,Augsburg,1,8,7,3,3,58,1,2,0,1.825
+fotmob:1453338,ITA1,Jay Robinson,Monza,1,10,13,10,11,163,1,2,1,7.28
+fotmob:145550,FRA1,Kevin Trapp,Paris FC,1,7,1,1,0,228,0,1,3,7.121
+fotmob:1455818,ENG1,Zavier Gozo,Crystal Palace,1,1,1,0,0,4,0,0,0,0.159
+fotmob:1457626,GER1,Ibrahim Maza,Bayer Leverkusen,1,8,26,15,12,277,6,6,7,7.705
+fotmob:1457957,GER1,Valentin Lassig,Hoffenheim,1,2,1,0,0,4,0,0,0,0.212
+fotmob:1458711,ENG1,Murillo,Nottingham Forest,1,9,11,5,1,476,15,17,48,9.042
+fotmob:1459758,GER1,David Mokwa,Elversberg,1,9,12,2,5,85,1,4,6,6.007
+fotmob:1460063,ESP1,Thiago Fernandez,Levante,1,10,17,14,16,200,3,4,6,7.429
+fotmob:1460253,ITA1,Nesta Elphege,Parma,1,7,11,3,2,115,0,32,2,5.625
+fotmob:1460534,ENG1,Junior Kroupi,AFC Bournemouth,1,9,13,2,6,93,2,0,6,3.311
+fotmob:1460862,ITA1,Lamine Fanne,Venezia,1,2,0,0,0,9,1,0,3,0.244
+fotmob:1463271,GER1,Jahmai Simpson-Pusey,1. FC Köln,1,9,2,4,7,543,11,13,59,8.861
+fotmob:1467236,ESP1,Lamine Yamal,Barcelona,1,7,37,16,33,299,4,0,0,6.166
+fotmob:1469120,ITA1,Alex Amorim,Genoa,1,4,1,1,2,88,1,0,2,1.804
+fotmob:1469758,FRA1,Simon Ebonog,Le Havre,1,6,4,4,11,209,2,5,4,4.988
+fotmob:1473534,ENG1,Jeremy Jacquet,Liverpool,1,10,8,6,6,531,12,24,55,10.05
+fotmob:1473580,GER1,Aleksandar Pavlovic,Bayern München,1,7,4,10,2,722,9,1,5,6.495
+fotmob:1473806,ENG1,Marco Palestra,Chelsea,1,7,4,1,3,86,2,4,9,3.576
+fotmob:1474555,FRA1,Christ Makosso,Auxerre,1,6,1,0,3,120,3,12,27,3.014
+fotmob:1477878,ENG1,Anan Khalaili,Crystal Palace,1,10,3,5,5,153,11,11,19,5.211
+fotmob:1478098,GER1,Dennis Seimen,VfB Stuttgart,1,8,0,0,0,272,0,2,5,7.959
+fotmob:1478148,GER1,Leon Avdullahu,Hoffenheim,1,9,3,4,3,579,15,12,18,8.861
+fotmob:1478295,ENG1,Rayan,AFC Bournemouth,1,10,30,12,9,222,14,26,11,8.193
+fotmob:1479742,GER1,Joane Gadou,Borussia Dortmund,1,9,2,1,5,441,8,14,36,7.089
+fotmob:1479921,GER1,Noah Darvich,Elversberg,1,4,4,2,0,16,0,0,1,1.082
+fotmob:1481503,ESP1,Dani Requena,Levante,1,9,13,5,4,273,8,11,13,8.511
+fotmob:1481909,ITA1,Ebenezer Akinsanmiro,Monza,1,7,5,4,6,179,5,8,5,4.394
+fotmob:1481910,FRA1,Thomas Jorgensen,Toulouse,1,8,11,9,9,273,3,1,3,7.821
+fotmob:1482209,GER1,Andrija Maksimovic,RB Leipzig,1,4,1,8,3,87,0,1,0,1.507
+fotmob:1482294,FRA1,Conrad Harder,Strasbourg,1,8,16,11,4,78,1,4,4,5.879
+fotmob:1482733,GER1,Tidiam Gomis,RB Leipzig,1,9,21,4,11,148,0,1,0,3.948
+fotmob:1486537,GER1,Max Moerstedt,Hoffenheim,1,4,1,0,2,8,0,4,2,0.594
+fotmob:1487877,GER1,Finn Jeltsch,VfB Stuttgart,1,7,6,3,0,346,6,15,30,5.529
+fotmob:1487935,FRA1,Yvann Titi,Troyes,1,2,2,0,1,33,1,1,1,0.7
+fotmob:1487952,FRA1,Ismail Bouneb,Le Havre,1,4,2,0,3,33,0,0,2,1.04
+fotmob:1487962,FRA1,Joan Tincres,Le Havre,1,1,0,0,0,1,0,0,0,0.191
+fotmob:148830,FRA1,Benjamin Andre,Lille,1,8,11,7,3,399,5,29,16,7.269
+fotmob:1490110,ESP1,Hector Fort,Real Sociedad,1,9,6,5,4,234,1,0,8,4.712
+fotmob:149219,ITA1,Christian Kabasele,Udinese,1,8,1,2,0,289,7,18,52,7.078
+fotmob:1494508,FRA1,Niko Sigur,Toulouse,1,8,4,2,2,372,7,6,15,8.012
+fotmob:1501917,ITA1,Viery,Fiorentina,1,7,5,2,0,290,2,5,18,5.487
+fotmob:1503574,ITA1,Eivind Helland,Bologna,1,6,0,0,0,47,0,2,9,1.496
+fotmob:1503655,ESP1,Gabriel Moscardo,Espanyol,1,5,1,0,1,36,1,0,1,1.125
+fotmob:150565,ESP1,Pierre-Emerick Aubameyang,Deportivo A Coruña,1,7,12,4,1,101,0,3,5,5.571
+fotmob:150649,ESP1,Sergio Canales,Racing Santander,1,9,19,14,8,482,4,4,2,7.216
+fotmob:1507697,ITA1,Saba Goglichidze,Monza,1,10,2,0,1,250,12,13,36,6.42
+fotmob:1508427,ENG1,Manuel Angel,Fulham,1,2,0,0,0,25,0,1,0,0.509
+fotmob:151001,ESP1,Peter Gulacsi,Villarreal,1,7,0,0,0,181,0,0,5,7.068
+fotmob:1510384,ITA1,Omar Fayed,Frosinone,1,3,0,0,0,17,5,2,1,0.785
+fotmob:1511063,ITA1,Jan Ziolkowski,Monza,1,5,2,0,1,100,19,3,32,3.64
+fotmob:1513317,FRA1,Adama Camara,Paris FC,1,6,4,5,5,219,1,7,7,3.927
+fotmob:1514456,FRA1,Pathe Mboup,Brest,1,8,12,6,9,110,0,3,1,5.126
+fotmob:1515976,GER1,Mattes Hansen,Paderborn,1,8,2,3,1,529,12,14,35,7.598
+fotmob:1515977,ENG1,Ilyas Ansah,Hull City,1,4,2,0,2,13,1,3,3,1.39
+fotmob:1518938,ITA1,Lazar Jovanovic,Udinese,1,2,0,0,0,19,0,0,0,0.52
+fotmob:1519035,ITA1,Giovanni Daffara,Parma,1,8,0,0,0,249,0,1,8,8.012
+fotmob:1520063,ENG1,Johan Manzambi,Aston Villa,1,10,24,11,15,215,2,9,12,7.333
+fotmob:1520184,ITA1,Mariano Troilo,Parma,1,10,8,3,5,418,8,23,89,10.039
+fotmob:1520469,GER1,Jano ter Horst,Paderborn,1,8,3,6,2,330,15,16,19,6.824
+fotmob:1520506,GER1,Livan Burcu,Union Berlin,1,6,3,3,4,77,1,2,3,2.611
+fotmob:1520593,GER1,Jonah Sticker,Paderborn,1,4,1,0,0,81,3,2,8,1.337
+fotmob:1523208,FRA1,Sadibou Sane,Monaco,1,8,2,0,0,703,12,7,32,7.927
+fotmob:1523234,ESP1,Jon Martin,Real Sociedad,1,9,5,1,1,590,16,23,41,8.628
+fotmob:1523312,FRA1,Lucas Bretelle,Le Mans,1,8,2,10,9,410,15,6,6,8.182
+fotmob:1523327,ITA1,Fares Ghedjemis,Frosinone,1,10,43,31,12,261,1,3,4,9.381
+fotmob:1524069,ENG1,Sidiki Cherif,Coventry City,1,10,4,1,2,31,2,4,1,3.661
+fotmob:1524139,ITA1,Lorenzo Lucchesi,Monza,1,7,2,2,4,212,9,5,16,4.818
+fotmob:1524210,FRA1,Guillaume Restes,Toulouse,1,8,0,0,0,323,0,1,2,8.097
+fotmob:1524548,FRA1,Mamadou Coulibaly,Monaco,1,3,1,0,2,49,1,0,1,1.401
+fotmob:1525065,ITA1,Rodrigo Mora,Roma,1,10,15,11,8,232,1,2,1,5.126
+fotmob:1526221,GER1,Cyriaque Irie,Freiburg,1,8,7,3,12,68,5,2,3,2.038
+fotmob:1526560,ENG1,Patrick Dorgu,Manchester United,1,7,5,5,5,118,1,9,5,3.396
+fotmob:1526621,FRA1,Nosa Obaretin,Lorient,1,3,1,0,1,110,4,1,8,2.239
+fotmob:1526689,ITA1,Alex Jimenez,Fiorentina,1,10,14,22,15,460,7,3,13,9.254
+fotmob:1527363,GER1,Paul Okon-Engstler,1. FC Köln,1,9,1,3,5,385,11,10,21,7.025
+fotmob:1529148,ITA1,Luca Marianucci,Napoli,1,3,1,1,0,101,1,6,10,1.475
+fotmob:1529161,GER1,Max Finkgrafe,RB Leipzig,1,2,2,1,1,120,3,4,0,2.016
+fotmob:1529204,FRA1,Omar Sissoko,Paris FC,1,3,1,2,0,13,0,0,0,0.361
+fotmob:1529222,ITA1,Pietro Comuzzo,Torino,1,9,7,4,1,444,22,16,33,8.819
+fotmob:1530314,ENG1,Geovany Quenda,Chelsea,1,6,2,1,0,31,0,1,0,1.38
+fotmob:1531100,ESP1,Dani Martinez,Atletico Madrid,1,3,1,2,3,65,3,2,4,1.454
+fotmob:1531887,ESP1,Pau Navarro,Villarreal,1,3,0,0,0,94,0,1,11,1.942
+fotmob:1532137,ESP1,Pau Cubarsi,Barcelona,1,9,2,4,0,854,13,19,35,8.946
+fotmob:1532261,ITA1,Idrissa Gueye,Udinese,1,1,1,0,1,4,0,0,0,0.202
+fotmob:1536436,GER1,Konstantinos Karetsas,Borussia Dortmund,1,6,6,6,9,75,0,0,2,2.441
+fotmob:1539619,GER1,Juma Bah,Augsburg,1,7,10,4,4,322,11,15,18,5.582
+fotmob:15403,GER1,Edin Dzeko,Schalke 04,1,7,4,3,1,55,0,16,2,2.42
+fotmob:1553099,ESP1,Mikel Jauregizar,Athletic Club,1,4,2,0,2,59,1,5,2,1.38
+fotmob:1553105,ENG1,Victor Munoz,Liverpool,1,9,10,8,14,115,3,1,4,4.404
+fotmob:1553409,ESP1,Jorge Castellanos,Racing Santander,1,1,0,0,0,19,0,0,0,0.509
+fotmob:1553514,FRA1,Aboubakar Nagida,Rennes,1,8,15,12,12,400,16,4,11,7.323
+fotmob:1553515,FRA1,Djaoui Cisse,Rennes,1,7,5,5,1,100,1,0,4,2.239
+fotmob:1553663,ESP1,Aitor Manas,Deportivo Alavés,1,6,2,0,0,13,3,1,1,1.231
+fotmob:1554575,ITA1,Francesco Camarda,Milan,1,4,2,1,1,14,0,1,0,0.616
+fotmob:1559637,ENG1,Harrison Armstrong,Everton,1,10,8,4,4,235,6,6,11,6.229
+fotmob:1559639,ENG1,Ayden Heaven,Manchester United,1,6,0,0,1,163,3,5,12,2.95
+fotmob:1560023,ESP1,Kevin Sanchez,Deportivo A Coruña,1,1,2,0,0,0,0,0,0,0.159
+fotmob:156008,ENG1,Jordan Henderson,Chelsea,1,7,3,6,0,332,0,4,7,5.752
+fotmob:1561249,ENG1,Charalampos Kostoulas,Brighton & Hove Albion,1,10,21,9,13,177,2,15,5,6.389
+fotmob:1561552,ENG1,Ayyoub Bouaddi,Manchester City,1,8,7,2,5,324,2,7,9,6.017
+fotmob:1563022,ESP1,Angel Perez,Deportivo Alavés,1,8,9,16,10,150,5,0,12,7.1
+fotmob:1565010,FRA1,Arthur Avom,Lorient,1,8,5,17,6,508,7,1,10,8.002
+fotmob:1573126,ESP1,Marc Bernal,Barcelona,1,4,3,2,2,228,1,4,2,2.717
+fotmob:1573544,FRA1,Anthony Bermont,Angers,1,5,1,1,0,24,0,1,1,1.061
+fotmob:1573563,ESP1,Adam Aznou,Málaga,1,4,2,2,5,64,5,3,2,2.908
+fotmob:1574189,FRA1,Senny Mayulu,Paris Saint-Germain,1,6,13,10,5,191,4,1,2,4.319
+fotmob:1574198,ENG1,Christos Mouzakitis,Hull City,1,2,0,0,0,14,0,0,1,0.318
+fotmob:1574492,ITA1,Tiago Gabriel,Lecce,1,8,10,4,1,268,13,25,54,7.089
+fotmob:1575945,FRA1,Oso,Strasbourg,1,5,3,7,3,202,6,2,7,4.553
+fotmob:1576487,GER1,Otto Stange,Hamburger SV,1,7,5,3,5,30,1,3,4,2.823
+fotmob:1577900,ITA1,Manga Foe Ondoa,Monza,1,9,4,3,2,143,5,10,10,4.075
+fotmob:1578176,ESP1,Yoel Lago,Celta Vigo,1,6,3,0,0,355,4,7,31,6.007
+fotmob:1580112,GER1,Deniz Zeitler,Paderborn,1,6,12,1,9,107,1,1,1,3.12
+fotmob:1580371,GER1,Berkay Yilmaz,Freiburg,1,1,0,0,0,0,0,0,0,0.106
+fotmob:1580522,ESP1,Angel Ortiz,Real Betis,1,5,2,1,1,118,3,2,4,2.25
+fotmob:1580774,ENG1,Estevao,Chelsea,1,8,18,8,12,125,3,0,2,4.256
+fotmob:1581722,FRA1,Abdelhamid Ait Boudlal,Rennes,1,4,1,4,4,275,10,7,14,4.096
+fotmob:1583872,ESP1,Buba Sangare,Elche,1,8,3,4,11,246,7,2,18,7.333
+fotmob:1585676,ITA1,Gustavo Varela,Monza,1,10,31,9,7,159,1,14,6,9.318
+fotmob:1585726,ESP1,Peio Canales,Athletic Club,1,11,7,6,5,388,7,4,3,7.482
+fotmob:1586390,ESP1,Iker Luque,Racing Santander,1,8,15,9,12,144,6,1,6,6.081
+fotmob:1586552,ENG1,Chema Andres,Brighton & Hove Albion,1,9,3,5,2,435,8,21,12,7.673
+fotmob:1586559,FRA1,Rayan Fofana,Le Havre,1,6,12,5,5,58,2,2,1,3.927
+fotmob:1587901,GER1,Kofi Amoako,Hamburger SV,1,4,3,0,0,31,2,0,6,1.029
+fotmob:1592168,ITA1,Matteo Dagasso,Venezia,1,6,5,7,0,168,0,4,3,2.579
+fotmob:1592417,FRA1,Luck Zogbe,Brest,1,4,2,3,2,110,6,3,15,3.566
+fotmob:1593857,ENG1,Ibrahim Mbaye,Aston Villa,1,10,8,8,9,122,2,4,1,3.566
+fotmob:1593861,ITA1,Mattia Liberali,Como,1,5,4,1,4,81,2,0,1,2.144
+fotmob:1595629,FRA1,Zachary Athekame,Lyon,1,8,13,6,10,383,3,2,19,7.832
+fotmob:1596359,GER1,Noel Aseko,Eintracht Frankfurt,1,9,2,7,8,225,8,2,5,5.529
+fotmob:1597668,ENG1,Rio Ngumoha,Liverpool,1,10,10,9,15,140,3,1,1,3.842
+fotmob:1598170,FRA1,Samir El Mourabet,Strasbourg,1,8,13,5,7,482,5,5,6,6.389
+fotmob:1598982,ESP1,Gerard Martin,Barcelona,1,10,4,10,2,499,4,9,28,7.216
+fotmob:1600732,ESP1,David Otorbi,Valencia,1,4,4,2,3,26,0,0,2,1.263
+fotmob:1602352,ENG1,Malick Yalcouye,Brighton & Hove Albion,1,4,0,1,1,38,1,0,1,0.86
+fotmob:1603025,ESP1,Rockson Yeboah,Osasuna,1,1,0,0,0,8,0,0,0,0.212
+fotmob:1603531,FRA1,Alejandro Gomes Rodriguez,Lyon,1,3,1,0,0,15,1,0,0,0.955
+fotmob:1603681,GER1,Francis Onyeka,Elversberg,1,8,20,9,6,99,2,7,3,5.476
+fotmob:1603755,FRA1,Gessime Yassine,Strasbourg,1,8,15,9,20,234,2,1,0,6.431
+fotmob:1603990,FRA1,Noah Edjouma,Brest,1,7,11,1,9,59,8,2,1,3.396
+fotmob:160447,ENG1,Adam Smith,AFC Bournemouth,1,10,5,7,2,336,6,5,15,8.5
+fotmob:1605748,ITA1,Matias Moreno,Venezia,1,10,4,1,1,464,17,17,53,8.055
+fotmob:1607014,ITA1,Alieu Njie,Fiorentina,1,9,16,7,10,161,2,13,5,6.389
+fotmob:1607333,ENG1,George Hemmings,Aston Villa,1,1,0,0,0,6,0,0,1,0.297
+fotmob:1607566,ITA1,Franco Mastantuono,Fiorentina,1,10,30,16,19,272,8,4,2,7.715
+fotmob:1609364,ESP1,Rafel Bauza,Espanyol,1,4,4,3,1,67,1,3,5,2.292
+fotmob:1610106,FRA1,Joseph Kalulu,Angers,1,8,3,8,3,222,13,1,13,7.121
+fotmob:1610744,ESP1,Carlos Espi,Real Madrid,1,8,10,0,0,15,1,5,0,1.072
+fotmob:1611220,FRA1,Julian Vignolo,Toulouse,1,2,0,0,1,10,0,0,0,0.297
+fotmob:1611469,FRA1,Benjamin Brantlind,Strasbourg,1,1,0,0,1,8,0,1,0,0.138
+fotmob:161328,ITA1,Stephan El Shaarawy,Genoa,1,6,9,4,7,136,5,3,3,2.94
+fotmob:1613300,ENG1,Stephen Mfuni,Coventry City,1,9,7,6,10,287,9,14,52,8.416
+fotmob:1613676,GER1,Said El Mala,1. FC Köln,1,9,32,13,14,133,4,5,2,8.182
+fotmob:1614872,ESP1,Inigo Arguibide,Osasuna,1,5,2,0,2,27,0,1,1,1.125
+fotmob:1615459,ITA1,Adrian Lahdo,Como,1,2,2,0,0,30,0,0,0,0.287
+fotmob:1615927,ENG1,Caleb Yirenkyi,Coventry City,1,6,1,2,3,146,6,6,0,4.096
+fotmob:1621219,ITA1,Juan Rodriguez,Cagliari,1,10,3,1,2,474,16,18,52,8.904
+fotmob:1624586,ENG1,Bazoumana Toure,Newcastle United,1,3,0,2,0,19,0,1,1,0.764
+fotmob:1627706,GER1,Keita Kosugi,Eintracht Frankfurt,1,4,2,2,1,88,0,2,7,2.749
+fotmob:1631628,ENG1,Macaulay Zepa,Fulham,1,2,2,1,1,16,0,0,0,0.361
+fotmob:1632788,FRA1,Rayan Bamba,Le Mans,1,7,5,3,7,352,6,1,10,5.529
+fotmob:1634789,FRA1,Andrija Bulatovic,Lens,1,4,6,0,0,64,2,0,4,1.963
+fotmob:1635773,ENG1,Max Dowman,Arsenal,1,4,0,1,2,20,1,0,0,0.902
+fotmob:1636112,ENG1,Luca Williams-Barnett,Tottenham Hotspur,1,7,8,4,7,124,1,1,0,3.81
+fotmob:1637438,ESP1,Alberto Risco,Getafe,1,1,0,0,0,2,0,0,0,0.233
+fotmob:1638922,FRA1,Keyliane Abdallah,Marseille,1,6,3,1,1,24,0,1,0,0.891
+fotmob:1640832,FRA1,Arsene Kouassi,Lorient,1,7,2,9,13,275,4,1,10,5.837
+fotmob:1640973,FRA1,Rafik Messali,Toulouse,1,3,0,1,0,117,1,4,8,1.719
+fotmob:1640985,ESP1,Yassir Zabiri,Racing Santander,1,9,33,3,11,115,2,3,5,8.341
+fotmob:1641041,ITA1,Darryl Bakola,Sassuolo,1,7,5,2,3,237,4,2,4,3.884
+fotmob:1642351,ITA1,Niccolo Fortini,Torino,1,3,0,0,1,24,0,2,0,0.785
+fotmob:1643770,ENG1,Sean Steur,Newcastle United,1,4,1,2,0,91,1,0,1,1.783
+fotmob:1643776,GER1,Abdoul Kone,RB Leipzig,1,3,0,1,1,77,1,0,0,0.966
+fotmob:1643851,FRA1,Karim Coulibaly,Strasbourg,1,8,4,3,1,581,4,19,28,8.097
+fotmob:1644302,ESP1,Pedro Felipe,Racing Santander,1,8,3,1,2,268,11,11,39,6.505
+fotmob:1645922,ITA1,Matteo Palma,Udinese,1,8,10,1,6,350,4,17,27,6.155
+fotmob:1647186,FRA1,Genesis Antwi,Strasbourg,1,3,0,4,5,115,1,2,4,3.046
+fotmob:1649293,ESP1,Paco Cortes,Levante,1,4,1,0,0,11,0,0,0,0.796
+fotmob:1659420,GER1,Vitalie Becker,Schalke 04,1,8,4,4,3,190,6,8,18,5.954
+fotmob:1660228,GER1,Jan Leszczynski,Borussia Mönchengladbach,1,1,0,0,2,36,3,2,2,0.509
+fotmob:1661207,ITA1,Mikel Amondarain,Bologna,1,4,0,1,1,40,1,0,2,0.976
+fotmob:1662379,ESP1,Pablo Garcia,Racing Santander,1,6,11,3,5,42,2,2,3,2.08
+fotmob:1663094,GER1,Filippo Mane,Borussia Dortmund,1,2,1,0,0,98,3,2,10,1.21
+fotmob:1663296,ITA1,Alessandro Sugamele,Cagliari,1,3,1,0,0,25,0,2,1,1.008
+fotmob:1664716,ENG1,Dayann Methalie,Sunderland,1,1,0,0,0,1,0,0,2,0.096
+fotmob:1664722,ENG1,Jaydee Canvot,Crystal Palace,1,7,0,2,3,271,10,6,34,6.325
+fotmob:1665352,GER1,Reigan Heskey,1. FC Köln,1,5,2,0,1,19,0,1,0,0.722
+fotmob:1665438,ITA1,Toni Fernandez,Venezia,1,2,0,2,1,19,0,0,0,0.838
+fotmob:1666019,FRA1,Fabio Balde,Strasbourg,1,1,2,1,0,12,1,0,0,0.626
+fotmob:1666482,FRA1,Christ Tape,Toulouse,1,8,4,4,2,315,9,12,18,8.097
+fotmob:1666494,ITA1,Christ Inao Oulai,Fiorentina,1,7,7,5,9,283,9,2,9,5.083
+fotmob:166733,GER1,Christopher Trimmel,Union Berlin,1,5,0,4,1,40,0,2,6,1.454
+fotmob:1667648,FRA1,Guy Noel Zohouri,Le Havre,1,2,0,0,0,12,0,0,0,0.233
+fotmob:1667649,FRA1,Daren Mosengo,Le Havre,1,3,1,2,0,27,1,3,0,0.541
+fotmob:1668219,ITA1,Riyad Idrissi,Cagliari,1,1,0,0,0,6,0,0,0,0.34
+fotmob:1668274,ESP1,Carlos Puga,Málaga,1,7,1,5,12,204,9,2,15,5.285
+fotmob:1668294,FRA1,Gabin Bernardeau,Lorient,1,8,5,9,2,110,3,1,2,3.481
+fotmob:1668295,FRA1,Noa Boisse,Le Mans,1,7,0,0,2,162,2,1,13,2.505
+fotmob:1668299,FRA1,Ismail Diallo,Toulouse,1,6,5,1,3,189,7,3,12,5.126
+fotmob:1669433,ITA1,Sankhoun Diawara,Milan,1,9,1,1,1,288,5,9,22,5.518
+fotmob:1669616,FRA1,Ibrahim Kante,Brest,1,2,2,0,1,7,0,0,0,0.414
+fotmob:1669618,FRA1,Alexi Koum,Marseille,1,2,0,0,0,9,1,0,1,0.403
+fotmob:1669619,ESP1,Izan Merino,Málaga,1,5,3,1,2,136,2,0,2,2.356
+fotmob:1669622,ESP1,Chupe,Málaga,1,9,19,6,4,111,0,10,10,6.283
+fotmob:1669628,ITA1,Jeff Ekhator,Juventus,1,4,2,0,0,7,0,2,0,0.605
+fotmob:1669629,ENG1,Honest Ahanor,Crystal Palace,1,1,0,0,1,36,0,0,2,0.552
+fotmob:167008,ENG1,Pascal Gross,Brighton & Hove Albion,1,10,17,28,2,662,3,2,17,9.742
+fotmob:1670161,ESP1,Jorge Salinas,Racing Santander,1,8,7,7,2,254,8,8,32,7.906
+fotmob:1670272,ITA1,Matteo Cichella,Frosinone,1,7,6,3,1,94,2,0,2,2.876
+fotmob:1670276,ESP1,Matia Barzic,Elche,1,1,0,0,0,2,0,1,4,0.138
+fotmob:1670281,ESP1,Ali Houary,Elche,1,2,1,0,1,41,0,0,0,0.679
+fotmob:167035,FRA1,Anthony Lopes,Angers,1,8,0,1,1,286,0,1,8,8.002
+fotmob:1671553,GER1,Jeremiaha Maluze,Eintracht Frankfurt,1,3,2,0,0,220,5,11,18,2.653
+fotmob:1676086,ESP1,Davinchi,Getafe,1,5,4,3,1,57,1,4,4,1.751
+fotmob:1676901,ITA1,Eddy Kouadio,Monza,1,9,2,2,5,273,10,8,17,6.94
+fotmob:1677025,ITA1,Ethan Meichtry,Genoa,1,6,2,0,0,19,0,1,1,1.146
+fotmob:1677224,FRA1,Jacobo Ortega,Strasbourg,1,8,4,1,1,39,1,3,0,2.335
+fotmob:1678681,GER1,Hennes Behrens,Augsburg,1,9,2,19,5,326,12,6,12,8.012
+fotmob:1679978,FRA1,Aristide Zossou,Auxerre,1,3,1,3,2,25,2,2,1,0.775
+fotmob:1680173,GER1,Ayoube Amaimouni-Echghouyab,Eintracht Frankfurt,1,4,4,1,1,23,0,0,0,0.7
+fotmob:1680328,ENG1,Ryan McAidoo,Manchester City,1,1,0,1,4,9,0,0,0,0.276
+fotmob:1680590,FRA1,Isaac Cossier,Lille,1,4,0,0,0,143,3,5,18,2.526
+fotmob:1681402,FRA1,Louis Moussier,Le Havre,1,2,0,0,0,2,0,1,2,0.329
+fotmob:1682313,FRA1,Dro Fernandez,Paris Saint-Germain,1,6,4,6,9,179,1,3,3,3.226
+fotmob:1682320,ITA1,Matteo Lavelli,Inter,1,2,2,1,0,1,0,1,1,0.276
+fotmob:1683391,FRA1,Orlando Gill,Lille,1,1,0,0,0,21,0,1,0,0.998
+fotmob:1684401,ITA1,Kerim Alajbegovic,Juventus,1,10,16,6,8,148,1,0,2,4.606
+fotmob:1684415,ITA1,Ousmane Diallo,Parma,1,3,1,1,4,25,2,1,4,1.157
+fotmob:1684579,FRA1,Soriba Diaoune,Lille,1,8,14,8,8,220,4,5,7,5.487
+fotmob:1685514,FRA1,Kyllian Antonio,Lens,1,3,0,0,1,76,1,0,2,1.762
+fotmob:1686118,ENG1,Lucas Herrington,Hull City,1,6,0,0,0,114,4,10,24,3.491
+fotmob:1687255,ESP1,Jose Angel,Espanyol,1,1,0,0,0,4,0,0,1,0.361
+fotmob:1688956,GER1,Ruben Muller,Paderborn,1,6,8,4,1,142,0,1,4,3.205
+fotmob:1688980,FRA1,Marius Louer,Angers,1,2,0,1,0,9,0,0,5,0.955
+fotmob:1690114,FRA1,Elikya Legros,Auxerre,1,1,0,0,0,3,0,0,2,0.064
+fotmob:1690128,GER1,Malik Pimpong,Eintracht Frankfurt,1,3,1,0,0,9,0,1,0,0.287
+fotmob:1690655,ENG1,Jocelin Ta Bi,Sunderland,1,2,0,1,3,5,0,0,0,0.371
+fotmob:1690831,ESP1,Bil Nsongo,Deportivo A Coruña,1,9,21,3,10,148,1,20,12,7.609
+fotmob:169200,ITA1,Kevin De Bruyne,Napoli,1,7,9,16,1,293,2,2,1,4.436
+fotmob:1692456,ITA1,Relja Obric,Atalanta,1,5,0,0,0,186,8,12,33,3.948
+fotmob:1692797,GER1,Mathis Albert,Borussia Dortmund,1,4,3,0,0,21,0,1,3,0.902
+fotmob:1692872,FRA1,Goncalo Oliveira,Rennes,1,3,3,0,1,190,4,4,7,2.876
+fotmob:1693531,ITA1,Sascha Britschgi,Parma,1,7,0,3,0,128,4,1,8,4.478
+fotmob:1695681,ENG1,Aladji Bamba,Newcastle United,1,4,1,0,0,24,0,2,0,0.722
+fotmob:1695701,ESP1,Axel Tape,Levante,1,1,0,0,0,3,0,0,0,0.329
+fotmob:169586,ESP1,Leandro Cabrera,Espanyol,1,8,8,0,0,384,7,12,44,6.272
+fotmob:169719,ENG1,Chris Wood,Nottingham Forest,1,8,6,1,0,32,0,12,3,1.74
+fotmob:1698484,FRA1,Nouhoum Kamissoko,Marseille,1,4,2,1,0,76,2,4,5,1.369
+fotmob:1699549,FRA1,Quentin Ndjantou,Paris Saint-Germain,1,5,6,3,3,65,0,0,0,1.465
+fotmob:1700562,ESP1,Angel Arcos,Celta Vigo,1,1,0,0,8,27,0,0,0,0.976
+fotmob:1701117,FRA1,Diogo Sousa,Strasbourg,1,7,5,2,1,133,1,1,0,2.526
+fotmob:1701615,GER1,Clemens Lippmann,Paderborn,1,3,0,2,2,41,1,0,4,1.602
+fotmob:170323,ESP1,Thibaut Courtois,Real Madrid,1,9,0,0,0,262,1,0,4,8.946
+fotmob:1703371,FRA1,Djylian N'Guessan,Brest,1,1,0,0,0,3,0,0,0,0.18
+fotmob:1705081,GER1,Christian Kofane,Bayer Leverkusen,1,5,9,4,1,34,0,4,3,2.048
+fotmob:1705134,ENG1,Robinio Vaz,Hull City,1,2,0,0,0,4,0,1,0,0.393
+fotmob:1705649,ITA1,Alessandro Romano,Cagliari,1,10,12,13,3,371,13,6,21,8.394
+fotmob:1707510,ITA1,Lorenzo Venturino,Genoa,1,4,0,3,1,18,0,0,1,0.86
+fotmob:1707955,FRA1,Henrick Do Marcolino,Rennes,1,1,0,0,0,50,1,0,0,0.934
+fotmob:1709473,FRA1,Mathys Detourbet,Monaco,1,5,2,0,3,93,2,0,0,2.313
+fotmob:1709839,FRA1,Patrick Zabi,Paris FC,1,7,5,3,4,102,8,2,1,2.77
+fotmob:1711969,ESP1,Bright Ede,Deportivo A Coruña,1,1,0,1,0,41,0,1,5,0.891
+fotmob:1712125,ESP1,Dani Diaz,Real Sociedad,1,3,1,2,0,11,0,1,1,0.499
+fotmob:1712399,ITA1,Valde,Fiorentina,1,6,2,2,2,123,1,3,2,2.589
+fotmob:1714103,GER1,Mick Schmetgens,Werder Bremen,1,7,4,3,2,176,5,6,18,4.309
+fotmob:1714197,FRA1,Sota Nakamura,Le Havre,1,6,7,5,2,89,2,1,7,3.895
+fotmob:1717331,ESP1,Rafita,Málaga,1,4,2,2,1,197,4,3,8,3.258
+fotmob:1717491,GER1,Love Arrhov,Eintracht Frankfurt,1,2,0,0,0,4,0,0,0,0.202
+fotmob:1717493,FRA1,Sion Oppong,Toulouse,1,6,4,2,4,96,3,0,3,3.916
+fotmob:1718174,GER1,Uchenna Ogundu,Augsburg,1,5,6,0,0,13,1,1,0,0.817
+fotmob:1721181,ESP1,Xanet Olaiz,Deportivo Alavés,1,2,0,0,0,4,0,0,2,0.329
+fotmob:1721611,ESP1,Alex Marchal,Real Sociedad,1,1,0,0,0,8,0,0,0,0.18
+fotmob:1721789,ENG1,Allan,Manchester City,1,3,1,2,0,24,0,0,1,0.467
+fotmob:1724551,ESP1,Job Ochieng,Real Sociedad,1,6,3,2,1,52,2,1,2,2.313
+fotmob:1727689,ESP1,Roger Hinojo,Espanyol,1,6,3,3,1,210,5,2,11,5.105
+fotmob:1729841,ENG1,Brian Madjo,Aston Villa,1,6,2,1,0,17,0,4,0,1.242
+fotmob:1730149,GER1,Raif Adam,Elversberg,1,9,2,0,1,37,2,3,1,1.369
+fotmob:1732412,ESP1,Javier Morcillo,Elche,1,9,2,1,6,353,7,5,18,7.514
+fotmob:1732791,ESP1,Andres Antanon,Celta Vigo,1,5,4,1,0,118,5,0,2,2.802
+fotmob:173461,GER1,Andrej Kramaric,Hoffenheim,1,9,14,6,5,175,0,2,1,4.563
+fotmob:1735453,ESP1,Yan Diomande,Real Madrid,1,9,13,13,33,420,7,4,2,7.726
+fotmob:1735847,ITA1,Simone Cinquegrano,Sassuolo,1,5,1,2,1,46,2,3,3,2.016
+fotmob:1737700,GER1,Lennart Karl,Bayern München,1,9,18,14,11,283,6,0,1,5.954
+fotmob:1738340,FRA1,Rudy Matondo,Paris FC,1,7,6,4,2,137,2,3,3,3.417
+fotmob:1740666,GER1,Tim Binder,Bayern München,1,2,0,0,2,24,0,0,0,0.605
+fotmob:1744576,FRA1,Telli Siwe,Auxerre,1,5,3,1,0,171,5,10,28,4.415
+fotmob:174472,ESP1,Iago Aspas,Celta Vigo,1,7,8,8,1,107,1,0,1,2.398
+fotmob:1746591,ITA1,Alessio Cacciamani,Torino,1,7,3,5,7,152,2,0,8,5.243
+fotmob:1748405,FRA1,Prosper Peter,Angers,1,7,9,3,1,67,1,10,2,4.362
+fotmob:1750565,GER1,Kaua Prates,Borussia Dortmund,1,1,0,0,0,1,0,0,0,0.032
+fotmob:1751857,FRA1,Ilyas Azizi,Toulouse,1,5,1,1,1,48,0,1,2,1.316
+fotmob:1755657,GER1,Mertcan Ayhan,Schalke 04,1,7,3,3,5,174,8,7,28,5.37
+fotmob:1756869,ITA1,Javison Idele,Atalanta,1,1,0,0,0,16,0,0,0,0.191
+fotmob:1760691,FRA1,Christ Batola,Troyes,1,2,0,1,1,9,0,4,0,0.446
+fotmob:1761151,GER1,Samuele Inacio,Borussia Dortmund,1,1,0,0,0,0,0,0,0,0.085
+fotmob:1763598,FRA1,Djibril Coulibaly,Nice,1,7,6,3,5,140,1,5,4,3.29
+fotmob:177126,ESP1,Jan Oblak,Atletico Madrid,1,10,0,0,0,256,0,1,7,9.997
+fotmob:177714,GER1,Mario Gotze,Eintracht Frankfurt,1,6,0,5,1,162,1,2,0,2.6
+fotmob:1780239,ESP1,Ifeanyi Ndukwe,Levante,1,5,1,0,0,212,1,5,33,4.521
+fotmob:1784631,ITA1,Robinho Junior,Genoa,1,1,0,0,0,3,0,1,0,0.127
+fotmob:178732,ITA1,Lukasz Skorupski,Bologna,1,10,0,0,0,271,0,1,16,9.997
+fotmob:1787357,FRA1,Lamine N'Diaye,Le Havre,1,5,3,1,2,67,3,6,8,2.08
+fotmob:178753,ESP1,Nemanja Gudelj,Getafe,1,8,11,11,1,234,11,8,31,8.044
+fotmob:1787535,ITA1,Christian Comotto,Milan,1,3,0,0,0,5,0,0,0,0.138
+fotmob:178778,GER1,Oliver Baumann,Hoffenheim,1,9,0,0,0,341,0,4,14,9.042
+fotmob:1791727,FRA1,Alexis Vossah,Toulouse,1,5,0,1,1,44,1,2,3,1.146
+fotmob:1791729,FRA1,Seny Koumbassa,Toulouse,1,6,0,1,0,153,5,4,17,3.332
+fotmob:1791882,FRA1,William Harhouz,Le Mans,1,6,2,1,0,19,0,3,1,1.39
+fotmob:1792368,ESP1,Jean Valou,Getafe,1,4,2,0,2,110,4,3,24,2.94
+fotmob:1793199,GER1,Montrell Culbreath,Bayer Leverkusen,1,1,0,0,0,2,0,0,0,0.042
+fotmob:1793498,GER1,Cajetan Lenz,Hoffenheim,1,3,0,0,0,11,1,0,0,0.191
+fotmob:1793638,GER1,Yanik Spalt,VfB Stuttgart,1,2,1,1,0,62,1,3,6,1.613
+fotmob:1793640,FRA1,Khalis Merah,Lyon,1,8,6,3,7,292,5,1,6,5.561
+fotmob:1793704,FRA1,Remi Himbert,Lyon,1,3,2,0,0,10,1,0,0,0.69
+fotmob:1793784,FRA1,Maxima Goffi,Lille,1,6,7,5,1,295,11,3,5,4.754
+fotmob:1793845,ESP1,Jose Antonio Morante,Real Betis,1,3,1,1,0,20,0,1,0,0.934
+fotmob:1793871,ESP1,Aimar Blazquez,Valencia,1,2,0,0,0,12,0,2,0,0.488
+fotmob:1793874,GER1,Wael Mohya,Borussia Mönchengladbach,1,9,20,14,25,167,5,3,7,8.511
+fotmob:1796096,FRA1,Hamza Koutoune,Nice,1,2,0,0,0,15,1,0,2,0.616
+fotmob:1796908,ESP1,Thiago Pitarch,Real Madrid,1,2,0,0,0,16,0,0,0,0.17
+fotmob:1797278,ITA1,Thomas de Martis,Parma,1,1,0,0,0,2,0,0,0,0.032
+fotmob:1797614,FRA1,Anis Ouzenadji,Troyes,1,4,1,8,4,156,6,2,6,3.874
+fotmob:1798782,GER1,Bara Sapoko Ndiaye,Bayern München,1,3,1,1,0,25,2,0,0,0.637
+fotmob:1800401,GER1,Kacper Potulski,Mainz 05,1,6,5,0,2,271,12,17,28,5.487
+fotmob:1800491,ITA1,Emanuele Lulli,Roma,1,7,6,11,9,195,3,3,11,5.561
+fotmob:1800611,ESP1,Nacho Perez,Levante,1,10,3,3,8,342,6,9,29,8.267
+fotmob:1801952,GER1,Niklas Mohr,Paderborn,1,1,0,0,0,2,0,0,1,0.18
+fotmob:1804095,GER1,Yasin Zor,Hoffenheim,1,1,0,0,0,3,0,0,0,0.085
+fotmob:1804634,GER1,Shafiq Nandja,Hamburger SV,1,3,4,0,2,105,2,7,12,2.696
+fotmob:1805112,ITA1,Giulio Vinciati,Udinese,1,2,1,1,0,1,0,1,0,0.244
+fotmob:1807301,ITA1,Joseph Liteta,Cagliari,1,4,0,1,0,33,3,2,3,0.86
+fotmob:1810011,FRA1,Rayan Mandengue,Auxerre,1,6,2,4,3,95,2,2,8,2.908
+fotmob:181069,ENG1,Matz Sels,Nottingham Forest,1,10,0,0,0,311,0,3,16,10.039
+fotmob:1810849,ESP1,Ibai Aguirre,Real Sociedad,1,1,0,0,0,3,0,0,0,0.064
+fotmob:1810868,GER1,Paul Erevbenagie,Werder Bremen,1,5,1,4,1,28,1,2,2,1.061
+fotmob:1811265,ENG1,Jules Ahoka,Sunderland,1,8,9,3,6,217,14,24,34,7.386
+fotmob:1813700,ESP1,Alejandro Santiago,Espanyol,1,7,6,5,7,138,0,4,8,5.094
+fotmob:1815149,ESP1,Xavi Espart,Barcelona,1,3,3,1,1,111,2,2,3,1.549
+fotmob:1816726,FRA1,Enzo Koffi,Le Havre,1,5,2,2,1,141,3,6,7,3.258
+fotmob:1817272,ITA1,Nicola Grandu,Cagliari,1,5,2,0,2,104,1,3,7,3.332
+fotmob:1817857,ITA1,Matteo Papaccioli,Como,1,1,0,0,0,1,0,1,1,0.096
+fotmob:1820604,ESP1,Christian Imga,Athletic Club,1,1,0,0,1,6,0,0,0,0.276
+fotmob:1821727,ESP1,Brian Farinas,Barcelona,1,3,0,0,0,150,0,0,2,1.602
+fotmob:1825995,ESP1,Hugo Burcio,Celta Vigo,1,8,5,3,1,170,5,1,7,4.086
+fotmob:182917,ITA1,David de Gea,Fiorentina,1,10,0,0,0,210,0,0,2,9.53
+fotmob:182962,ENG1,Tom Cairney,Fulham,1,9,2,6,1,185,0,4,1,2.133
+fotmob:1830661,FRA1,Emmanuel Mbemba,Paris FC,1,3,0,0,2,25,0,0,2,0.796
+fotmob:1830689,FRA1,David Boly,Paris Saint-Germain,1,1,0,0,1,13,1,0,1,0.255
+fotmob:1832893,FRA1,Harouna Djibirin,Angers,1,6,3,0,3,25,0,1,1,1.348
+fotmob:1836083,ESP1,Yanis Musuayi,Levante,1,3,0,0,0,4,0,0,1,0.297
+fotmob:1838513,GER1,Fritz Fleck,Borussia Mönchengladbach,1,1,0,0,1,5,0,0,0,0.127
+fotmob:1841191,FRA1,Kilian Belazzoug,Rennes,1,3,0,0,0,89,0,0,4,3.141
+fotmob:1841906,ESP1,Carlos Macia,Villarreal,1,9,3,3,1,367,8,8,8,6.728
+fotmob:1842512,GER1,Luca Vozar,Schalke 04,1,1,0,2,1,5,0,0,0,0.191
+fotmob:184321,ENG1,Callum Wilson,Brentford,1,5,6,3,0,29,1,5,2,2.122
+fotmob:1843428,FRA1,Kelyann Bezahaf,Marseille,1,4,0,0,0,18,2,0,2,0.531
+fotmob:1843609,ITA1,Simone Lontani,Parma,1,8,13,1,4,65,3,1,6,3.789
+fotmob:1844131,FRA1,Noah Donkor,Troyes,1,1,0,0,0,19,0,0,2,0.34
+fotmob:1844912,GER1,Niko Ilicevic,Eintracht Frankfurt,1,5,2,1,1,34,0,1,1,0.828
+fotmob:1845066,GER1,Noah Codjo-Evora,Bayern München,1,5,5,4,1,57,0,3,4,2.717
+fotmob:184521,ESP1,Florian Lejeune,Rayo Vallecano,1,9,18,4,0,561,8,18,42,8.851
+fotmob:1845215,GER1,Jan-Luca Riedl,Borussia Dortmund,1,2,0,0,0,3,1,3,3,0.191
+fotmob:184533,ESP1,Koke,Atletico Madrid,1,7,1,8,0,418,7,3,1,5.062
+fotmob:185644,ESP1,Mathew Ryan,Levante,1,10,0,0,0,348,0,5,7,10.22
+fotmob:1858591,FRA1,Elias Legendre,Rennes,1,3,4,1,1,20,3,0,0,0.753
+fotmob:1858963,GER1,Jykese Fields,Hoffenheim,1,1,0,0,0,1,0,0,0,0.085
+fotmob:1861022,ITA1,Yael Trepy,Cagliari,1,5,6,3,0,25,2,3,1,1.38
+fotmob:1863770,FRA1,Mamoudou Cissokho,Auxerre,1,2,1,0,5,30,2,6,1,1.082
+fotmob:186557,GER1,Frederik Ronnow,Union Berlin,1,9,0,0,0,323,0,3,9,8.989
+fotmob:1875448,GER1,Tim Schnitzer,Augsburg,1,5,2,2,2,134,5,3,6,2.218
+fotmob:1879542,ITA1,Mathis Mout,Monza,1,3,1,4,3,74,3,1,1,1.273
+fotmob:188058,ENG1,Dan Burn,Newcastle United,1,10,7,4,3,374,11,44,70,8.787
+fotmob:1882264,FRA1,Angel Yondjo,Lille,1,1,0,0,0,0,0,1,0,0.18
+fotmob:1882542,ESP1,Jan Peries,Espanyol,1,1,0,0,1,8,1,0,0,0.191
+fotmob:1888816,FRA1,Mamadou Kone,Lorient,1,7,14,3,6,61,2,4,3,3.576
+fotmob:1891769,ITA1,Dominik Drobnic,Parma,1,4,0,1,0,97,4,4,7,3.014
+fotmob:1894328,GER1,Loris Husic,Augsburg,1,1,0,0,0,9,0,1,1,0.18
+fotmob:1896949,FRA1,Kail Boudache,Lyon,1,8,3,5,2,88,2,0,1,2.727
+fotmob:1899713,GER1,Natnael Abraha,Hoffenheim,1,4,2,3,4,67,0,1,3,1.613
+fotmob:1899791,GER1,Louis Lemke,Hamburger SV,1,3,1,1,1,46,2,0,6,2.144
+fotmob:189982,ENG1,Fabian Schar,Newcastle United,1,3,4,1,0,110,2,7,21,2.229
+fotmob:1899917,ESP1,Txus Vizcay,Athletic Club,1,3,0,1,0,2,1,0,0,0.287
+fotmob:1900030,FRA1,Tyrese Noubissie,Strasbourg,1,2,2,0,0,98,1,2,0,1.231
+fotmob:1902062,ITA1,Samuel Wiafe,Genoa,1,9,7,5,4,119,4,3,10,4.977
+fotmob:1902196,ITA1,Paul Mendy,Cagliari,1,8,15,4,7,121,0,17,8,5.911
+fotmob:1904630,GER1,Iaia Danfa,Borussia Mönchengladbach,1,1,0,0,0,1,0,0,0,0.17
+fotmob:1905203,ESP1,Aaron Mayol,Valencia,1,5,1,1,0,57,2,0,3,2.335
+fotmob:191315,ESP1,Isco,Real Betis,1,8,15,17,15,420,3,2,1,6.484
+fotmob:1938902,ESP1,Andres Vallecillo,Racing Santander,1,1,0,0,0,1,0,0,0,0.074
+fotmob:194165,GER1,Harry Kane,Bayern München,1,5,19,12,2,113,1,4,4,3.82
+fotmob:1946407,FRA1,Mael Gernigon,Angers,1,3,0,0,0,88,4,0,11,2.154
+fotmob:195305,ESP1,Marc Bartra,Real Betis,1,8,7,2,2,408,18,12,36,7.386
+fotmob:195750,FRA1,Nicolas Tagliafico,Lyon,1,6,1,0,0,95,5,2,3,2.006
+fotmob:1958812,GER1,Linus Guther,Union Berlin,1,3,2,0,0,15,0,0,0,0.414
+fotmob:1958964,FRA1,Bane Diatta,Angers,1,1,1,0,0,4,0,0,0,0.074
+fotmob:196169,ESP1,Marcos Alonso,Celta Vigo,1,8,10,1,1,454,5,9,22,5.985
+fotmob:197352,ITA1,Juan Jesus,Venezia,1,10,7,2,0,572,9,16,49,10.007
+fotmob:1975572,GER1,Mathieu Nguefack,Borussia Mönchengladbach,1,4,0,0,1,23,0,0,3,1.008
+fotmob:1975804,FRA1,Yaya Dieme,Strasbourg,1,2,2,0,1,13,0,1,0,0.669
+fotmob:1980586,FRA1,Mezian Mesloub,Lens,1,5,15,4,12,135,3,0,1,2.664
+fotmob:198316,GER1,Michael Gregoritsch,Augsburg,1,8,28,8,1,142,1,25,4,5.402
+fotmob:198559,ITA1,Marten de Roon,Roma,1,8,0,5,1,419,2,9,7,5.54
+fotmob:1988951,FRA1,Lamfia Dioubate,Auxerre,1,3,0,0,1,17,0,0,2,0.637
+fotmob:2008804,ITA1,Marco Libra,Bologna,1,3,1,1,2,17,0,0,0,0.393
+fotmob:201690,ENG1,Lewis Dunk,Brighton & Hove Albion,1,5,1,2,0,370,8,9,18,4.956
+fotmob:2022716,ITA1,Gabriel Kulla,Sassuolo,1,1,0,0,0,1,0,1,0,0.074
+fotmob:2026491,ITA1,Alessandro Di Nunzio,Roma,1,1,0,0,0,6,0,1,1,0.074
+fotmob:2062767,GER1,Mekhi Gray,Union Berlin,1,4,1,1,2,23,0,8,1,1.284
+fotmob:207236,ENG1,Granit Xhaka,Sunderland,1,4,0,7,2,199,3,2,9,3.12
+fotmob:209405,ENG1,Virgil van Dijk,Liverpool,1,8,9,6,0,477,5,39,58,8.044
+fotmob:210111,FRA1,Lucas Digne,Paris Saint-Germain,1,3,1,1,0,149,1,3,3,1.74
+fotmob:210443,FRA1,Vincent Sasso,Le Havre,1,4,3,3,0,183,7,14,31,3.661
+fotmob:210683,ESP1,Aissa Mandi,Levante,1,9,0,1,1,529,14,3,25,9.19
+fotmob:2116938,FRA1,Xavier Mandza,Nice,1,5,1,1,0,205,3,0,10,3.237
+fotmob:212630,ITA1,Marco Sportiello,Atalanta,1,5,0,0,0,161,0,1,4,5.094
+fotmob:212873,GER1,Daniel Batz,Borussia Mönchengladbach,1,7,0,0,0,266,0,5,7,6.972
+fotmob:2130847,FRA1,Anis Soubeir,Monaco,1,2,0,0,2,15,0,1,0,0.403
+fotmob:213471,ESP1,Aitor Fernandez,Osasuna,1,3,0,0,0,89,1,1,2,2.971
+fotmob:2140397,GER1,Rael Nakuzola,Mainz 05,1,3,2,4,2,34,0,2,2,1.093
+fotmob:2141146,ESP1,Marc Santos,Levante,1,7,4,3,8,187,9,2,14,4.924
+fotmob:214972,FRA1,Geoffrey Kondogbia,Marseille,1,4,1,0,0,114,3,1,6,1.698
+fotmob:215151,GER1,Marcel Sabitzer,Borussia Dortmund,1,5,2,2,1,42,1,1,5,1.602
+fotmob:215159,GER1,Kevin Muller,Schalke 04,1,1,0,0,0,18,0,0,0,0.509
+fotmob:215168,ENG1,Bernd Leno,Fulham,1,10,0,0,0,416,0,1,16,10.071
+fotmob:215242,ITA1,Leonardo Spinazzola,Napoli,1,5,3,4,3,162,3,1,3,3.173
+fotmob:215384,ENG1,Ross Barkley,Aston Villa,1,8,6,3,1,76,0,2,2,1.783
+fotmob:2155239,FRA1,Idrissa Soukouna,Troyes,1,3,1,1,1,20,0,0,0,0.562
+fotmob:2155246,FRA1,Mathis Laine,Brest,1,1,0,0,0,3,0,1,0,0.149
+fotmob:2156004,FRA1,Djibril Ouziad,Le Havre,1,8,6,13,9,216,8,5,4,7.376
+fotmob:2156233,ESP1,Hugo Perez,Racing Santander,1,3,1,0,0,30,1,0,0,0.849
+fotmob:2173745,FRA1,Aymen Amaaouch,Toulouse,1,1,0,0,0,2,0,0,0,0.021
+fotmob:2173845,FRA1,Jules Bouffandeau,Angers,1,1,0,0,0,2,0,0,0,0.127
+fotmob:2221625,FRA1,Hakim Dongopandji,Le Havre,1,7,2,4,9,51,3,1,2,3.3
+fotmob:2264137,GER1,Jason Bissi Mouelle,Hamburger SV,1,1,0,0,0,4,0,2,0,0.064
+fotmob:2357741,FRA1,Youssef Khoudda,Auxerre,1,2,0,0,0,1,0,0,0,0.287
+fotmob:239219,ENG1,Mateo Kovacic,Manchester City,1,4,2,5,3,106,1,0,0,1.518
+fotmob:240537,GER1,Danny da Costa,Mainz 05,1,9,3,4,2,315,4,8,36,7.991
+fotmob:242156,FRA1,Djibril Sidibe,Le Mans,1,2,2,1,1,124,1,5,4,1.571
+fotmob:2422581,GER1,Jannes von Diczelski,Hamburger SV,1,1,0,0,0,2,0,0,0,0.106
+fotmob:2429394,ESP1,Marc Scuri,Sevilla,1,1,1,0,1,1,0,0,0,0.096
+fotmob:243138,ENG1,James Tarkowski,Everton,1,7,0,4,2,299,16,22,34,6.622
+fotmob:2445582,FRA1,Adnane Kharroubi,Le Mans,1,1,1,0,0,4,0,0,1,0.35
+fotmob:244811,ITA1,Davide Zappacosta,Atalanta,1,10,9,6,6,453,7,7,18,8.893
+fotmob:245315,GER1,Jeffrey Gouweleeuw,Augsburg,1,5,1,0,0,217,9,3,23,3.523
+fotmob:246438,ESP1,Gerard Moreno,Villarreal,1,7,5,5,1,106,1,2,6,2.229
+fotmob:2470057,FRA1,Bocar Wade,Le Havre,1,2,0,0,0,7,0,0,1,0.265
+fotmob:2472043,FRA1,Ilies Belmokhtar,Monaco,1,2,0,0,0,17,0,1,0,0.308
+fotmob:2472759,ESP1,Oscar Gonzalez,Málaga,1,2,0,1,0,50,2,2,7,1.91
+fotmob:248437,GER1,Alexander Schwolow,Mainz 05,1,2,0,0,0,51,0,1,3,2.006
+fotmob:251269,ESP1,Ante Budimir,Osasuna,1,9,24,4,5,99,2,31,10,7.821
+fotmob:254241,ESP1,Stole Dimitrievski,Valencia,1,9,0,0,0,304,0,1,7,8.999
+fotmob:254308,FRA1,Florian Thauvin,Lens,1,8,18,38,9,298,0,5,0,7.758
+fotmob:255610,ENG1,Harry Maguire,Manchester United,1,9,13,4,0,464,11,41,33,8.118
+fotmob:258269,ENG1,Victor Lindelof,Aston Villa,1,8,2,1,2,493,8,12,46,7.673
+fotmob:260659,ESP1,Ximo Navarro,Deportivo A Coruña,1,4,0,1,0,51,0,0,5,1.242
+fotmob:261609,ESP1,Dimitri Foulquier,Valencia,1,1,0,0,0,2,1,0,2,0.127
+fotmob:262592,ESP1,Moi Gomez,Osasuna,1,7,5,4,10,344,5,3,4,5.465
+fotmob:263653,ITA1,John Stones,Inter,1,3,0,1,1,144,2,11,18,2.377
+fotmob:264190,FRA1,Thorgan Hazard,Lens,1,3,2,2,2,48,0,0,2,1.836
+fotmob:264885,ESP1,Ivan Balliu,Rayo Vallecano,1,3,0,1,1,62,0,0,7,1.666
+fotmob:266105,FRA1,Clinton Mata,Lyon,1,1,0,0,0,69,2,0,3,1.008
+fotmob:266520,ENG1,Christian Norgaard,Everton,1,2,0,0,0,12,0,0,0,0.308
+fotmob:266523,FRA1,Pierre-Emile Hojbjerg,Marseille,1,6,10,5,4,442,12,7,19,5.943
+fotmob:266527,GER1,Yussuf Poulsen,Hamburger SV,1,4,3,1,2,25,0,5,5,1.348
+fotmob:267365,FRA1,Marquinhos,Paris Saint-Germain,1,4,0,1,0,216,2,3,9,3.014
+fotmob:267371,FRA1,Emerson,Marseille,1,3,2,5,1,120,4,1,2,2.282
+fotmob:268375,ENG1,Emiliano Martinez,Chelsea,1,7,0,0,0,251,0,4,7,6.983
+fotmob:27299,GER1,Manuel Neuer,Bayern München,1,1,0,0,0,7,0,0,2,0.467
+fotmob:274787,FRA1,Yvon Mvogo,Lorient,1,8,0,0,0,269,0,1,3,8.002
+fotmob:275034,GER1,Silvan Widmer,Mainz 05,1,9,5,2,1,126,1,3,4,4.415
+fotmob:276121,ENG1,Ben Davies,Tottenham Hotspur,1,2,1,0,0,20,0,0,1,0.414
+fotmob:276738,ESP1,Antonio Rudiger,Real Madrid,1,4,3,0,0,158,1,3,11,3.948
+fotmob:276791,GER1,Niclas Fullkrug,Werder Bremen,1,9,36,15,5,306,3,35,14,8.734
+fotmob:277771,ENG1,Thomas Meunier,Sunderland,1,5,1,2,2,137,3,6,7,3.332
+fotmob:278856,GER1,Willi Orban,RB Leipzig,1,9,12,0,1,626,11,17,55,8.681
+fotmob:279461,FRA1,Kenny Lala,Brest,1,7,3,3,2,160,2,3,15,4.818
+fotmob:279714,FRA1,Brice Samba,Rennes,1,4,0,0,0,118,0,0,4,4.054
+fotmob:280507,ENG1,Matt Crooks,Hull City,1,8,4,4,1,105,5,11,11,5.497
+fotmob:282281,ESP1,Denis Suarez,Deportivo Alavés,1,8,5,18,4,231,1,1,1,5.89
+fotmob:282462,ESP1,Inigo Ruiz de Galarreta,Athletic Club,1,9,7,9,5,334,1,5,4,4.903
+fotmob:282674,ESP1,Dani Carvajal,Getafe,1,5,2,0,0,104,6,1,12,4.521
+fotmob:287894,GER1,Loris Karius,Schalke 04,1,9,0,0,0,272,0,3,9,8.469
+fotmob:288406,ESP1,Alejandro Grimaldo,Atletico Madrid,1,10,12,11,7,427,6,4,13,8.543
+fotmob:290410,ENG1,Michael Keane,Everton,1,6,2,0,0,98,4,12,13,2.833
+fotmob:291635,ESP1,Pedro Bigas,Elche,1,4,0,0,0,82,2,2,12,1.22
+fotmob:291643,FRA1,Paul Nardi,Auxerre,1,8,0,0,0,251,0,0,5,8.087
+fotmob:295062,ENG1,John Egan,Hull City,1,8,4,2,1,156,11,12,43,7.407
+fotmob:295067,ENG1,Will Hughes,Crystal Palace,1,3,0,1,0,9,0,0,0,0.34
+fotmob:298823,GER1,Mitchell Weiser,Werder Bremen,1,5,8,5,4,68,3,4,4,2.027
+fotmob:299799,ITA1,Bryan Cristante,Roma,1,9,18,11,6,675,4,23,13,8.936
+fotmob:303879,ESP1,Lucas Torro,Osasuna,1,8,7,0,2,154,10,16,15,4.287
+fotmob:303912,GER1,Matthias Ginter,Freiburg,1,9,7,7,2,594,11,50,45,8.967
+fotmob:303919,ENG1,Jordan Pickford,Everton,1,10,0,0,0,389,0,3,20,10.188
+fotmob:304345,ITA1,Sead Kolasinac,Atalanta,1,6,0,0,0,130,8,3,14,2.876
+fotmob:304348,GER1,Rani Khedira,Union Berlin,1,5,3,0,0,103,6,9,15,4.998
+fotmob:304354,GER1,Janik Haberer,Union Berlin,1,9,10,4,0,260,8,10,32,7.715
+fotmob:304355,ESP1,Odysseas Vlachodimos,Sevilla,1,9,0,0,0,178,0,3,8,8.999
+fotmob:304733,ITA1,Hakan Calhanoglu,Inter,1,6,5,13,0,253,2,2,5,3.449
+fotmob:307209,GER1,Lukas Kubler,Freiburg,1,7,3,3,1,182,5,5,14,4.022
+fotmob:307317,GER1,Vladimir Coufal,Hoffenheim,1,8,1,13,5,346,8,5,36,7.97
+fotmob:308517,ITA1,Stanislav Lobotka,Napoli,1,5,1,1,0,116,0,0,1,1.889
+fotmob:31097,ITA1,Luka Modric,Milan,1,9,6,7,4,673,13,1,7,8.288
+fotmob:312765,ENG1,Jack Grealish,Everton,1,7,4,15,4,198,4,0,4,5.518
+fotmob:317062,FRA1,Adrien Thomasson,Rennes,1,7,4,13,1,247,2,2,6,4.266
+fotmob:317564,ENG1,Kepa Arrizabalaga,Arsenal,1,1,0,0,0,16,0,0,2,0.318
+fotmob:319784,ENG1,Alisson Becker,Liverpool,1,10,0,1,1,252,0,0,9,10.05
+fotmob:322003,ITA1,Jesper Karlstrom,Udinese,1,10,6,6,2,478,7,6,22,9.127
+fotmob:325916,ITA1,Paulo Dybala,Roma,1,5,9,16,10,169,1,0,3,3.725
+fotmob:330643,GER1,Mark Flekken,Bayer Leverkusen,1,9,0,0,0,258,0,1,2,9.042
+fotmob:331542,GER1,Jonas Hofmann,Bayer Leverkusen,1,6,0,6,0,70,1,0,1,1.305
+fotmob:343748,ENG1,Leon Goretzka,Aston Villa,1,9,10,1,0,140,4,5,10,3.534
+fotmob:348409,FRA1,Gauthier Gallon,Le Havre,1,2,0,0,0,60,0,0,0,2.08
+fotmob:348420,FRA1,Renaud Ripart,Troyes,1,7,12,2,0,70,0,11,1,4.033
+fotmob:352879,ITA1,Adrien Rabiot,Milan,1,6,11,10,1,269,5,3,12,5.709
+fotmob:355356,ITA1,Marc Oliver Kempf,Como,1,9,4,3,0,628,9,8,31,7.832
+fotmob:355358,GER1,Christian Gunter,Freiburg,1,1,0,1,0,11,0,0,0,0.17
+fotmob:355901,FRA1,Morgan Sanson,Nice,1,7,2,1,1,59,3,0,2,1.539
+fotmob:356406,ENG1,John McGinn,Aston Villa,1,10,8,31,7,250,2,2,6,7.8
+fotmob:357880,ENG1,Andy Robertson,Tottenham Hotspur,1,10,3,14,0,465,6,5,15,7.047
+fotmob:359193,GER1,Lucas Vazquez,Bayer Leverkusen,1,1,1,0,1,23,0,0,1,0.647
+fotmob:360918,ESP1,Jonny Otto,Deportivo Alavés,1,8,2,0,3,275,5,2,19,6.283
+fotmob:361315,FRA1,Eric Dier,Monaco,1,6,2,1,0,491,3,21,26,6.145
+fotmob:361757,ESP1,Joao Cancelo,Barcelona,1,9,8,15,5,342,3,8,13,5.9
+fotmob:362120,ITA1,Danilo Cataldi,Lazio,1,1,0,0,0,13,0,0,0,0.18
+fotmob:362200,ITA1,Wladimiro Falcone,Lecce,1,10,0,1,0,263,0,4,15,10.018
+fotmob:362212,ITA1,Piotr Zielinski,Inter,1,7,6,5,3,215,1,0,1,4.033
+fotmob:362694,ENG1,Luke Shaw,Manchester United,1,5,2,3,1,211,2,7,12,4.022
+fotmob:364520,ITA1,Domenico Berardi,Sassuolo,1,9,19,13,6,301,8,1,5,7.938
+fotmob:364822,ITA1,Ivan Provedel,Inter,1,5,0,0,0,158,0,0,1,5.03
+fotmob:383971,ESP1,Dominik Livakovic,Barcelona,1,1,0,0,0,15,0,0,0,0.35
+fotmob:385437,GER1,Serge Gnabry,Bayern München,1,5,9,0,1,128,2,1,2,2.356
+fotmob:391058,ESP1,Jose Gaya,Valencia,1,8,4,7,5,184,8,5,17,7.545
+fotmob:391064,FRA1,Neal Maupay,Marseille,1,4,0,0,0,11,0,0,1,0.488
+fotmob:39591,FRA1,Axel Witsel,Nice,1,7,5,3,0,247,8,5,7,5.221
+fotmob:400625,GER1,Vincenzo Grifo,Freiburg,1,8,9,10,3,109,1,1,4,2.961
+fotmob:402419,FRA1,Przemyslaw Frankowski,Rennes,1,5,1,5,2,235,6,4,5,3.831
+fotmob:406501,GER1,Daniel Heuer Fernandes,Hamburger SV,1,8,0,1,0,343,0,1,2,8.002
+fotmob:408943,FRA1,Takumi Minamino,Monaco,1,7,6,2,2,158,2,3,3,4.531
+fotmob:410836,ENG1,Semi Ajayi,Hull City,1,10,6,3,4,256,16,18,48,9.816
+fotmob:41087,GER1,Ron-Robert Zieler,1. FC Köln,1,2,0,0,0,60,0,0,3,1.963
+fotmob:411617,ESP1,Aymeric Laporte,Athletic Club,1,10,9,6,0,700,10,21,32,9.403
+fotmob:411851,GER1,Robert Andrich,Bayer Leverkusen,1,4,2,0,0,69,2,0,2,1.051
+fotmob:413158,ENG1,Chuba Akpom,Ipswich Town,1,6,1,0,1,19,0,5,0,0.998
+fotmob:414232,ITA1,Ridgeciano Haps,Venezia,1,8,8,5,3,200,3,8,16,5.964
+fotmob:414245,ITA1,Federico Bernardeschi,Bologna,1,10,24,15,14,235,4,4,5,6.707
+fotmob:414906,ITA1,Giovanni Di Lorenzo,Napoli,1,7,3,6,1,313,2,8,13,5.773
+fotmob:415539,ITA1,Matteo Politano,Napoli,1,10,14,23,3,190,1,1,7,5.794
+fotmob:419664,ENG1,Tyrone Mings,Aston Villa,1,3,0,1,0,86,1,6,18,2.048
+fotmob:419774,GER1,Sven Michel,Paderborn,1,2,0,1,0,9,0,1,1,0.34
+fotmob:420568,ESP1,Diego Llorente,Real Betis,1,3,0,1,0,122,9,3,16,2.685
+fotmob:420731,FRA1,Gautier Lloris,Brest,1,8,8,2,0,340,7,9,46,8.193
+fotmob:422685,ENG1,Bruno Fernandes,Manchester United,1,9,36,34,4,530,4,1,7,9.095
+fotmob:423812,GER1,Phillipp Mwene,Mainz 05,1,7,2,4,1,158,1,2,15,4.807
+fotmob:426892,FRA1,Hamari Traore,Paris FC,1,6,1,2,0,393,5,4,19,5.625
+fotmob:427438,ESP1,Hector Bellerin,Real Betis,1,8,4,4,2,256,13,7,17,6.081
+fotmob:437329,FRA1,Mbwana Samatta,Le Havre,1,6,13,3,1,58,4,5,2,3.067
+fotmob:439369,ENG1,Ryan Christie,AFC Bournemouth,1,9,10,7,5,253,7,10,9,4.977
+fotmob:440330,ESP1,Alexander Sorloth,Atletico Madrid,1,4,4,0,0,27,1,1,3,1.167
+fotmob:442728,GER1,Tim Kleindienst,Borussia Mönchengladbach,1,4,5,2,2,48,0,10,7,1.433
+fotmob:443966,ESP1,Jeremy Toljan,Levante,1,5,1,2,0,106,2,1,4,3.046
+fotmob:446266,ITA1,Mario Pasalic,Atalanta,1,10,10,7,4,448,13,12,19,7.736
+fotmob:448540,GER1,Serhou Guirassy,Borussia Dortmund,1,7,17,3,1,156,0,13,4,5.954
+fotmob:448897,ENG1,Walter Benitez,Crystal Palace,1,2,0,0,0,70,0,1,5,2.038
+fotmob:449232,ESP1,Andreas Christensen,Barcelona,1,3,0,0,0,54,1,0,1,0.849
+fotmob:449283,ITA1,Alessandro Deiola,Cagliari,1,9,8,5,0,323,2,6,22,7.195
+fotmob:458602,GER1,Jan Gyamerah,Elversberg,1,4,1,1,1,94,3,3,10,2.324
+fotmob:459010,GER1,Luca Schnellbacher,Elversberg,1,2,0,0,0,4,0,1,0,0.159
+fotmob:460632,GER1,Joshua Kimmich,Bayern München,1,5,9,8,1,460,8,0,1,4.319
+fotmob:464486,ESP1,Enes Unal,Getafe,1,9,11,3,1,111,1,24,13,6.962
+fotmob:46469,FRA1,Olivier Giroud,Lille,1,7,10,0,0,31,0,8,2,1.974
+fotmob:465719,FRA1,Adrien Monfray,Troyes,1,8,3,2,0,471,12,17,30,8.129
+fotmob:465750,ENG1,Timothy Castagne,Fulham,1,8,2,2,6,311,5,11,19,5.635
+fotmob:465960,ENG1,Youri Tielemans,Manchester United,1,9,9,13,5,382,5,6,9,6.346
+fotmob:466439,ITA1,Mike Maignan,Milan,1,10,0,0,0,363,0,2,10,9.976
+fotmob:466672,ENG1,Jefferson Lerma,Crystal Palace,1,9,4,2,1,193,5,10,20,4.574
+fotmob:467486,FRA1,Moses Simon,Paris FC,1,6,3,6,3,86,2,1,2,2.579
+fotmob:46820,ITA1,Matteo Darmian,Bologna,1,10,4,1,1,260,12,7,30,7.673
+fotmob:468931,ESP1,Thomas Lemar,Elche,1,5,3,4,4,144,0,0,1,2.526
+fotmob:469615,ITA1,Giovanni Simeone,Torino,1,10,19,5,9,155,7,13,9,7.662
+fotmob:469700,GER1,Jonathan Tah,Bayern München,1,6,0,2,1,458,3,9,31,5.954
+fotmob:469763,GER1,Kenan Karaman,Schalke 04,1,8,18,7,12,211,1,16,14,7.429
+fotmob:469804,ENG1,Kenny Tete,Fulham,1,9,4,3,2,216,12,11,36,5.54
+fotmob:471153,FRA1,Ludovic Ajorque,Brest,1,8,24,7,2,159,2,31,23,8.193
+fotmob:473852,FRA1,Corentin Tolisso,Lyon,1,8,16,17,1,417,4,17,11,7.142
+fotmob:474589,ESP1,Jose Maria Gimenez,Deportivo A Coruña,1,8,1,1,1,334,6,10,56,7.524
+fotmob:474658,ESP1,Alvaro Garcia,Rayo Vallecano,1,9,9,10,3,154,8,4,5,6.558
+fotmob:474673,ESP1,Johan Mojica,Getafe,1,8,2,11,4,194,7,2,13,7.652
+fotmob:478357,ENG1,Matt Grimes,Coventry City,1,8,1,2,2,305,4,7,13,4.956
+fotmob:479020,ESP1,Ayoze Perez,Villarreal,1,9,6,6,6,69,1,4,0,3.3
+fotmob:480253,ENG1,Luke O'Nien,Sunderland,1,10,9,5,1,302,8,15,65,9.551
+fotmob:485634,ITA1,Roberto Gagliardini,Cagliari,1,2,0,0,0,28,0,0,3,0.658
+fotmob:488139,ESP1,Bernardo Silva,Real Madrid,1,9,5,7,3,289,5,1,4,5.412
+fotmob:488415,ITA1,Hassane Kamara,Udinese,1,10,9,10,12,273,5,3,10,7.927
+fotmob:488718,ESP1,Diego Rico,Osasuna,1,5,3,5,4,200,5,3,8,4.977
+fotmob:492116,FRA1,Jordan Lefort,Angers,1,5,0,1,2,284,7,8,25,4.967
+fotmob:493165,ENG1,James Maddison,Tottenham Hotspur,1,7,16,7,2,305,3,2,10,5.264
+fotmob:493216,ESP1,Ezequiel Ponce,Elche,1,3,1,0,0,8,0,1,1,0.509
+fotmob:493647,ESP1,Adama Traore,Deportivo A Coruña,1,8,3,5,9,50,0,3,3,2.791
+fotmob:494417,ENG1,Harry Wilson,Leeds United,1,9,10,12,1,148,3,0,4,4.531
+fotmob:495222,GER1,Sheraldo Becker,Mainz 05,1,9,15,10,5,149,1,2,2,6.166
+fotmob:496042,ITA1,Yerry Mina,Cagliari,1,3,3,1,0,116,2,9,16,2.42
+fotmob:497662,ESP1,Carl Starfelt,Celta Vigo,1,1,0,0,0,34,0,0,1,0.478
+fotmob:500520,FRA1,Nabil Bentaleb,Lille,1,8,8,9,6,467,13,4,8,6.824
+fotmob:501543,GER1,Franck Honorat,Borussia Mönchengladbach,1,6,10,6,1,70,1,3,5,3.279
+fotmob:503659,ENG1,Joachim Andersen,Fulham,1,2,2,0,0,38,0,3,4,0.616
+fotmob:504606,FRA1,Lucas Hernandez,Paris Saint-Germain,1,8,2,1,0,503,6,2,10,5.826
+fotmob:505059,FRA1,Branco van den Boomen,Angers,1,8,6,6,1,375,2,4,15,7.482
+fotmob:509151,ENG1,Oliver McBurnie,Hull City,1,8,11,7,3,137,2,34,6,7.397
+fotmob:512013,ENG1,Christian Walton,Ipswich Town,1,10,0,2,0,365,0,3,15,10.145
+fotmob:513072,FRA1,Jonathan Gradit,Lens,1,1,0,0,0,46,0,1,3,0.891
+fotmob:516803,ESP1,Einar Galilea,Málaga,1,3,0,0,0,151,5,6,17,2.759
+fotmob:517346,ENG1,Nico Elvedi,Leeds United,1,9,5,2,4,510,4,34,68,8.851
+fotmob:518346,GER1,Robin Gosens,Schalke 04,1,6,3,7,1,141,9,4,14,3.672
+fotmob:518525,ESP1,Mariano Diaz,Deportivo Alavés,1,9,5,6,4,50,2,7,3,3.969
+fotmob:520979,FRA1,Ulisses Garcia,Marseille,1,8,1,6,3,337,4,5,9,5.667
+fotmob:521148,ENG1,Jacob Murphy,Newcastle United,1,9,9,14,2,93,5,3,11,5.391
+fotmob:521318,ITA1,Manuel Akanji,Inter,1,10,8,9,3,703,17,30,41,8.883
+fotmob:522236,GER1,Fabian Bredlow,VfB Stuttgart,1,1,0,0,0,30,0,0,0,1.008
+fotmob:523749,GER1,Lee Jae-Sung,Mainz 05,1,7,9,4,3,124,4,4,2,3.46
+fotmob:526657,GER1,Lukas Klostermann,RB Leipzig,1,1,0,0,0,20,0,0,2,0.616
+fotmob:526827,GER1,Konrad Laimer,Bayern München,1,6,8,11,2,308,7,2,7,4.627
+fotmob:528453,ITA1,Harry Winks,Cagliari,1,6,3,4,2,314,3,0,4,4.839
+fotmob:530468,ESP1,Antonio Sivera,Deportivo Alavés,1,8,0,1,0,224,0,3,11,8.055
+fotmob:530858,GER1,Marvin Friedrich,Union Berlin,1,6,2,0,2,198,6,19,34,5.444
+fotmob:531629,ESP1,Dani Ceballos,Real Betis,1,5,0,5,2,158,7,2,3,2.335
+fotmob:534670,ENG1,Martin Odegaard,Arsenal,1,10,15,21,6,569,1,3,4,9.063
+fotmob:535936,ENG1,Joelinton,Newcastle United,1,6,6,5,5,177,5,18,8,4.202
+fotmob:536455,ESP1,Goncalo Guedes,Real Sociedad,1,9,24,18,8,259,5,0,1,6.718
+fotmob:538501,ITA1,Guglielmo Vicario,Juventus,1,10,0,0,0,253,0,3,11,9.891
+fotmob:540073,GER1,Luca Waldschmidt,1. FC Köln,1,4,1,1,0,15,1,0,1,0.616
+fotmob:540097,GER1,Patrik Schick,Bayer Leverkusen,1,8,34,5,3,141,2,23,4,6.994
+fotmob:540307,ITA1,Lorenzo Pellegrini,Roma,1,1,0,2,0,23,0,0,0,0.34
+fotmob:540963,ENG1,Sander Berge,Fulham,1,10,11,8,6,626,10,13,18,9.413
+fotmob:541555,ITA1,Mattia Zaccagni,Lazio,1,8,19,25,15,295,3,3,2,6.293
+fotmob:541820,ITA1,Nicolo Barella,Inter,1,10,22,13,2,605,7,6,5,8.309
+fotmob:541933,FRA1,Mama Balde,Brest,1,8,9,5,10,109,5,8,7,4.415
+fotmob:543021,ITA1,Vanja Milinkovic-Savic,Napoli,1,7,0,2,0,245,0,2,5,6.983
+fotmob:544693,ITA1,Amir Rrahmani,Napoli,1,8,9,2,0,568,5,21,41,7.004
+fotmob:552718,ENG1,Kristoffer Ajer,Brentford,1,9,5,5,4,352,16,17,47,9.042
+fotmob:553849,ITA1,Pierluigi Gollini,Roma,1,4,0,0,1,131,0,0,2,4.001
+fotmob:556029,GER1,Marius Wolf,Augsburg,1,8,12,9,6,252,6,4,14,5.614
+fotmob:556505,GER1,Robin Zentner,Mainz 05,1,7,0,2,0,254,0,2,9,6.951
+fotmob:556524,GER1,Lucas Holer,Freiburg,1,9,11,4,2,112,2,17,10,4.139
+fotmob:556972,ENG1,Sasa Lukic,Ipswich Town,1,5,0,3,1,169,7,2,4,4.171
+fotmob:557325,GER1,Stefan Posch,Mainz 05,1,8,9,5,1,489,12,17,49,7.949
+fotmob:557346,ITA1,Sandi Lovric,Udinese,1,6,7,6,0,148,3,3,8,3.927
+fotmob:557677,ITA1,Nikola Vlasic,Torino,1,9,11,8,5,264,4,8,10,6.622
+fotmob:557799,ITA1,Duje Caleta-Car,Sassuolo,1,8,4,3,1,395,6,12,37,7.864
+fotmob:559065,GER1,Ramy Bensebaini,Borussia Dortmund,1,6,4,1,1,211,2,17,28,3.767
+fotmob:560896,FRA1,Hillel Konate,Troyes,1,7,0,0,0,205,1,0,6,7.121
+fotmob:560939,ITA1,Jean Butez,Como,1,8,0,0,0,302,0,2,4,7.959
+fotmob:560945,ITA1,Mergim Vojvoda,Udinese,1,9,7,13,8,331,8,5,21,6.675
+fotmob:560976,GER1,Janik Bachmann,Schalke 04,1,4,0,2,1,40,0,5,5,1.125
+fotmob:561046,FRA1,Ruben Aguilar,Lens,1,6,4,1,0,195,4,4,8,3.682
+fotmob:561164,ESP1,Lucas Boye,Deportivo Alavés,1,7,21,6,7,100,4,11,2,5.763
+fotmob:561198,ESP1,Mouctar Diakhaby,Valencia,1,2,0,0,0,4,0,1,5,0.308
+fotmob:561869,FRA1,Haris Belkebla,Angers,1,7,1,4,1,232,10,2,10,6.251
+fotmob:562719,FRA1,Valentin Rongier,Rennes,1,8,9,9,2,523,11,12,5,6.728
+fotmob:562724,ENG1,Lewis Cook,AFC Bournemouth,1,7,1,4,1,145,3,1,4,3.131
+fotmob:562727,ENG1,David Raya,Arsenal,1,10,0,0,0,337,1,3,15,9.795
+fotmob:566158,GER1,Kevin Diks,Borussia Mönchengladbach,1,7,3,1,0,307,10,15,36,6.389
+fotmob:566187,FRA1,Ali Abdi,Nice,1,4,4,0,0,37,0,2,1,1.061
+fotmob:566654,ITA1,Matteo Pessina,Monza,1,5,4,9,1,265,6,6,8,4.871
+fotmob:568571,ENG1,Joe Gomez,Liverpool,1,6,1,0,0,35,1,6,6,1.38
+fotmob:570434,ITA1,Diego Carlos,Parma,1,3,3,0,0,95,2,4,13,2.122
+fotmob:571615,ESP1,Unai Lopez,Rayo Vallecano,1,9,14,19,1,600,18,3,9,7.843
+fotmob:573465,GER1,Marvin Schwabe,1. FC Köln,1,7,0,1,0,312,0,0,7,6.898
+fotmob:574624,ESP1,Kike Barja,Osasuna,1,6,5,5,4,33,1,0,1,1.465
+fotmob:574629,ESP1,Alex Berenguer,Athletic Club,1,10,26,21,7,307,4,9,5,9.572
+fotmob:574645,ENG1,Mikel Merino,Arsenal,1,9,10,1,2,149,2,5,2,3.407
+fotmob:575735,ESP1,Nicolas Pepe,Villarreal,1,5,5,6,5,145,1,0,0,2.78
+fotmob:575780,ENG1,Paddy McNair,Hull City,1,2,0,0,0,2,0,0,1,0.233
+fotmob:576165,ESP1,Gabriel Jesus,Barcelona,1,7,8,2,0,61,1,0,2,2.494
+fotmob:577911,ITA1,Rolando Mandragora,Torino,1,7,9,9,2,320,7,8,20,6.017
+fotmob:577912,ITA1,Alex Meret,Napoli,1,3,0,0,0,100,0,0,4,3.003
+fotmob:579747,ITA1,Franck Kessie,Atalanta,1,6,9,1,0,215,5,1,13,4.362
+fotmob:581919,ESP1,David Soria,Getafe,1,9,0,0,0,242,0,1,16,9.052
+fotmob:586388,FRA1,Aleksandr Golovin,Monaco,1,4,5,8,3,174,4,1,2,3.598
+fotmob:586474,ITA1,Kingsley Ehizibue,Genoa,1,8,7,3,3,185,7,8,19,6.834
+fotmob:586768,ESP1,Guido Rodriguez,Valencia,1,8,1,1,3,293,15,9,18,6.94
+fotmob:588687,ITA1,Gianluca Mancini,Roma,1,5,4,1,0,190,6,19,18,3.672
+fotmob:590494,ESP1,Umar Sadiq,Valencia,1,7,9,1,8,79,1,9,4,5.423
+fotmob:591734,ENG1,Dominic Solanke,Tottenham Hotspur,1,9,19,8,3,101,2,15,12,7.259
+fotmob:592102,FRA1,Moussa Niakhate,Lyon,1,8,2,3,2,674,6,18,22,8.055
+fotmob:592412,ESP1,Matias Dituro,Elche,1,9,1,2,1,433,2,3,10,8.999
+fotmob:593118,ESP1,Denzel Dumfries,Real Madrid,1,4,0,2,1,23,0,1,2,0.838
+fotmob:593129,ESP1,Pere Milla,Espanyol,1,4,4,5,1,59,2,2,1,2.292
+fotmob:594886,GER1,Florian Le Joncour,Elversberg,1,1,1,1,0,37,1,0,5,0.616
+fotmob:598355,FRA1,Denis Zakaria,Monaco,1,8,2,2,2,328,11,1,15,6.091
+fotmob:599353,ITA1,Che Adams,Torino,1,10,23,8,3,182,1,6,21,8.129
+fotmob:601145,FRA1,Habib Diallo,Le Mans,1,4,2,0,2,30,1,1,1,1.719
+fotmob:602304,ENG1,Nordi Mukiele,Sunderland,1,9,8,7,4,288,16,19,59,8.543
+fotmob:602523,GER1,Maximilian Eggestein,Freiburg,1,9,10,4,1,435,4,8,18,8.967
+fotmob:602563,ESP1,Marcos Llorente,Atletico Madrid,1,10,4,5,6,547,6,6,23,9.01
+fotmob:602845,ESP1,Emil Audero,Rayo Vallecano,1,10,0,0,0,319,0,3,9,9.997
+fotmob:603537,ESP1,Angelino,Deportivo A Coruña,1,1,0,1,0,7,0,2,2,0.191
+fotmob:604089,ENG1,Ainsley Maitland-Niles,Everton,1,2,0,1,0,39,0,2,8,1.273
+fotmob:604105,ESP1,Inaki Williams,Athletic Club,1,11,23,7,3,149,5,16,11,9.222
+fotmob:604126,ESP1,Giovani Lo Celso,Real Betis,1,2,0,5,2,51,0,0,0,0.955
+fotmob:604785,ENG1,Alex Iwobi,Fulham,1,10,13,16,4,376,6,0,1,7.683
+fotmob:604982,ITA1,Ruben Loftus-Cheek,Milan,1,2,2,0,0,20,0,0,2,0.414
+fotmob:605224,ITA1,Federico Dimarco,Inter,1,10,15,21,2,463,9,1,8,7.153
+fotmob:605654,FRA1,Fabian Ruiz,Paris Saint-Germain,1,4,5,7,0,280,3,0,1,3.205
+fotmob:609504,GER1,Oliver Burke,Union Berlin,1,8,7,5,4,89,0,9,0,3.81
+fotmob:609505,ESP1,Borja Iglesias,Celta Vigo,1,1,0,0,0,3,0,0,1,0.149
+fotmob:609516,ESP1,Robin Le Normand,Atletico Madrid,1,7,4,0,1,185,5,10,16,3.343
+fotmob:609733,ENG1,Darnell Furlong,Ipswich Town,1,1,0,0,0,24,1,1,2,1.019
+fotmob:610184,ENG1,Emiliano Buendia,Aston Villa,1,8,11,8,3,185,4,5,3,4.202
+fotmob:611223,ITA1,Benjamin Pavard,Inter,1,4,1,0,1,211,6,7,14,2.865
+fotmob:612150,ENG1,Dominic Calvert-Lewin,Leeds United,1,10,27,11,5,179,1,27,3,9.678
+fotmob:612277,FRA1,Lucas Tousart,Brest,1,8,1,2,4,408,23,11,46,8.193
+fotmob:612699,FRA1,Florian Sotoca,Lens,1,8,13,12,0,213,5,14,9,6.06
+fotmob:612863,ITA1,Frank Anguissa,Napoli,1,9,6,3,3,247,7,14,10,5.816
+fotmob:613334,ITA1,M'Bala Nzola,Cagliari,1,7,11,4,2,106,0,14,4,4.096
+fotmob:613715,ENG1,Olivier Boscagli,Brighton & Hove Albion,1,8,3,10,0,384,12,7,24,6.028
+fotmob:614006,ENG1,Ruben Dias,Manchester City,1,8,5,1,0,764,7,17,28,8.034
+fotmob:614207,FRA1,Maxime Lopez,Paris FC,1,8,5,8,1,749,13,1,9,8.012
+fotmob:614384,GER1,Maximilian Mittelstadt,VfB Stuttgart,1,7,7,14,8,375,17,16,31,5.72
+fotmob:614449,GER1,Nadiem Amiri,Mainz 05,1,9,11,23,8,425,6,2,4,8.331
+fotmob:614834,ESP1,Dani Olmo,Barcelona,1,7,15,10,5,309,0,0,2,4.022
+fotmob:616538,ESP1,Alfonso Herrero,Málaga,1,9,0,0,0,287,0,0,7,8.989
+fotmob:616539,ESP1,Alex Remiro,Real Sociedad,1,10,0,1,0,385,0,1,11,9.976
+fotmob:617044,ITA1,Florian Grillitsch,Frosinone,1,1,0,0,0,0,0,0,0,0.032
+fotmob:617310,FRA1,Nayef Aguerd,Marseille,1,8,12,2,1,574,9,29,58,7.545
+fotmob:618878,ENG1,Gianluigi Donnarumma,Manchester City,1,10,0,0,0,278,0,2,16,10.198
+fotmob:620026,GER1,Hwang Hee-Chan,Schalke 04,1,9,13,8,17,210,5,5,1,6.314
+fotmob:620027,ENG1,Xaver Schlager,Nottingham Forest,1,10,7,8,5,327,10,8,12,8.734
+fotmob:620618,ENG1,Rodrigo Bentancur,Tottenham Hotspur,1,4,5,2,1,219,0,11,12,3.343
+fotmob:620917,GER1,Ko Itakura,Borussia Mönchengladbach,1,4,1,0,0,71,0,3,14,1.295
+fotmob:621515,ENG1,Daichi Kamada,Crystal Palace,1,10,7,7,6,360,9,6,17,9.647
+fotmob:621562,ITA1,Marcus Thuram,Inter,1,9,31,9,9,167,1,17,9,7.736
+fotmob:622091,GER1,Borna Sosa,1. FC Köln,1,9,4,17,2,445,11,9,40,8.437
+fotmob:622137,FRA1,Calvin Verdonk,Lille,1,7,4,5,1,184,5,2,6,3.491
+fotmob:623982,ESP1,Josan,Elche,1,4,1,4,1,37,0,0,0,0.722
+fotmob:625175,GER1,Grischa Promel,VfB Stuttgart,1,9,8,10,2,229,9,11,18,5.232
+fotmob:625422,FRA1,Nicolas Lemaitre,Rennes,1,1,0,0,0,23,0,0,2,1.008
+fotmob:626890,GER1,Marius Bulter,1. FC Köln,1,8,12,10,4,88,0,16,20,5.391
+fotmob:628201,GER1,Robin Koch,Eintracht Frankfurt,1,7,3,4,1,334,12,33,67,6.336
+fotmob:629594,ITA1,Alfonso Pedraza,Lazio,1,8,3,4,11,161,5,2,5,4.425
+fotmob:629805,GER1,Ritsu Doan,Eintracht Frankfurt,1,8,8,8,4,192,4,3,3,6.389
+fotmob:631757,FRA1,Egil Selvik,Brest,1,8,0,0,0,275,0,1,13,8.193
+fotmob:633721,GER1,Nicholas Mickelson,Elversberg,1,2,1,1,0,19,0,0,0,0.478
+fotmob:634110,FRA1,Carlens Arcus,Angers,1,8,1,2,4,324,9,4,21,6.452
+fotmob:634310,ITA1,Vincent Sierro,Parma,1,8,3,8,3,200,4,6,12,4.882
+fotmob:635772,ESP1,Borja Mayoral,Getafe,1,4,0,0,0,16,0,0,0,0.785
+fotmob:637656,ITA1,Lucas Perri,Torino,1,10,0,1,0,330,0,4,13,9.944
+fotmob:637716,GER1,Bernardo,Hoffenheim,1,4,1,0,0,98,3,6,18,2.483
+fotmob:637745,FRA1,Jonathan Ikone,Paris FC,1,4,1,1,2,48,0,0,2,1.263
+fotmob:637746,FRA1,Odsonne Edouard,Lens,1,1,3,1,0,10,0,0,0,0.7
+fotmob:637754,FRA1,Niklas Schmidt,Toulouse,1,2,0,0,0,37,0,1,1,0.435
+fotmob:637756,ESP1,Carles Alena,Deportivo Alavés,1,4,2,5,4,75,0,3,0,2.027
+fotmob:638010,ESP1,Isi Palazon,Rayo Vallecano,1,10,15,12,3,198,3,3,6,6.155
+fotmob:638070,ESP1,Luis Rioja,Valencia,1,9,1,7,3,170,5,0,8,5.922
+fotmob:638090,ITA1,Luis Milla,Como,1,8,6,7,2,468,8,3,11,5.635
+fotmob:638622,ESP1,Frenkie de Jong,Barcelona,1,5,1,1,2,408,2,2,4,3.311
+fotmob:639450,ESP1,Yeray Alvarez,Athletic Club,1,5,2,2,1,176,5,10,13,2.409
+fotmob:639671,ITA1,Patrick Cutrone,Monza,1,5,3,0,1,20,0,0,0,0.944
+fotmob:640123,ESP1,Toni Martinez,Deportivo Alavés,1,9,26,5,2,137,0,24,11,6.93
+fotmob:640220,ESP1,Marc Roca,Real Betis,1,8,3,3,5,521,11,4,10,8.097
+fotmob:640292,FRA1,Vincent Marchetti,Paris FC,1,2,0,0,0,29,1,0,1,0.34
+fotmob:641595,ITA1,Nikola Moro,Bologna,1,3,0,1,0,91,0,0,3,1.316
+fotmob:642551,GER1,Aleix Garcia,Bayer Leverkusen,1,9,5,22,3,838,13,7,13,8.904
+fotmob:643229,ITA1,Jeremie Boga,Juventus,1,8,6,4,8,66,0,1,0,2.048
+fotmob:643717,ENG1,Taiwo Awoniyi,Coventry City,1,5,7,1,5,34,0,5,1,2.865
+fotmob:643724,GER1,Philipp Lienhart,Freiburg,1,9,1,2,1,607,16,13,58,8.766
+fotmob:644459,GER1,Patson Daka,Hamburger SV,1,7,9,1,0,83,0,11,2,4.691
+fotmob:644738,ITA1,Vakoun Bayo,Udinese,1,6,5,1,0,60,0,7,4,3.056
+fotmob:650616,ENG1,Mathias Jensen,Brentford,1,10,3,4,2,180,4,1,6,4.022
+fotmob:651435,ITA1,Toma Basic,Venezia,1,8,10,6,3,216,2,3,8,5.253
+fotmob:651910,FRA1,Dominik Greif,Lyon,1,7,0,0,0,220,0,1,7,7.047
+fotmob:654091,ESP1,Grady Diangana,Elche,1,7,4,6,11,74,1,1,2,1.953
+fotmob:654096,ENG1,Declan Rice,Arsenal,1,9,10,15,7,546,8,8,13,7.906
+fotmob:655095,GER1,Isac Lidberg,Borussia Mönchengladbach,1,6,2,2,1,32,1,11,4,1.348
+fotmob:655696,ITA1,Artem Dovbyk,Bologna,1,2,0,0,0,5,0,1,0,0.35
+fotmob:656491,FRA1,Rasmus Nicolaisen,Toulouse,1,6,1,1,1,310,6,16,27,5.285
+fotmob:658440,GER1,Tim Skarke,Union Berlin,1,8,4,1,1,53,0,4,1,3.003
+fotmob:658444,GER1,Tom Baack,Paderborn,1,9,3,6,6,313,7,8,5,6.198
+fotmob:658554,GER1,Dayot Upamecano,Bayern München,1,7,9,3,4,477,10,10,23,6.686
+fotmob:658794,GER1,Lion Schweers,Borussia Mönchengladbach,1,1,0,0,0,2,0,2,2,0.117
+fotmob:659272,GER1,Julian Ryerson,Borussia Dortmund,1,8,2,9,7,194,2,2,13,5.518
+fotmob:659490,ESP1,Gabriel Suazo,Sevilla,1,9,9,11,8,377,18,7,19,8.893
+fotmob:660301,ITA1,Donyell Malen,Roma,1,9,37,13,11,125,0,3,0,6.537
+fotmob:660326,FRA1,Matthieu Udol,Lens,1,7,13,7,6,259,11,15,18,7.057
+fotmob:660462,FRA1,Pierre Lees-Melou,Paris FC,1,8,13,6,5,560,5,3,7,7.736
+fotmob:660565,FRA1,Samuel Yohou,Le Mans,1,8,2,2,2,384,13,15,41,8.182
+fotmob:660625,ESP1,Unai Simon,Athletic Club,1,11,0,0,1,393,0,0,15,11.026
+fotmob:661519,GER1,Deniz Undav,VfB Stuttgart,1,8,23,15,2,139,2,7,5,5.571
+fotmob:661761,ITA1,Riccardo Orsolini,Bologna,1,5,6,0,1,56,1,7,0,2.727
+fotmob:662205,ITA1,Manuel Lazzari,Lazio,1,7,0,2,3,56,0,0,5,1.825
+fotmob:662428,ENG1,Antonee Robinson,Fulham,1,10,3,7,2,348,12,10,33,8.182
+fotmob:664500,ENG1,Viktor Gyokeres,Arsenal,1,9,9,8,2,59,0,1,3,3.364
+fotmob:664587,ITA1,Lassana Coulibaly,Lecce,1,7,3,4,0,144,5,5,13,5.094
+fotmob:664970,GER1,Waldemar Anton,Borussia Dortmund,1,8,2,0,1,407,13,13,44,6.367
+fotmob:665188,ITA1,Albert Gudmundsson,Lazio,1,4,1,1,0,19,1,0,0,0.69
+fotmob:666857,ENG1,Yoane Wissa,Newcastle United,1,9,12,1,3,57,0,7,3,3.354
+fotmob:66757,FRA1,Lukas Hradecky,Monaco,1,8,0,0,0,241,1,0,3,8.161
+fotmob:670031,ESP1,Asier Villalibre,Racing Santander,1,5,2,1,0,17,0,1,3,1.093
+fotmob:671203,ITA1,Mario Hermoso,Roma,1,8,9,3,1,461,9,16,19,6.198
+fotmob:671529,ENG1,Kostas Tsimikas,Liverpool,1,3,0,0,0,35,0,2,3,0.902
+fotmob:671686,ESP1,Aleix Febas,Celta Vigo,1,5,0,0,1,163,1,1,5,3.651
+fotmob:671865,ESP1,Santi Comesana,Villarreal,1,9,4,4,0,314,8,5,5,5.529
+fotmob:672469,ENG1,Ben Chilwell,Crystal Palace,1,4,0,2,1,90,2,4,17,3.173
+fotmob:673356,ESP1,Pablo Maffeo,Valencia,1,8,2,2,6,145,8,11,16,5.752
+fotmob:673689,ESP1,Pepelu,Valencia,1,9,7,2,2,325,11,6,24,7.503
+fotmob:674014,ENG1,David Brooks,AFC Bournemouth,1,5,3,1,3,41,1,5,3,1.178
+fotmob:675088,ESP1,Rodri,Barcelona,1,8,4,9,2,752,3,5,13,6.463
+fotmob:675327,ITA1,Pasquale Mazzocchi,Venezia,1,8,4,4,6,162,1,1,9,4.415
+fotmob:676533,ESP1,Aitor Ruibal,Real Betis,1,6,5,7,3,94,3,1,2,2.887
+fotmob:678192,ESP1,Jon Guridi,Sevilla,1,4,2,6,2,82,4,1,4,2.239
+fotmob:678234,ESP1,Mikel Oyarzabal,Real Sociedad,1,9,28,12,5,284,0,5,2,8.246
+fotmob:681213,ESP1,Ionut Radu,Celta Vigo,1,9,0,0,0,252,0,1,8,8.978
+fotmob:681383,GER1,Benjamin Henrichs,RB Leipzig,1,7,8,4,3,320,10,2,4,5.349
+fotmob:682548,ENG1,Ola Aina,Nottingham Forest,1,2,0,1,0,26,0,1,1,0.616
+fotmob:683402,ENG1,Tosin Adarabioyo,Tottenham Hotspur,1,2,1,0,0,117,0,10,7,1.22
+fotmob:683450,ESP1,Pablo Fornals,Real Betis,1,7,14,11,5,340,7,4,9,5.274
+fotmob:683762,ESP1,Sergio Herrera,Osasuna,1,6,0,0,0,150,0,1,7,5.964
+fotmob:684983,GER1,Atakan Karazor,VfB Stuttgart,1,8,2,6,1,337,10,10,24,5.922
+fotmob:686315,GER1,Phillip Tietz,Mainz 05,1,9,21,6,3,174,0,48,11,7.025
+fotmob:687868,FRA1,Jeffrey de Lange,Marseille,1,8,0,0,0,287,0,2,9,8.172
+fotmob:688273,ENG1,Vitaly Janelt,Brentford,1,9,2,5,1,401,11,5,17,8.67
+fotmob:688278,ITA1,Pervis Estupinan,Milan,1,5,1,0,1,72,2,2,3,1.199
+fotmob:688285,FRA1,Alec Georgen,Lorient,1,1,0,0,0,0,0,0,0,0.085
+fotmob:688295,ITA1,Christian Pulisic,Milan,1,10,22,14,13,360,2,6,6,8.511
+fotmob:688300,ITA1,Samuel Chukwueze,Milan,1,1,1,1,0,30,0,0,0,0.552
+fotmob:688830,FRA1,Amadou Haidara,Lens,1,8,3,2,1,229,10,6,10,4.998
+fotmob:689065,GER1,Alexis Claude-Maurice,Augsburg,1,7,9,12,13,151,4,1,2,3.831
+fotmob:689680,ITA1,Jens Odgaard,Bologna,1,9,23,7,9,121,2,19,4,7.407
+fotmob:689987,ITA1,Jakub Piotrowski,Udinese,1,6,5,3,1,121,1,2,3,3.109
+fotmob:690107,ENG1,Alexander Isak,Liverpool,1,10,27,9,7,129,1,6,4,8.84
+fotmob:690149,FRA1,Axel Tuanzebe,Auxerre,1,6,2,2,2,245,7,19,40,5.582
+fotmob:690230,ITA1,Lautaro Martinez,Inter,1,5,14,12,5,128,0,0,3,3.343
+fotmob:690516,ESP1,Ademola Lookman,Atletico Madrid,1,3,2,0,0,30,0,0,0,1.146
+fotmob:692984,FRA1,Ousmane Dembele,Paris Saint-Germain,1,5,19,12,6,183,2,0,0,2.473
+fotmob:693171,FRA1,Ludovic Blas,Rennes,1,3,3,2,1,24,2,2,1,0.881
+fotmob:693599,ENG1,Exequiel Palacios,Ipswich Town,1,7,1,7,3,468,12,1,5,6.357
+fotmob:695062,ESP1,Javi Galan,Celta Vigo,1,7,2,9,8,213,7,2,7,5.094
+fotmob:696263,ESP1,Romain Del Castillo,Osasuna,1,2,0,0,2,23,0,1,2,0.605
+fotmob:696365,ENG1,Marcus Rashford,Manchester United,1,2,6,3,3,29,0,1,0,1.539
+fotmob:696443,ENG1,Issa Diop,Ipswich Town,1,10,2,0,0,444,16,17,55,9.636
+fotmob:696646,ENG1,Axel Disasi,Crystal Palace,1,8,7,2,3,329,17,19,58,8.097
+fotmob:696679,ESP1,Raphinha,Barcelona,1,10,32,19,8,234,1,3,5,7.736
+fotmob:698653,ESP1,Igor Zubeldia,Real Sociedad,1,5,2,1,0,149,5,3,15,3.736
+fotmob:699461,FRA1,Jean-Victor Makengo,Lorient,1,8,13,6,2,243,6,5,9,7.28
+fotmob:700074,GER1,Jordan Torunarigha,Hamburger SV,1,3,1,0,0,65,5,6,15,2.059
+fotmob:701149,GER1,Max Wober,Schalke 04,1,1,0,1,0,17,2,1,1,0.255
+fotmob:701154,ESP1,Kylian Mbappe,Real Madrid,1,10,45,22,15,286,2,0,0,8.766
+fotmob:704151,ESP1,Arnaut Danjuma,Valencia,1,8,13,4,8,132,1,3,2,7.1
+fotmob:704523,GER1,Christopher Nkunku,RB Leipzig,1,7,13,7,3,158,2,3,1,4.5
+fotmob:705450,ESP1,Jules Kounde,Barcelona,1,7,1,5,1,434,8,2,9,5.285
+fotmob:705484,ITA1,Eray Comert,Torino,1,3,0,0,0,38,2,1,3,0.807
+fotmob:706297,ENG1,Jean-Philippe Mateta,Crystal Palace,1,7,15,1,4,42,1,9,8,4.669
+fotmob:706500,GER1,Steffen Tigges,Paderborn,1,8,11,6,2,112,2,21,11,4.574
+fotmob:707970,ITA1,Djibril Sow,Genoa,1,5,1,1,1,179,4,5,3,2.579
+fotmob:708435,FRA1,Gaetan Perrin,Lille,1,2,0,0,1,12,0,0,0,0.393
+fotmob:708890,ESP1,Carlos Soler,Real Sociedad,1,7,12,16,2,499,1,1,3,6.389
+fotmob:709148,ENG1,Lewie Coyle,Hull City,1,9,6,1,0,132,4,5,19,6.389
+fotmob:710158,ENG1,James Justin,Leeds United,1,10,7,6,3,372,9,11,21,8.808
+fotmob:710159,ENG1,Ezri Konsa,Arsenal,1,8,4,1,1,451,8,18,29,8.108
+fotmob:711231,ESP1,Gorka Guruzeta,Athletic Club,1,1,0,0,0,0,0,0,1,0.053
+fotmob:711357,ENG1,Ethan Pinnock,Coventry City,1,10,5,2,0,336,16,31,72,10.082
+fotmob:715069,ESP1,Pedro Diaz,Rayo Vallecano,1,9,23,7,7,221,2,0,1,5.338
+fotmob:715301,FRA1,Jonathan Clauss,Nice,1,8,7,15,8,413,14,2,10,7.567
+fotmob:717174,ENG1,Joe Rodon,Leeds United,1,3,1,0,0,40,2,1,1,1.125
+fotmob:717176,ENG1,Daniel James,Leeds United,1,3,3,1,4,48,0,0,2,1.581
+fotmob:717270,FRA1,Antoine Rabillard,Le Mans,1,7,5,3,4,82,2,2,4,3.322
+fotmob:719330,ENG1,Dean Henderson,Crystal Palace,1,8,0,0,0,297,0,5,14,8.087
+fotmob:721089,ITA1,Gianluca Scamacca,Atalanta,1,5,1,0,0,18,0,5,1,0.753
+fotmob:721533,ITA1,Justin Bijlow,Genoa,1,10,0,1,0,384,0,0,2,9.986
+fotmob:722531,FRA1,Nicolas Kocik,Le Mans,1,8,0,0,0,262,0,2,4,8.182
+fotmob:722830,ESP1,Eneko Jauregi,Málaga,1,2,1,0,0,3,1,1,0,0.308
+fotmob:723148,ESP1,Aliou Dieng,Valencia,1,1,0,0,0,1,0,0,0,0.127
+fotmob:724196,ITA1,Danilho Doekhi,Lazio,1,4,1,0,1,167,5,20,19,3.194
+fotmob:724368,ITA1,Keinan Davis,Udinese,1,5,13,4,0,88,0,8,2,4.436
+fotmob:725256,FRA1,Dame Gueye,Le Mans,1,8,15,2,4,96,2,15,6,4.839
+fotmob:725655,GER1,Nikola Katic,Schalke 04,1,9,5,2,0,383,19,33,66,8.628
+fotmob:726345,ITA1,Nahuel Molina,Roma,1,7,8,12,1,255,3,1,9,5.062
+fotmob:726956,GER1,Cedric Itten,Werder Bremen,1,7,4,2,0,23,0,3,3,1.358
+fotmob:727817,GER1,Koki Machida,Hoffenheim,1,9,3,0,3,480,16,45,76,9.042
+fotmob:727897,ESP1,David Hancko,Atletico Madrid,1,10,7,3,1,727,9,10,39,9.997
+fotmob:728765,ENG1,Daizen Maeda,Ipswich Town,1,7,5,1,4,65,2,3,5,3.523
+fotmob:729093,ITA1,Mathias Olivera,Napoli,1,10,5,7,1,395,7,7,23,7.726
+fotmob:729731,ENG1,Matty Cash,Aston Villa,1,8,2,4,1,233,3,3,16,5.996
+fotmob:729769,ENG1,Tyler Adams,AFC Bournemouth,1,10,4,4,1,534,20,9,22,9.403
+fotmob:730901,ESP1,Yangel Herrera,Real Sociedad,1,3,1,1,0,72,0,1,0,1.082
+fotmob:731600,ITA1,Idrissa Toure,Monza,1,7,3,3,1,152,4,12,8,3.789
+fotmob:73167,ITA1,Henrikh Mkhitaryan,Inter,1,7,6,2,1,222,6,3,4,3.194
+fotmob:73409,GER1,Orjan Nyland,RB Leipzig,1,2,0,1,0,71,0,1,2,2.016
+fotmob:737066,ENG1,Erling Haaland,Manchester City,1,10,37,8,5,162,2,27,12,10.198
+fotmob:737339,ITA1,Dany Mota,Monza,1,9,11,6,8,160,5,19,6,5.667
+fotmob:740944,ITA1,Leo Ostigard,Genoa,1,6,5,1,0,279,4,19,67,6.028
+fotmob:741049,ITA1,Eljif Elmas,Atalanta,1,9,12,15,3,256,8,0,7,6.781
+fotmob:743192,ESP1,Junior Firpo,Real Betis,1,2,0,2,0,72,3,2,5,1.327
+fotmob:743381,GER1,Alexander Meyer,Borussia Dortmund,1,2,0,0,0,60,0,1,4,1.974
+fotmob:743533,ESP1,Federico Valverde,Real Madrid,1,9,14,6,2,452,16,2,12,7.885
+fotmob:744494,ENG1,Gabriel Gudmundsson,Leeds United,1,9,6,4,13,232,7,4,10,7.63
+fotmob:746829,ITA1,Giacomo Calo,Frosinone,1,10,28,39,0,575,4,4,17,8.978
+fotmob:747718,GER1,Christoph Baumgartner,RB Leipzig,1,8,21,4,2,164,4,13,1,3.789
+fotmob:748620,GER1,Alessio Castro-Montes,1. FC Köln,1,4,3,3,3,41,2,2,1,0.838
+fotmob:749488,ITA1,Romano Schmid,Frosinone,1,10,15,30,5,402,5,7,4,8.745
+fotmob:749662,ITA1,Fikayo Tomori,Milan,1,7,4,3,1,202,4,3,9,4.011
+fotmob:749736,ENG1,Kai Havertz,Arsenal,1,10,10,2,2,180,1,18,10,7.174
+fotmob:750027,ESP1,Brahim Diaz,Real Madrid,1,5,1,2,2,59,0,0,0,1.327
+fotmob:750028,ESP1,Fran Garcia,Real Betis,1,8,5,5,5,339,12,3,11,6.76
+fotmob:750030,ITA1,Andrea Pinamonti,Lazio,1,8,4,3,1,67,0,6,5,3.396
+fotmob:750031,ESP1,Pol Lozano,Espanyol,1,9,3,2,1,329,5,4,5,7.259
+fotmob:750032,ENG1,Mason Mount,Manchester United,1,9,15,10,5,211,4,2,3,4.871
+fotmob:750734,ITA1,Dodo,Fiorentina,1,4,0,5,1,86,2,1,1,1.889
+fotmob:750880,ITA1,Ardian Ismajli,Torino,1,9,3,0,0,390,16,25,72,7.768
+fotmob:751202,GER1,Alphonso Davies,Bayern München,1,5,3,6,10,164,2,2,5,2.94
+fotmob:751550,ENG1,Diogo Dalot,Manchester United,1,10,6,10,6,438,14,30,32,8.861
+fotmob:751998,ENG1,Omar Alderete,Sunderland,1,3,1,0,0,89,2,5,16,2.133
+fotmob:754126,ENG1,Kevin Danso,Sunderland,1,5,2,2,0,154,5,8,40,4.224
+fotmob:759814,ENG1,Jay Dasilva,Coventry City,1,7,1,3,3,205,8,5,12,6.304
+fotmob:759817,GER1,Miro Muheim,Hamburger SV,1,5,6,12,1,170,4,3,2,3.958
+fotmob:760320,ENG1,Aaron Wan-Bissaka,Aston Villa,1,3,0,2,1,108,4,2,6,1.931
+fotmob:760359,ENG1,Harvey Barnes,Newcastle United,1,10,30,15,9,238,1,13,3,9.774
+fotmob:760398,ENG1,Cedric Kipre,Ipswich Town,1,2,2,1,0,32,1,2,2,0.584
+fotmob:760712,ESP1,Trent Alexander-Arnold,Real Madrid,1,4,1,4,2,97,3,0,1,1.709
+fotmob:760752,ITA1,Arijanet Muric,Sassuolo,1,7,0,1,0,210,0,2,11,7.047
+fotmob:763970,ESP1,Valentin Rosier,Osasuna,1,9,4,11,11,229,15,4,20,8.044
+fotmob:763974,FRA1,Gauthier Hein,Nice,1,8,4,7,4,261,1,4,2,4.669
+fotmob:763990,GER1,Amara Conde,Elversberg,1,4,1,2,2,27,0,1,1,0.594
+fotmob:763998,GER1,Bakery Jatta,Hamburger SV,1,1,0,0,0,7,1,1,2,0.318
+fotmob:764018,GER1,Gregor Kobel,Borussia Dortmund,1,7,0,0,0,200,0,1,4,6.972
+fotmob:764507,GER1,Florian Neuhaus,Borussia Mönchengladbach,1,9,14,19,5,262,7,6,17,7.683
+fotmob:765466,FRA1,Sebastian Szymanski,Rennes,1,8,13,23,5,365,4,3,3,6.803
+fotmob:765693,ESP1,Orel Mangala,Getafe,1,5,5,0,1,111,7,1,6,4.415
+fotmob:765998,GER1,Amos Pieper,Werder Bremen,1,9,3,3,0,548,12,16,56,8.936
+fotmob:766574,FRA1,Yehvann Diouf,Nice,1,8,0,0,0,324,0,5,6,8.182
+fotmob:766611,ENG1,Nikola Milenkovic,Nottingham Forest,1,6,2,4,1,231,7,10,34,6.049
+fotmob:767014,FRA1,Remy Descamps,Lyon,1,1,0,0,0,34,0,0,2,1.008
+fotmob:767789,GER1,Marco Friedl,Werder Bremen,1,8,5,4,2,524,12,13,46,7.758
+fotmob:767790,GER1,Felix Gotze,Paderborn,1,7,2,6,0,273,8,5,15,4.34
+fotmob:767800,GER1,Felix Uduokhai,Union Berlin,1,2,2,0,0,47,0,4,9,1.21
+fotmob:768474,ITA1,Mile Svilar,Roma,1,5,0,0,1,189,0,3,7,4.956
+fotmob:769167,ITA1,Enzo Ebosse,Udinese,1,3,0,0,0,59,1,2,2,1.019
+fotmob:769895,ENG1,Matthijs de Ligt,Manchester United,1,3,3,2,0,106,4,8,20,2.791
+fotmob:770321,FRA1,Mahdi Camara,Rennes,1,5,4,1,2,135,6,1,1,3.534
+fotmob:770340,FRA1,Arnaud Nordin,Rennes,1,3,6,3,0,29,1,1,1,1.04
+fotmob:770881,FRA1,Achraf Hakimi,Paris Saint-Germain,1,6,11,14,3,428,7,1,1,5.094
+fotmob:771401,GER1,Anthony Caci,Mainz 05,1,8,4,12,6,325,11,7,12,7.291
+fotmob:771630,GER1,Gideon Mensah,1. FC Köln,1,2,0,0,0,17,1,2,2,0.424
+fotmob:772168,ITA1,Josep Martinez,Inter,1,5,0,0,0,167,0,2,7,4.998
+fotmob:772193,GER1,Ragnar Ache,1. FC Köln,1,4,4,2,1,29,0,9,5,1.433
+fotmob:773991,ENG1,Ryan Sessegnon,Fulham,1,6,5,2,3,73,1,3,12,2.908
+fotmob:774448,ENG1,Ferdi Kadioglu,Brighton & Hove Albion,1,8,3,12,1,274,7,5,19,5.37
+fotmob:775355,ENG1,Gustavo Hamer,Coventry City,1,9,6,5,3,170,4,1,3,3.948
+fotmob:775539,ENG1,Noussair Mazraoui,Manchester United,1,5,1,3,0,122,3,4,12,2.982
+fotmob:775614,ENG1,Ryan Yates,Nottingham Forest,1,8,7,5,0,218,7,13,7,4.139
+fotmob:776151,ENG1,Ben White,Arsenal,1,5,0,6,1,225,4,7,11,4.16
+fotmob:776184,ENG1,Brandon Thomas-Asante,Coventry City,1,10,22,3,2,60,5,7,1,6.24
+fotmob:776689,ENG1,Caoimhin Kelleher,Brentford,1,10,0,0,0,407,0,2,8,9.328
+fotmob:777028,ESP1,Andre Almeida,Racing Santander,1,9,4,5,9,210,3,3,6,3.884
+fotmob:780432,ENG1,Ethan Ampadu,Leeds United,1,10,8,10,2,653,19,8,19,10.039
+fotmob:780815,FRA1,Amine Harit,Marseille,1,8,5,18,21,298,4,1,5,7.036
+fotmob:783585,GER1,Emmanuel Latte Lath,Union Berlin,1,5,4,1,2,42,1,4,1,2.239
+fotmob:784146,GER1,Moritz Nicolas,Borussia Mönchengladbach,1,2,0,0,0,76,0,0,2,1.985
+fotmob:784175,GER1,Luka Lochoshvili,1. FC Köln,1,7,2,0,2,380,11,19,40,6.028
+fotmob:784225,GER1,Raphael Obermair,Paderborn,1,8,7,13,4,305,5,6,16,6.951
+fotmob:784246,ESP1,Dani Raba,Valencia,1,6,5,2,8,85,1,1,4,2.865
+fotmob:784448,FRA1,Thibault De Smet,Paris FC,1,1,0,0,0,5,0,0,0,0.191
+fotmob:785411,ENG1,Marcos Senesi,Tottenham Hotspur,1,3,0,1,0,202,3,5,13,2.069
+fotmob:785739,GER1,Timo Becker,Schalke 04,1,5,0,2,0,99,6,4,35,3.29
+fotmob:787350,ITA1,Douglas Luiz,Juventus,1,6,8,11,1,362,6,6,11,4.85
+fotmob:789066,ESP1,Cristian Romero,Atletico Madrid,1,3,2,3,0,179,5,7,8,2.154
+fotmob:789243,ITA1,Youssef Maleh,Lecce,1,10,10,9,5,295,10,8,17,8.161
+fotmob:789502,ENG1,Morgan Gibbs-White,Nottingham Forest,1,9,24,27,18,291,3,8,4,9.052
+fotmob:789571,ITA1,Robert Sanchez,Como,1,2,0,0,0,55,0,1,2,1.974
+fotmob:789578,ENG1,Dara O'Shea,Ipswich Town,1,10,4,3,1,542,14,48,54,10.145
+fotmob:789630,ENG1,Marcus Tavernier,AFC Bournemouth,1,10,20,21,12,322,4,3,4,8.554
+fotmob:789646,ENG1,Jayden Bogle,Leeds United,1,9,15,9,9,280,6,8,13,8.914
+fotmob:789914,GER1,Edmond Tapsoba,Bayer Leverkusen,1,9,1,2,0,630,4,25,46,8.872
+fotmob:790732,ITA1,Tommaso Pobega,Bologna,1,9,13,5,2,337,9,5,7,8.214
+fotmob:791805,FRA1,Josh Maja,Le Havre,1,8,22,3,4,118,3,8,5,6.431
+fotmob:792429,GER1,Joey Veerman,Borussia Dortmund,1,8,4,15,2,515,5,7,26,7.301
+fotmob:792645,ENG1,Pau Torres,Aston Villa,1,10,8,1,5,590,8,2,39,8.522
+fotmob:792653,FRA1,Ahmed Touba,Le Havre,1,8,4,2,1,377,15,10,33,8.172
+fotmob:792756,GER1,Michel Aebischer,Union Berlin,1,9,5,8,5,293,11,3,11,8.331
+fotmob:793066,ITA1,David Neres,Napoli,1,3,1,0,6,39,1,1,0,0.828
+fotmob:793255,ENG1,Florentino,Ipswich Town,1,10,3,3,4,297,12,10,15,6.824
+fotmob:793907,ITA1,Trevoh Chalobah,Como,1,5,2,0,1,325,4,8,11,3.863
+fotmob:794253,ENG1,Justin Kluivert,AFC Bournemouth,1,9,16,21,7,217,3,5,2,6.251
+fotmob:794619,GER1,Hasan Kurucay,Schalke 04,1,9,3,2,3,472,22,14,37,8.978
+fotmob:795371,ENG1,Ibrahim Sangare,Nottingham Forest,1,7,1,1,2,120,5,4,5,2.42
+fotmob:796974,ENG1,Pascal Struijk,Brighton & Hove Albion,1,5,3,2,0,326,6,20,23,4.531
+fotmob:797594,ENG1,Azor Matusiwa,Ipswich Town,1,7,0,3,0,109,6,3,3,2.558
+fotmob:797901,ESP1,Jorge de Frutos,Rayo Vallecano,1,10,20,14,10,138,2,4,10,7.864
+fotmob:798654,ENG1,Ephron Mason-Clark,Coventry City,1,5,2,2,3,23,0,1,2,1.358
+fotmob:799497,ITA1,Samuele Birindelli,Monza,1,7,8,6,2,238,9,3,24,6.219
+fotmob:799914,ESP1,Carlos Protesoni,Deportivo Alavés,1,3,2,0,1,21,1,2,2,0.998
+fotmob:800615,ESP1,Filip Ugrinic,Valencia,1,8,2,4,4,131,1,2,6,3.672
+fotmob:800880,FRA1,Matvey Safonov,Paris Saint-Germain,1,8,0,1,0,146,0,2,6,7.991
+fotmob:800882,ESP1,Andrii Lunin,Real Madrid,1,1,0,0,0,24,0,0,2,1.029
+fotmob:800891,ESP1,Miguel Loureiro,Deportivo A Coruña,1,9,3,1,2,392,8,11,57,8.097
+fotmob:801120,ESP1,Jens Cajuste,Málaga,1,6,2,1,7,62,2,2,5,2.197
+fotmob:801213,ESP1,Tete Morente,Elche,1,7,7,2,5,92,1,2,6,3.12
+fotmob:80295,ESP1,Yuri Berchiche,Athletic Club,1,10,16,12,2,572,11,15,30,9.169
+fotmob:805352,ESP1,Unai Nunez,Espanyol,1,3,0,0,0,6,1,2,1,0.446
+fotmob:805451,ITA1,Alessandro Bastoni,Inter,1,7,1,2,1,457,8,5,22,5.837
+fotmob:806552,ENG1,Cody Gakpo,Liverpool,1,5,16,8,8,129,4,15,2,4.404
+fotmob:806669,GER1,David Raum,RB Leipzig,1,7,3,29,2,607,13,1,19,6.877
+fotmob:806972,ITA1,Oliver Christensen,Fiorentina,1,1,0,0,0,16,0,1,1,0.52
+fotmob:807148,ITA1,Luca Pellegrini,Lazio,1,2,0,0,1,6,0,0,0,0.361
+fotmob:807930,ENG1,Regan Slater,Hull City,1,10,9,10,7,211,8,7,14,9.7
+fotmob:807955,FRA1,Louis Mafouta,Le Mans,1,8,13,6,2,154,3,10,6,6.994
+fotmob:812415,FRA1,Hugo Magnetti,Brest,1,8,6,7,3,331,8,2,15,8.044
+fotmob:812652,GER1,Facundo Medina,Bayer Leverkusen,1,6,4,2,2,401,6,10,18,5.805
+fotmob:812982,ENG1,Sorba Thomas,Hull City,1,7,7,4,5,55,1,1,2,4.998
+fotmob:813055,FRA1,Mousa Al Tamari,Rennes,1,6,11,4,4,93,0,2,0,3.789
+fotmob:814398,ITA1,Nicolo Casale,Bologna,1,10,9,0,0,367,13,32,47,9.052
+fotmob:814663,ESP1,Alejandro Catena,Osasuna,1,8,6,2,0,296,12,11,40,7.885
+fotmob:815006,ENG1,Phil Foden,Manchester City,1,8,9,9,4,164,0,4,2,3.332
+fotmob:815431,ITA1,Davide Frattesi,Lazio,1,10,20,7,9,277,2,9,9,8.872
+fotmob:815465,FRA1,Romain Perraud,Lille,1,7,3,2,1,216,6,3,8,4.542
+fotmob:815566,GER1,Bryan Lasme,Schalke 04,1,1,0,0,0,1,0,0,0,0.106
+fotmob:815912,FRA1,Berke Ozer,Lille,1,7,0,0,0,224,0,4,7,7.036
+fotmob:816325,ENG1,Boubacar Kamara,Aston Villa,1,9,4,3,4,362,11,18,26,8.384
+fotmob:817724,FRA1,Danny Namaso,Auxerre,1,5,6,6,4,103,2,11,5,3.852
+fotmob:817844,ITA1,Pietro Pellegri,Torino,1,4,1,1,0,3,0,0,0,0.817
+fotmob:818893,ITA1,Nicolo Zaniolo,Udinese,1,9,22,22,7,225,3,4,0,7.206
+fotmob:818975,ENG1,Eberechi Eze,Arsenal,1,9,13,6,8,172,3,6,4,5.094
+fotmob:819215,ITA1,Lloyd Kelly,Juventus,1,4,0,0,0,148,2,3,6,2.25
+fotmob:820024,ENG1,Sean Longstaff,Leeds United,1,10,8,8,1,219,2,6,3,6.399
+fotmob:820140,ESP1,Ibrahima Konate,Real Madrid,1,7,1,0,0,383,5,8,29,7.015
+fotmob:821100,ENG1,Jorgen Strand Larsen,Crystal Palace,1,6,9,1,1,65,0,9,4,3.746
+fotmob:821728,ENG1,Jorge Cuenca,Fulham,1,1,0,0,0,43,2,1,3,0.7
+fotmob:822440,ITA1,Michael Folorunsho,Monza,1,2,1,0,0,29,0,0,0,0.467
+fotmob:822589,ITA1,Pontus Almqvist,Parma,1,6,2,2,3,27,2,4,2,1.793
+fotmob:823113,ITA1,Sandro Kulenovic,Torino,1,5,0,1,0,31,0,8,3,1.443
+fotmob:823293,FRA1,Aron Donnum,Toulouse,1,7,3,9,4,164,3,1,2,3.003
+fotmob:823825,ITA1,Randal Kolo Muani,Juventus,1,8,14,9,11,136,0,5,1,6.166
+fotmob:824635,ITA1,Diogo Leite,Lazio,1,8,3,0,3,350,5,18,41,5.179
+fotmob:824655,ITA1,Ricardo Mangas,Monza,1,10,9,13,11,314,8,3,13,9.933
+fotmob:827315,ENG1,Nicolas Dominguez,Nottingham Forest,1,1,0,0,1,11,1,0,0,0.775
+fotmob:828159,GER1,Kim Min-Jae,Bayern München,1,6,0,2,4,404,8,8,19,5.009
+fotmob:831474,ITA1,Marin Pongracic,Fiorentina,1,2,2,0,2,76,1,1,4,1.528
+fotmob:831489,ENG1,Alexis Mac Allister,Liverpool,1,9,21,7,6,450,16,6,14,7.843
+fotmob:833219,ESP1,Juan Foyth,Villarreal,1,4,0,1,0,149,3,1,4,2.006
+fotmob:833638,ITA1,Nikola Krstovic,Atalanta,1,10,37,7,11,211,0,30,9,9.424
+fotmob:836726,GER1,Andras Schafer,Union Berlin,1,9,9,8,6,312,4,17,22,7.535
+fotmob:837089,ESP1,Edu Exposito,Espanyol,1,8,5,11,5,309,10,4,11,6.707
+fotmob:837270,ESP1,Chidera Ejuke,Sevilla,1,9,9,10,17,105,3,0,0,4.001
+fotmob:837341,ITA1,Noa Lang,Napoli,1,9,14,15,16,257,1,6,9,7.344
+fotmob:837847,ITA1,Giorgi Chakvetadze,Udinese,1,5,3,9,4,148,2,1,3,3.279
+fotmob:839204,ENG1,Omar Marmoush,Tottenham Hotspur,1,10,19,6,5,125,1,5,1,5.561
+fotmob:839232,ESP1,Fernando Calero,Málaga,1,4,0,0,0,179,3,4,16,3.343
+fotmob:840241,GER1,Ermedin Demirovic,VfB Stuttgart,1,9,25,4,4,107,4,10,7,6.038
+fotmob:841395,FRA1,Aiyegun Tosin,Lorient,1,5,2,1,0,26,1,3,5,2.048
+fotmob:841672,ITA1,Nico Gonzalez,Juventus,1,4,4,0,2,73,1,2,4,1.931
+fotmob:841705,FRA1,Arnaud Bodart,Le Havre,1,6,0,0,0,193,0,2,8,6.091
+fotmob:843040,ENG1,Pedro Neto,Chelsea,1,10,16,21,15,321,4,4,5,8.946
+fotmob:843099,ITA1,Scott McTominay,Napoli,1,10,44,17,3,436,8,17,9,9.986
+fotmob:844415,ESP1,Eder Militao,Real Madrid,1,2,0,0,0,20,1,0,1,0.233
+fotmob:844425,ENG1,Marc Guehi,Manchester City,1,9,0,4,3,637,9,10,25,8.15
+fotmob:844431,GER1,Yannik Keitel,Augsburg,1,6,4,3,0,304,11,11,24,5.741
+fotmob:844437,FRA1,Amine Gouiri,Marseille,1,8,23,10,2,188,2,5,5,7.747
+fotmob:844477,ESP1,Sergio Gomez,Real Sociedad,1,9,2,8,2,427,9,3,15,6.654
+fotmob:844544,ESP1,Pape Gueye,Villarreal,1,8,16,12,2,375,9,2,13,6.367
+fotmob:845368,ITA1,John Yeboah,Venezia,1,9,20,12,8,203,1,3,1,6.007
+fotmob:845943,FRA1,Cristian Casseres,Toulouse,1,8,7,15,9,635,5,5,16,8.097
+fotmob:845985,ENG1,Victor Torp,Coventry City,1,8,13,12,1,277,3,7,13,6.113
+fotmob:845990,GER1,Ozan Kabak,Hoffenheim,1,5,6,3,1,170,12,19,32,4.245
+fotmob:845994,ITA1,Hans Nicolussi Caviglia,Parma,1,6,6,3,4,153,4,0,8,3.067
+fotmob:845998,ESP1,Antonio Blanco,Deportivo Alavés,1,8,9,8,1,351,7,8,8,7.514
+fotmob:846000,ITA1,Maxence Caqueret,Como,1,7,6,8,4,174,3,0,2,4.266
+fotmob:846005,ENG1,Dominik Szoboszlai,Liverpool,1,9,22,24,4,408,0,5,11,7.227
+fotmob:846033,ESP1,Vinicius Junior,Real Madrid,1,6,12,11,15,170,0,0,0,4.256
+fotmob:846383,ENG1,Callum Hudson-Odoi,Nottingham Forest,1,5,4,2,3,40,0,0,0,1.04
+fotmob:846392,FRA1,Montassar Talbi,Lorient,1,8,6,3,1,406,8,18,43,8.002
+fotmob:846761,ITA1,Zakaria Aboukhlal,Torino,1,6,8,1,3,60,5,6,2,1.91
+fotmob:846966,ESP1,Javi Puado,Espanyol,1,6,4,1,1,41,0,0,0,1.401
+fotmob:847983,ENG1,Lisandro Martinez,Manchester United,1,6,3,2,0,166,3,5,13,3.704
+fotmob:848266,ITA1,Weston McKennie,Juventus,1,10,8,10,3,364,9,7,11,8.989
+fotmob:848289,ESP1,Takefusa Kubo,Real Sociedad,1,7,6,8,9,162,5,1,2,4.213
+fotmob:848667,FRA1,Angel Gomes,Marseille,1,7,1,1,0,52,0,2,1,1.305
+fotmob:850295,ITA1,Alessio Zerbin,Frosinone,1,9,8,8,1,73,3,3,1,3.566
+fotmob:850354,ENG1,Bruno Guimaraes,Arsenal,1,10,11,9,6,457,4,9,12,7.662
+fotmob:851626,GER1,Hiroki Ito,Bayern München,1,5,0,0,0,48,1,3,5,1.136
+fotmob:852049,GER1,Kastriot Imeri,Union Berlin,1,6,4,7,1,88,2,4,4,3.205
+fotmob:852071,ESP1,Cucho Hernandez,Real Betis,1,5,14,5,1,78,1,5,2,3.64
+fotmob:852347,GER1,Dan-Axel Zagadou,VfB Stuttgart,1,2,0,0,0,62,2,8,13,1.008
+fotmob:853108,FRA1,Jean-Philippe Krasso,Paris FC,1,1,2,0,1,9,0,0,0,0.233
+fotmob:856685,ENG1,Frank Onyeka,Coventry City,1,6,1,1,0,91,2,4,7,2.345
+fotmob:857120,FRA1,Ayumu Seko,Le Havre,1,6,6,4,1,272,13,12,27,6.155
+fotmob:857269,ITA1,Bremer,Juventus,1,10,14,3,1,521,15,38,53,9.891
+fotmob:859282,ENG1,Daniel Munoz,Nottingham Forest,1,10,3,12,2,329,13,14,26,9.095
+fotmob:860056,GER1,Moussa Sylla,Schalke 04,1,5,5,2,1,52,2,7,1,2.908
+fotmob:860260,GER1,Derrick Kohn,Union Berlin,1,6,4,9,5,195,8,3,20,5.221
+fotmob:860314,ESP1,Nahuel Tenaglia,Deportivo Alavés,1,9,6,1,1,318,18,13,48,9.18
+fotmob:860592,ITA1,Sebastian Walukiewicz,Sassuolo,1,6,1,0,1,167,3,5,13,4.765
+fotmob:860752,ESP1,Ruben Vargas,Sevilla,1,9,16,8,7,171,1,7,2,5.582
+fotmob:860913,ITA1,Jhon Lucumi,Juventus,1,8,4,4,1,451,9,12,23,7.577
+fotmob:860914,GER1,Luis Diaz,Bayern München,1,5,15,6,7,196,0,1,1,3.842
+fotmob:860920,ENG1,Eddie Nketiah,Crystal Palace,1,7,3,0,1,37,0,2,1,1.836
+fotmob:860975,ENG1,Joe Willock,Newcastle United,1,9,13,7,5,184,3,6,4,5.816
+fotmob:861197,ENG1,Lukas Nmecha,Leeds United,1,9,5,2,4,41,0,4,3,2.409
+fotmob:861445,FRA1,Michael Cuisance,Lens,1,6,2,4,3,127,3,0,1,3.523
+fotmob:861668,GER1,Dejan Ljubicic,Schalke 04,1,7,4,6,1,258,7,4,8,5.561
+fotmob:861805,ENG1,Jaka Bijol,Leeds United,1,2,1,0,0,43,2,3,8,1.04
+fotmob:862616,ITA1,Edon Zhegrova,Juventus,1,5,8,8,11,131,1,0,1,2.589
+fotmob:863098,ENG1,Matheus Cunha,Manchester United,1,9,12,7,5,188,3,5,0,4.457
+fotmob:864157,GER1,Niklas Beste,Freiburg,1,8,12,13,9,202,3,2,14,6.601
+fotmob:866165,ITA1,Lion Lauberbach,Venezia,1,6,5,2,3,43,0,5,1,2.462
+fotmob:866516,ITA1,Teun Koopmeiners,Juventus,1,9,7,17,7,372,6,4,14,8.002
+fotmob:866708,ITA1,Oumar Solet,Udinese,1,7,10,3,11,441,7,8,37,6.887
+fotmob:867080,GER1,Jeff Chabot,VfB Stuttgart,1,6,3,1,3,249,4,12,53,5.009
+fotmob:867225,ITA1,Zeki Celik,Juventus,1,7,2,4,5,210,6,4,13,5.678
+fotmob:867414,ENG1,Sandro Tonali,Tottenham Hotspur,1,8,11,10,5,426,6,4,9,7.98
+fotmob:867789,ITA1,Emanuele Valeri,Parma,1,9,4,29,5,190,8,6,30,8.416
+fotmob:869054,ITA1,Stefano Turati,Sassuolo,1,3,0,0,0,103,0,0,0,2.971
+fotmob:869298,GER1,Nikolas Nartey,VfB Stuttgart,1,6,2,0,2,128,3,5,9,2.409
+fotmob:869326,GER1,Ludovit Reis,Werder Bremen,1,9,11,7,5,423,10,10,19,8.649
+fotmob:872362,ESP1,Marash Kumbulla,Rayo Vallecano,1,1,0,0,0,2,1,0,1,0.064
+fotmob:872396,ESP1,Pathe Ciss,Rayo Vallecano,1,9,6,4,3,507,16,17,45,9.01
+fotmob:873270,ITA1,Tasos Douvikas,Como,1,10,24,3,3,93,0,9,2,9.838
+fotmob:873289,ESP1,Marc Cucurella,Real Madrid,1,9,1,3,0,507,13,7,27,8.278
+fotmob:873559,ENG1,Zian Flemming,Ipswich Town,1,10,10,3,1,58,2,9,5,3.969
+fotmob:873573,ITA1,Sam Beukema,Napoli,1,8,2,3,1,445,5,9,19,5.518
+fotmob:873827,ESP1,Ander Guevara,Deportivo Alavés,1,7,2,1,1,109,1,5,2,3.152
+fotmob:873838,ESP1,Juan Berrocal,Málaga,1,3,0,1,0,31,2,1,7,1.305
+fotmob:873956,ITA1,Juan Miranda,Bologna,1,8,5,11,4,222,5,4,15,5.869
+fotmob:874025,ENG1,Vitalii Mykolenko,Everton,1,10,3,8,3,397,10,15,40,9.806
+fotmob:874319,FRA1,Lucas Buades,Le Mans,1,8,10,1,0,241,12,15,15,6.962
+fotmob:875133,ITA1,Pote,Fiorentina,1,8,14,14,1,136,0,0,1,3.502
+fotmob:875672,ITA1,Hamed Traore,Genoa,1,8,9,8,12,339,6,3,3,6.919
+fotmob:877401,ENG1,Calvin Bassey,Fulham,1,9,4,0,7,592,4,18,43,9.084
+fotmob:877700,GER1,Nathan Tella,Bayer Leverkusen,1,7,19,8,5,79,1,4,5,3.099
+fotmob:878296,GER1,Daiki Hashioka,Borussia Mönchengladbach,1,3,1,0,0,89,5,14,20,2.345
+fotmob:879065,ITA1,Antonino Gallo,Lecce,1,10,3,19,1,308,15,13,29,9.487
+fotmob:881735,ENG1,Anton Stach,Leeds United,1,8,6,6,4,111,1,4,6,3.258
+fotmob:881771,FRA1,Ferran Torres,Paris Saint-Germain,1,8,18,6,1,157,1,4,1,5.752
+fotmob:881773,ESP1,Gonzalo Villar,Elche,1,7,3,11,3,260,3,6,2,5.465
+fotmob:882163,GER1,Junior Adamu,Schalke 04,1,9,10,6,2,72,2,15,5,4.372
+fotmob:883080,ENG1,Morgan Rogers,Chelsea,1,10,24,18,15,378,3,15,8,10.4
+fotmob:883087,GER1,Ridle Baku,RB Leipzig,1,5,9,3,8,190,5,4,5,2.929
+fotmob:883824,ITA1,Willem Geubbels,Lecce,1,8,16,6,1,113,2,12,2,5.9
+fotmob:884919,GER1,Robin Hack,Borussia Mönchengladbach,1,6,11,8,3,104,2,2,2,3.109
+fotmob:885005,GER1,Terem Moffi,Hamburger SV,1,9,3,3,0,51,0,5,3,2.982
+fotmob:886016,ENG1,Kiernan Dewsbury-Hall,Everton,1,10,20,14,8,407,4,3,12,9.721
+fotmob:887703,ENG1,Wilson Isidor,Sunderland,1,7,13,2,2,53,1,14,5,4.744
+fotmob:887704,FRA1,Keito Nakamura,Lyon,1,7,8,16,11,283,1,0,2,5.476
+fotmob:888167,ITA1,Kike Perez,Venezia,1,9,11,15,3,348,4,3,10,6.548
+fotmob:888745,GER1,Nicolas Kuhn,Borussia Mönchengladbach,1,2,2,0,0,10,0,1,0,0.276
+fotmob:888912,ENG1,Mikkel Damsgaard,Brentford,1,9,5,14,6,373,8,2,5,5.773
+fotmob:888921,ITA1,Lewis Ferguson,Bologna,1,9,6,12,6,543,9,9,18,8.861
+fotmob:889229,ESP1,Inigo Vicente,Racing Santander,1,9,8,27,15,532,6,0,5,8.256
+fotmob:889535,ITA1,Yann Bisseck,Inter,1,6,1,4,1,403,8,8,13,5.168
+fotmob:889536,FRA1,Timothy Weah,Marseille,1,8,7,7,2,449,13,5,23,7.991
+fotmob:890263,FRA1,Jordan Teze,Monaco,1,7,3,5,0,390,4,5,7,5.338
+fotmob:891743,ENG1,Mohammed Kudus,Tottenham Hotspur,1,10,19,14,25,333,6,5,2,8.999
+fotmob:892679,GER1,Chris Fuhrich,VfB Stuttgart,1,9,13,29,18,335,1,0,4,6.696
+fotmob:894803,ITA1,Djed Spence,Inter,1,7,3,6,12,300,2,4,10,5.518
+fotmob:895954,ESP1,Alvaro Fidalgo,Real Betis,1,4,0,0,1,63,1,0,0,1.029
+fotmob:896402,ESP1,Copete,Valencia,1,5,3,2,2,211,7,12,32,4.436
+fotmob:899649,ITA1,Valentin Antov,Monza,1,1,0,0,0,7,0,1,0,0.202
+fotmob:900433,FRA1,Khvicha Kvaratskhelia,Paris Saint-Germain,1,1,0,2,2,42,1,0,0,0.658
+fotmob:901495,GER1,Albert Sambi Lokonga,Hamburger SV,1,5,1,2,0,135,5,1,7,2.26
+fotmob:902651,ITA1,Raoul Bellanova,Atalanta,1,7,1,7,11,260,7,4,15,5.869
+fotmob:904021,FRA1,Romain Faivre,Auxerre,1,6,17,11,11,223,4,1,1,6.102
+fotmob:906937,ESP1,Anthony Gordon,Barcelona,1,10,24,14,11,266,3,1,4,6.718
+fotmob:914103,ITA1,Johan Vasquez,Genoa,1,10,13,4,1,575,20,21,65,9.986
+fotmob:914401,ESP1,Oriol Rey,Levante,1,6,4,2,0,193,2,4,4,3.099
+fotmob:914402,ENG1,Jack Clarke,Ipswich Town,1,10,5,7,6,136,1,4,1,3.789
+fotmob:914458,ESP1,Aurelien Tchouameni,Real Madrid,1,8,8,3,1,413,17,7,7,6.813
+fotmob:915102,ENG1,Hidemasa Morita,Hull City,1,3,0,1,0,27,1,0,1,0.658
+fotmob:915111,GER1,Shuto Machino,Borussia Mönchengladbach,1,8,10,11,3,135,6,15,10,6.113
+fotmob:915156,ITA1,Christos Mandas,Lazio,1,10,0,0,1,485,0,1,10,9.997
+fotmob:915264,ESP1,Randy Nteka,Rayo Vallecano,1,7,5,3,0,27,1,7,2,2.154
+fotmob:915797,ENG1,Noah Okafor,Leeds United,1,7,13,7,9,110,2,4,3,4.011
+fotmob:916710,ITA1,Alessandro Zanoli,Udinese,1,3,0,2,0,29,0,0,5,1.093
+fotmob:917802,ENG1,Wesley Fofana,Chelsea,1,4,3,0,1,288,11,11,20,3.682
+fotmob:917808,FRA1,Jeremy Le Douaron,Troyes,1,6,6,0,0,41,0,8,1,2.451
+fotmob:919435,ENG1,Sepp van den Berg,Brentford,1,10,5,1,0,460,11,27,45,9.466
+fotmob:919742,GER1,Senne Lynen,Werder Bremen,1,6,1,1,0,122,7,5,11,3.014
+fotmob:921197,GER1,Lennard Maloney,Mainz 05,1,3,0,0,0,12,1,2,1,0.435
+fotmob:921253,ENG1,Ronald Araujo,Liverpool,1,10,10,3,4,323,10,30,52,8.15
+fotmob:921543,ITA1,Morten Frendrup,Genoa,1,9,1,2,0,224,8,3,18,6.675
+fotmob:921825,ESP1,Jon Moncayola,Osasuna,1,9,3,8,0,300,1,2,18,7.864
+fotmob:921921,ITA1,Kristian Thorstvedt,Sassuolo,1,8,12,17,3,346,1,9,15,6.548
+fotmob:922877,ESP1,Logan Costa,Villarreal,1,6,5,4,0,502,7,10,31,6.007
+fotmob:922892,GER1,Sebastiaan Bornauw,Hamburger SV,1,8,8,3,1,277,7,25,44,7.789
+fotmob:923196,FRA1,Lassine Sinayoko,Paris FC,1,7,20,12,3,151,5,11,3,6.771
+fotmob:923298,ESP1,Pablo Martinez,Málaga,1,7,9,15,6,194,3,0,7,5.306
+fotmob:923312,ENG1,Bryan Mbeumo,Manchester United,1,10,22,16,1,190,2,3,3,7.853
+fotmob:923498,GER1,Moussa Diaby,Bayer Leverkusen,1,7,8,8,7,122,2,0,1,4.362
+fotmob:924300,ESP1,Alemao,Rayo Vallecano,1,7,5,3,1,23,0,1,2,1.486
+fotmob:924431,ITA1,Gianluca Busio,Venezia,1,7,11,9,3,192,2,7,5,5.105
+fotmob:924446,FRA1,Bryan Reynolds,Rennes,1,6,6,4,2,150,5,5,10,4.065
+fotmob:924485,FRA1,Mark McKenzie,Toulouse,1,8,2,0,2,537,12,20,50,7.577
+fotmob:924610,ITA1,Yukinari Sugawara,Cagliari,1,5,1,5,0,131,2,3,6,3.205
+fotmob:926445,GER1,Finn Dahmen,Augsburg,1,9,0,0,0,318,0,1,12,8.957
+fotmob:927646,ESP1,Adria Pedrosa,Rayo Vallecano,1,10,9,5,2,247,9,4,26,7.747
+fotmob:928454,GER1,Josha Vagnoman,VfB Stuttgart,1,2,3,1,0,80,2,0,1,1.136
+fotmob:929838,ESP1,Hugo Duro,Valencia,1,6,6,0,1,18,0,4,0,1.592
+fotmob:930035,GER1,Linton Maina,1. FC Köln,1,9,8,11,5,149,3,1,10,6.431
+fotmob:933576,ENG1,Antoine Semenyo,Manchester City,1,5,10,0,3,60,1,2,3,1.985
+fotmob:933635,ENG1,Ryan Giles,Hull City,1,9,0,4,0,97,6,2,15,4.882
+fotmob:933768,ITA1,Curtis Jones,Inter,1,5,3,3,3,174,0,0,1,2.377
+fotmob:934156,ITA1,Jurgen Ekkelenkamp,Udinese,1,10,18,15,10,304,6,7,3,9.445
+fotmob:935379,ENG1,Dejan Kulusevski,Tottenham Hotspur,1,9,2,2,5,36,0,0,0,1.369
+fotmob:935406,ITA1,Luca Ranieri,Fiorentina,1,4,0,2,0,217,6,8,20,3.704
+fotmob:935550,ITA1,Torbjorn Heggem,Bologna,1,3,0,1,0,31,4,4,4,1.136
+fotmob:935728,ENG1,Ao Tanaka,Leeds United,1,10,12,2,4,419,9,6,8,7.662
+fotmob:935769,ITA1,Armand Lauriente,Sassuolo,1,10,31,9,19,293,1,6,2,8.034
+fotmob:936140,GER1,Sebastian Sebulonsen,1. FC Köln,1,9,7,4,7,313,7,16,23,7.874
+fotmob:936164,ITA1,Michel Adopo,Cagliari,1,10,12,12,4,383,11,13,13,9.201
+fotmob:936603,ITA1,Milutin Osmajic,Genoa,1,10,20,7,1,100,2,13,5,9.339
+fotmob:937368,GER1,Felix Agu,Werder Bremen,1,1,0,0,0,3,0,0,0,0.074
+fotmob:937412,ITA1,Jay Idzes,Sassuolo,1,7,4,4,2,340,12,14,55,7.057
+fotmob:937462,ITA1,Andrea Colpani,Monza,1,3,3,1,3,22,0,0,0,0.828
+fotmob:938247,FRA1,Mohammed Salisu,Monaco,1,1,0,0,2,84,3,4,6,0.69
+fotmob:939061,ESP1,Giorgi Tsitaishvili,Rayo Vallecano,1,10,9,10,4,109,0,1,2,4.722
+fotmob:939427,ESP1,Mujaid Sadick,Rayo Vallecano,1,8,2,0,2,310,2,14,31,5.932
+fotmob:939542,ENG1,Dwight McNeil,Crystal Palace,1,10,8,6,0,114,4,2,7,5.614
+fotmob:939569,ESP1,Jonathan David,Atletico Madrid,1,8,8,7,2,103,2,5,5,4.616
+fotmob:939593,ITA1,Thorir Helgason,Venezia,1,6,2,3,1,75,3,2,3,2.505
+fotmob:940015,GER1,Tom Zimmerschied,Elversberg,1,4,2,4,1,59,5,0,1,2.176
+fotmob:940087,ITA1,Goncalo Ramos,Milan,1,10,21,3,5,183,4,34,6,9.222
+fotmob:940446,ENG1,Brian Brobbey,Sunderland,1,4,6,2,3,38,0,9,3,2.961
+fotmob:940573,ESP1,Eric Garcia,Barcelona,1,8,6,4,2,482,6,6,25,5.752
+fotmob:940608,ESP1,Juan Cruz,Málaga,1,5,1,2,0,42,0,1,5,1.475
+fotmob:940743,ESP1,Dani Vivian,Athletic Club,1,4,1,1,2,264,5,4,27,4.022
+fotmob:940829,ITA1,Carlos Augusto,Inter,1,8,18,12,3,405,13,25,31,6.951
+fotmob:941573,ENG1,Pedro Porro,Tottenham Hotspur,1,8,13,11,0,349,3,0,5,5.975
+fotmob:941656,ITA1,Samuele Ricci,Como,1,10,6,4,4,398,6,2,3,4.924
+fotmob:941953,ITA1,Saul Coco,Torino,1,10,5,3,2,519,17,24,52,9.944
+fotmob:942193,ITA1,Mikael Ellertsson,Genoa,1,10,10,5,4,157,5,6,11,8.692
+fotmob:942358,ESP1,Felix Correia,Sevilla,1,9,14,12,9,219,12,3,5,7.195
+fotmob:942365,ESP1,Troy Parrott,Real Betis,1,9,8,7,3,95,2,8,2,3.767
+fotmob:942368,ENG1,Jeremy Doku,Manchester City,1,10,13,24,37,355,4,1,2,8.776
+fotmob:942372,ESP1,Alex Baena,Atletico Madrid,1,8,16,21,6,330,3,1,3,5.996
+fotmob:942379,GER1,Miguel Gutierrez,Bayer Leverkusen,1,9,8,10,2,544,9,3,19,8.787
+fotmob:942381,ENG1,Jurrien Timber,Arsenal,1,8,5,7,6,237,8,11,13,5.954
+fotmob:942393,FRA1,Ayase Ueda,Lille,1,4,13,4,0,50,0,5,1,3.247
+fotmob:942549,ITA1,Billy Gilmour,Napoli,1,9,7,14,2,592,6,7,5,6.898
+fotmob:944385,FRA1,Isak Jansson,Nice,1,3,1,0,0,14,1,0,0,0.626
+fotmob:947884,GER1,Wouter Burger,Hoffenheim,1,5,6,10,4,231,9,10,15,4.309
+fotmob:947901,GER1,Jonathan Burkardt,Eintracht Frankfurt,1,9,25,9,5,169,0,21,9,7.609
+fotmob:94841,GER1,Sven Ulreich,Bayern München,1,2,0,1,0,81,0,0,2,1.985
+fotmob:949673,GER1,Jeong Woo-Yeong,Union Berlin,1,9,6,3,4,220,2,6,3,6.208
+fotmob:950199,ESP1,Morten Hjulmand,Atletico Madrid,1,6,5,1,1,274,8,5,9,3.831
+fotmob:950474,ENG1,James Garner,Everton,1,10,13,11,3,504,12,2,15,10.082
+fotmob:950485,ENG1,Maxence Lacroix,Chelsea,1,2,1,0,1,73,3,1,12,2.122
+fotmob:950545,ESP1,Oihan Sancet,Athletic Club,1,8,17,11,5,162,3,5,5,5.062
+fotmob:950596,ITA1,Marco Brescianini,Fiorentina,1,9,6,7,4,242,5,6,9,6.94
+fotmob:950822,GER1,Oliver Batista Meier,Paderborn,1,2,3,2,3,23,1,0,0,0.626
+fotmob:950824,GER1,Josip Stanisic,Bayern München,1,9,4,5,6,538,11,7,8,7.057
+fotmob:950829,ENG1,Chris Richards,Crystal Palace,1,10,3,4,0,447,14,31,79,10.124
+fotmob:950830,ENG1,Joshua Zirkzee,Manchester United,1,9,14,8,7,108,2,1,3,3.587
+fotmob:951498,FRA1,Felix Bacher,Lyon,1,7,3,3,0,400,9,5,26,5.784
+fotmob:951712,ITA1,Nicolo Fagioli,Fiorentina,1,7,4,7,5,314,3,0,5,4.765
+fotmob:951714,ITA1,Adrian Bernabe,Parma,1,6,7,10,3,230,1,1,4,4.022
+fotmob:951739,ESP1,Joaquin Munoz,Málaga,1,7,10,5,9,93,1,1,2,3.64
+fotmob:951743,ITA1,Giacomo Raspadori,Atalanta,1,1,0,1,0,8,0,0,0,0.244
+fotmob:951765,ITA1,Armel Bella-Kotchap,Venezia,1,2,1,0,0,54,1,4,8,1.019
+fotmob:951918,GER1,Philipp Sander,Borussia Mönchengladbach,1,8,7,4,1,309,12,22,51,7.97
+fotmob:951921,ENG1,Michael Svoboda,Brighton & Hove Albion,1,3,1,0,0,74,0,2,5,1.093
+fotmob:952095,ENG1,Oscar Mingueza,Crystal Palace,1,6,1,2,2,166,2,1,18,5.073
+fotmob:952322,ENG1,Brenden Aaronson,Leeds United,1,6,3,3,3,42,1,2,2,1.985
+fotmob:952528,ESP1,Adrian de la Fuente,Levante,1,8,17,6,2,512,12,9,40,6.972
+fotmob:953812,FRA1,Sofiane Diop,Nice,1,6,6,8,2,142,2,4,3,3.375
+fotmob:953958,ESP1,Giorgi Kochorashvili,Sevilla,1,6,4,8,1,128,3,5,5,2.865
+fotmob:954190,FRA1,Michal Skoras,Lens,1,5,1,0,2,64,2,1,3,1.581
+fotmob:954621,ESP1,Youssouf Fofana,Sevilla,1,9,19,8,11,260,8,4,3,8.67
+fotmob:955204,ESP1,Vanja Drkusic,Espanyol,1,7,1,1,1,250,8,9,49,5.72
+fotmob:955214,FRA1,Jean-Clair Todibo,Lens,1,8,2,1,0,405,10,12,32,6.707
+fotmob:955376,ITA1,Benoit Badiashile,Napoli,1,4,3,0,1,222,5,9,21,3.322
+fotmob:955406,ENG1,William Saliba,Arsenal,1,2,1,0,0,100,4,2,11,2.006
+fotmob:955411,ENG1,Yann Gboho,Coventry City,1,8,13,5,11,104,1,2,2,4.245
+fotmob:955529,ENG1,Matheus Nunes,Manchester City,1,7,1,6,2,308,5,7,15,5.508
+fotmob:955947,ITA1,Demba Thiam,Monza,1,5,0,0,0,179,0,2,7,4.956
+fotmob:956161,ENG1,Joe Gelhardt,Hull City,1,5,2,1,0,27,0,1,0,0.966
+fotmob:956622,ESP1,Oscar Valentin,Rayo Vallecano,1,6,1,3,1,140,10,2,11,3.237
+fotmob:956659,FRA1,Himad Abdelli,Marseille,1,8,10,10,8,363,7,2,7,7.089
+fotmob:956682,ENG1,Sven Botman,Newcastle United,1,4,3,0,0,101,2,13,13,1.571
+fotmob:956683,ENG1,Ryan Gravenberch,Liverpool,1,1,0,0,1,25,1,3,4,0.998
+fotmob:956913,GER1,Marvin Pieringer,Paderborn,1,7,9,0,0,64,0,11,5,2.451
+fotmob:956921,ESP1,Abdel Abqar,Getafe,1,2,0,0,0,11,1,0,3,0.891
+fotmob:956925,ENG1,Georginio Rutter,Brighton & Hove Albion,1,10,17,4,6,81,1,4,5,4.001
+fotmob:957107,ITA1,Ze Pedro,Cagliari,1,10,5,4,2,388,13,8,44,8.946
+fotmob:957118,ITA1,Nuno Tavares,Lazio,1,7,6,12,2,304,5,7,26,5.529
+fotmob:957203,ITA1,Ederson,Atalanta,1,10,8,4,3,311,5,2,15,6.484
+fotmob:958010,ENG1,Amar Dedic,Newcastle United,1,7,1,4,0,154,2,6,16,4.871
+fotmob:958421,ITA1,Joao Mario,Fiorentina,1,9,10,9,8,278,7,5,11,6.654
+fotmob:958422,ITA1,Elia Caprile,Cagliari,1,10,0,0,0,301,0,4,13,9.944
+fotmob:958464,ITA1,Leonardo Balerdi,Roma,1,8,12,1,4,392,12,26,20,6.856
+fotmob:958640,ITA1,Akor Adams,Venezia,1,10,22,9,2,138,2,11,5,9.519
+fotmob:959407,ENG1,James Hill,AFC Bournemouth,1,10,9,5,0,564,19,46,77,10.124
+fotmob:959594,ESP1,Karim Adeyemi,Barcelona,1,10,16,15,17,214,1,1,1,5.465
+fotmob:959597,ESP1,Luka Sucic,Real Sociedad,1,9,23,10,5,417,3,2,4,7.492
+fotmob:959696,GER1,Joe Scally,Borussia Mönchengladbach,1,9,17,7,9,190,2,18,22,8.543
+fotmob:961306,ENG1,Nathan Collins,Brentford,1,1,0,0,0,13,0,2,5,0.531
+fotmob:961770,FRA1,Billal Brahimi,Le Mans,1,2,2,3,1,49,0,0,0,0.923
+fotmob:961995,ENG1,Bukayo Saka,Arsenal,1,1,0,1,1,35,1,1,0,0.987
+fotmob:962113,GER1,Lukasz Poreba,Elversberg,1,9,7,3,4,413,16,11,19,8.999
+fotmob:963964,ESP1,Harvey Elliott,Valencia,1,3,3,2,0,25,0,0,1,0.616
+fotmob:963965,ENG1,Fabio Carvalho,Brentford,1,5,2,2,0,21,1,0,0,0.509
+fotmob:965764,ENG1,Iliman Ndiaye,Manchester City,1,10,24,12,26,352,1,1,4,7.896
+fotmob:966018,ENG1,Jeremie Frimpong,Liverpool,1,6,2,5,0,59,2,1,5,1.496
+fotmob:966019,GER1,Felix Nmecha,Borussia Dortmund,1,8,24,6,15,357,13,16,12,7.609
+fotmob:966021,ENG1,Taylor Harwood-Bellis,Aston Villa,1,7,4,5,3,383,5,14,20,6.336
+fotmob:966026,ENG1,Ian Maatsen,Aston Villa,1,9,10,9,5,371,7,4,17,9.095
+fotmob:966027,ENG1,Conor Gallagher,Tottenham Hotspur,1,7,6,1,1,171,2,6,2,3.205
+fotmob:967622,ESP1,Antony,Real Betis,1,6,9,6,6,158,4,2,5,3.523
+fotmob:969711,ESP1,Justin de Haas,Valencia,1,3,0,0,0,70,2,2,12,2.059
+fotmob:969856,GER1,Olivier Deman,Werder Bremen,1,7,7,7,7,302,4,8,20,5.72
+fotmob:969870,GER1,Adam Hlozek,Hoffenheim,1,9,25,9,9,126,2,13,5,5.508
+fotmob:970243,ENG1,Mats Wieffer,Brighton & Hove Albion,1,4,4,1,0,126,3,5,7,2.207
+fotmob:970563,ENG1,Quinten Timber,Crystal Palace,1,6,3,3,3,90,1,0,3,2.929
+fotmob:970565,ITA1,Kenneth Taylor,Lazio,1,7,6,8,2,332,3,1,5,5.656
+fotmob:970566,ESP1,Riki Rodriguez,Deportivo A Coruña,1,8,1,0,1,50,1,3,0,1.868
+fotmob:970578,ESP1,Andrei Ratiu,Rayo Vallecano,1,8,8,12,19,331,8,6,22,7.62
+fotmob:971790,ESP1,Lucien Agoume,Sevilla,1,9,1,6,6,410,12,10,13,8.299
+fotmob:972120,FRA1,Boulaye Dia,Rennes,1,8,15,11,2,158,6,3,5,5.518
+fotmob:972200,GER1,Maarten Vandevoordt,RB Leipzig,1,7,0,0,0,235,0,2,5,6.877
+fotmob:974618,ENG1,Jan Paul van Hecke,Tottenham Hotspur,1,9,11,9,1,801,11,57,38,8.575
+fotmob:974753,ESP1,Julian Alvarez,Atletico Madrid,1,8,25,21,12,246,0,0,3,6.474
+fotmob:975242,ITA1,Simon Sohm,Venezia,1,9,2,3,2,324,5,7,18,7.068
+fotmob:977618,ESP1,Victor Garcia,Levante,1,9,2,5,2,82,0,1,1,3.438
+fotmob:978680,GER1,Han-Noah Massengo,Augsburg,1,6,5,4,1,220,10,1,2,4.521
+fotmob:979752,ENG1,Bafode Diakite,AFC Bournemouth,1,7,0,0,0,37,0,0,5,1.093
+fotmob:980381,ENG1,Leif Davis,Ipswich Town,1,10,6,8,2,300,10,10,32,9.201
+fotmob:980422,ESP1,Sergio Camello,Rayo Vallecano,1,9,18,12,11,216,2,3,1,7.248
+fotmob:982284,ENG1,Ellis Simms,Coventry City,1,1,0,0,0,3,0,0,1,0.329
+fotmob:982394,ENG1,Hayden Hackney,Everton,1,9,5,5,1,207,2,1,2,4.383
+fotmob:982617,ITA1,Kieron Bowie,Sassuolo,1,9,8,5,5,74,0,3,4,4.096
+fotmob:982677,FRA1,Folarin Balogun,Monaco,1,8,17,3,0,90,1,3,0,4.86
+fotmob:982692,GER1,Karl Hein,Werder Bremen,1,9,0,1,0,321,0,4,2,8.936
+fotmob:982734,ESP1,Pablo Ramon,Racing Santander,1,7,6,6,6,343,9,14,38,5.954
+fotmob:988160,FRA1,Osame Sahraoui,Lille,1,2,0,2,2,23,0,0,0,0.244
+fotmob:988178,ESP1,Diego Villares,Deportivo A Coruña,1,7,5,2,1,120,8,1,6,3.64
+fotmob:988805,ENG1,Pep Chavarria,Chelsea,1,8,3,6,0,363,4,3,9,6.686
+fotmob:992025,ITA1,Aleksa Terzic,Frosinone,1,6,6,3,2,83,8,2,9,2.377
+fotmob:992052,ITA1,Thierry Correia,Venezia,1,2,0,2,0,14,0,0,0,0.435
+fotmob:992060,GER1,Tom Krauss,1. FC Köln,1,9,2,3,0,392,28,6,27,7.121
+fotmob:992082,FRA1,Alexandre Phliponeau,Troyes,1,1,0,0,0,6,0,0,0,0.106
+fotmob:994403,ITA1,Cyril Ngonge,Monza,1,3,1,0,4,24,0,2,0,1.072
+fotmob:999159,ESP1,Aihen Munoz,Real Sociedad,1,5,2,2,0,141,6,4,12,3.322
+fotmob:999171,ESP1,Alvaro Valles,Real Betis,1,9,0,0,0,249,0,3,10,9.084
+fotmob:999690,FRA1,Ilan Kebbal,Paris FC,1,8,14,14,8,294,2,1,2,5.614

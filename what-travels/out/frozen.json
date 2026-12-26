@@ -1,7 +1,7 @@
 {
  "file": "forecasts_2026.csv",
- "sha256": "2d4a3a5823c89e093186114bbc3824565fd20617cd2a2a2711dc59cf0db45de6",
+ "sha256": "653dc60fd4d377dc21fe112836d47f366a9e5d7fd2b0de6b765d58d727b70d62",
  "rows": 2413,
- "moved": 644,
+ "moved": 646,
  "uses_matches_until": "the end of 2025-26"
 }

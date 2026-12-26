@@ -9,180 +9,180 @@
    "level": 1,
    "alpha": 5,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0195,
-   "gain_over_same": 0.1843
+   "gain_over_pulled": 0.0173,
+   "gain_over_same": 0.1895
   },
   {
    "level": 1,
    "alpha": 5,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.0184,
-   "gain_over_same": 0.1866
+   "gain_over_pulled": 0.0166,
+   "gain_over_same": 0.1919
   },
   {
    "level": 1,
    "alpha": 20,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0197,
-   "gain_over_same": 0.1854
+   "gain_over_pulled": 0.0176,
+   "gain_over_same": 0.1906
   },
   {
    "level": 1,
    "alpha": 20,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.0187,
-   "gain_over_same": 0.1879
+   "gain_over_pulled": 0.0169,
+   "gain_over_same": 0.1932
   },
   {
    "level": 1,
    "alpha": 60,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0201,
-   "gain_over_same": 0.1879
+   "gain_over_pulled": 0.018,
+   "gain_over_same": 0.193
   },
   {
    "level": 1,
    "alpha": 60,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.0192,
-   "gain_over_same": 0.19
+   "gain_over_pulled": 0.0175,
+   "gain_over_same": 0.1952
   },
   {
    "level": 1,
    "alpha": 150,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0205,
-   "gain_over_same": 0.1907
+   "gain_over_pulled": 0.0186,
+   "gain_over_same": 0.1957
   },
   {
    "level": 1,
    "alpha": 150,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.0192,
-   "gain_over_same": 0.1886
+   "gain_over_pulled": 0.0177,
+   "gain_over_same": 0.1937
   },
   {
    "level": 2,
    "alpha": 5,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0365,
-   "gain_over_same": 0.1991
+   "gain_over_pulled": 0.0368,
+   "gain_over_same": 0.2062
   },
   {
    "level": 2,
    "alpha": 5,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.031,
-   "gain_over_same": 0.1975
+   "gain_over_pulled": 0.0316,
+   "gain_over_same": 0.2048
   },
   {
    "level": 2,
    "alpha": 20,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0358,
-   "gain_over_same": 0.1995
+   "gain_over_pulled": 0.0363,
+   "gain_over_same": 0.2067
   },
   {
    "level": 2,
    "alpha": 20,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.0305,
-   "gain_over_same": 0.1982
+   "gain_over_pulled": 0.0314,
+   "gain_over_same": 0.2056
   },
   {
    "level": 2,
    "alpha": 60,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0343,
-   "gain_over_same": 0.2003
+   "gain_over_pulled": 0.0353,
+   "gain_over_same": 0.2078
   },
   {
    "level": 2,
    "alpha": 60,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.0301,
-   "gain_over_same": 0.1994
+   "gain_over_pulled": 0.0313,
+   "gain_over_same": 0.2069
   },
   {
    "level": 2,
    "alpha": 150,
    "stay_weight": 1.0,
-   "gain_over_pulled": 0.0329,
-   "gain_over_same": 0.2014
+   "gain_over_pulled": 0.0342,
+   "gain_over_same": 0.209
   },
   {
    "level": 2,
    "alpha": 150,
    "stay_weight": 0.4,
-   "gain_over_pulled": 0.031,
-   "gain_over_same": 0.1987
+   "gain_over_pulled": 0.0321,
+   "gain_over_same": 0.2058
   }
  ],
  "learned_from": {
   "pairs": 2920,
-  "moved": 914,
+  "moved": 937,
   "new_league": 451
  },
  "movers": {
-  "n": 914,
+  "n": 937,
   "error": {
    "shots": {
-    "same": 0.1899,
+    "same": 0.1937,
     "average": 0.2244,
-    "pulled": 0.1552,
-    "model": 0.1485
+    "pulled": 0.1542,
+    "model": 0.1475
    },
    "key_passes": {
-    "same": 0.2842,
-    "average": 0.2865,
-    "pulled": 0.2255,
-    "model": 0.2184
+    "same": 0.2818,
+    "average": 0.2883,
+    "pulled": 0.2245,
+    "model": 0.2169
    },
    "dribbles": {
-    "same": 0.4374,
-    "average": 0.4787,
-    "pulled": 0.3322,
-    "model": 0.3314
+    "same": 0.4356,
+    "average": 0.4745,
+    "pulled": 0.3296,
+    "model": 0.3294
    },
    "passes": {
-    "same": 0.06,
-    "average": 0.0738,
-    "pulled": 0.0535,
-    "model": 0.043
+    "same": 0.0604,
+    "average": 0.0739,
+    "pulled": 0.0532,
+    "model": 0.0427
    },
    "interceptions": {
-    "same": 0.3153,
-    "average": 0.3189,
-    "pulled": 0.2601,
-    "model": 0.2649
+    "same": 0.3157,
+    "average": 0.3161,
+    "pulled": 0.2582,
+    "model": 0.2616
    },
    "aerials_won": {
-    "same": 0.2376,
-    "average": 0.4343,
-    "pulled": 0.1973,
-    "model": 0.1976
+    "same": 0.2349,
+    "average": 0.43,
+    "pulled": 0.1944,
+    "model": 0.1966
    },
    "clearances": {
-    "same": 0.2802,
-    "average": 0.397,
-    "pulled": 0.2554,
-    "model": 0.255
+    "same": 0.282,
+    "average": 0.395,
+    "pulled": 0.2548,
+    "model": 0.2532
    }
   },
   "gain_over_pulled": [
-   0.0365,
-   0.0233,
-   0.0502
+   0.0368,
+   0.0227,
+   0.0504
   ],
   "gain_over_same": [
-   0.1991,
-   0.1692,
-   0.2252
+   0.2062,
+   0.1769,
+   0.2333
   ],
   "gain_over_average": [
-   0.3389,
-   0.3151,
-   0.3624
+   0.3419,
+   0.3144,
+   0.367
   ]
  },
  "new_league": {
@@ -191,60 +191,60 @@
    "shots": {
     "same": 0.2186,
     "average": 0.2215,
-    "pulled": 0.1646,
-    "model": 0.1505
+    "pulled": 0.1637,
+    "model": 0.1517
    },
    "key_passes": {
     "same": 0.3023,
     "average": 0.3305,
-    "pulled": 0.2515,
-    "model": 0.2401
+    "pulled": 0.2492,
+    "model": 0.2356
    },
    "dribbles": {
     "same": 0.4694,
     "average": 0.5772,
-    "pulled": 0.4149,
-    "model": 0.421
+    "pulled": 0.4158,
+    "model": 0.4211
    },
    "passes": {
     "same": 0.0686,
     "average": 0.0862,
     "pulled": 0.0641,
-    "model": 0.0463
+    "model": 0.0459
    },
    "interceptions": {
     "same": 0.3148,
     "average": 0.3264,
-    "pulled": 0.2696,
-    "model": 0.2786
+    "pulled": 0.2701,
+    "model": 0.2782
    },
    "aerials_won": {
     "same": 0.2546,
     "average": 0.4851,
-    "pulled": 0.2179,
-    "model": 0.2166
+    "pulled": 0.2173,
+    "model": 0.2198
    },
    "clearances": {
     "same": 0.284,
     "average": 0.3707,
-    "pulled": 0.2672,
-    "model": 0.2629
+    "pulled": 0.2665,
+    "model": 0.2611
    }
   },
   "gain_over_pulled": [
-   0.0548,
-   0.027,
-   0.0776
+   0.0539,
+   0.0276,
+   0.0769
   ],
   "gain_over_same": [
-   0.1835,
-   0.1345,
-   0.2326
+   0.1847,
+   0.1305,
+   0.2319
   ],
   "gain_over_average": [
-   0.3312,
-   0.2879,
-   0.3664
+   0.3328,
+   0.2891,
+   0.3658
   ]
  }
 }

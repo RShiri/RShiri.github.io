@@ -1,0 +1,336 @@
+{
+ "after": "2026-10-14",
+ "moves_into_five_leagues": 422,
+ "scored": 267,
+ "too_few_minutes": 155,
+ "median_matches": 6.1,
+ "movers": {
+  "n": 267,
+  "error": {
+   "shots": {
+    "same": 0.4162,
+    "average": 0.4206,
+    "pulled": 0.3418,
+    "model": 0.3393
+   },
+   "key_passes": {
+    "same": 0.4484,
+    "average": 0.4588,
+    "pulled": 0.3866,
+    "model": 0.3931
+   },
+   "dribbles": {
+    "same": 0.6533,
+    "average": 0.8467,
+    "pulled": 0.6328,
+    "model": 0.6501
+   },
+   "passes": {
+    "same": 0.0809,
+    "average": 0.1066,
+    "pulled": 0.0732,
+    "model": 0.0604
+   },
+   "interceptions": {
+    "same": 0.4881,
+    "average": 0.5186,
+    "pulled": 0.4175,
+    "model": 0.4253
+   },
+   "aerials_won": {
+    "same": 0.3087,
+    "average": 0.4035,
+    "pulled": 0.2812,
+    "model": 0.2881
+   },
+   "clearances": {
+    "same": 0.2783,
+    "average": 0.3127,
+    "pulled": 0.2616,
+    "model": 0.2762
+   }
+  },
+  "coverage": {
+   "shots": 0.828,
+   "key_passes": 0.816,
+   "dribbles": 0.876,
+   "passes": 0.787,
+   "interceptions": 0.861,
+   "aerials_won": 0.873,
+   "clearances": 0.873
+  },
+  "coverage_all": 0.845,
+  "gain_over_pulled": [
+   0.0056,
+   -0.0157,
+   0.0282
+  ],
+  "gain_over_same": [
+   0.1098,
+   0.0555,
+   0.1631
+  ],
+  "gain_over_average": [
+   0.2263,
+   0.1791,
+   0.2667
+  ]
+ },
+ "new_league": {
+  "n": 173,
+  "error": {
+   "shots": {
+    "same": 0.4171,
+    "average": 0.4275,
+    "pulled": 0.3407,
+    "model": 0.3358
+   },
+   "key_passes": {
+    "same": 0.4245,
+    "average": 0.3392,
+    "pulled": 0.3324,
+    "model": 0.3178
+   },
+   "dribbles": {
+    "same": 0.7274,
+    "average": 1.0073,
+    "pulled": 0.7629,
+    "model": 0.7811
+   },
+   "passes": {
+    "same": 0.0832,
+    "average": 0.1124,
+    "pulled": 0.0792,
+    "model": 0.0561
+   },
+   "interceptions": {
+    "same": 0.4028,
+    "average": 0.3857,
+    "pulled": 0.3243,
+    "model": 0.3311
+   },
+   "aerials_won": {
+    "same": 0.3487,
+    "average": 0.3941,
+    "pulled": 0.3118,
+    "model": 0.3167
+   },
+   "clearances": {
+    "same": 0.2831,
+    "average": 0.2942,
+    "pulled": 0.2695,
+    "model": 0.3082
+   }
+  },
+  "coverage": {
+   "shots": 0.838,
+   "key_passes": 0.815,
+   "dribbles": 0.861,
+   "passes": 0.803,
+   "interceptions": 0.873,
+   "aerials_won": 0.844,
+   "clearances": 0.844
+  },
+  "coverage_all": 0.84,
+  "gain_over_pulled": [
+   0.0209,
+   -0.016,
+   0.0576
+  ],
+  "gain_over_same": [
+   0.1257,
+   0.0586,
+   0.1842
+  ],
+  "gain_over_average": [
+   0.1849,
+   0.1049,
+   0.2423
+  ]
+ },
+ "same_league": {
+  "n": 114,
+  "error": {
+   "shots": {
+    "same": 0.3772,
+    "average": 0.377,
+    "pulled": 0.3113,
+    "model": 0.3109
+   },
+   "key_passes": {
+    "same": 0.5178,
+    "average": 0.59,
+    "pulled": 0.4717,
+    "model": 0.4942
+   },
+   "dribbles": {
+    "same": 0.4845,
+    "average": 0.5114,
+    "pulled": 0.3725,
+    "model": 0.3859
+   },
+   "passes": {
+    "same": 0.0717,
+    "average": 0.1034,
+    "pulled": 0.0658,
+    "model": 0.059
+   },
+   "interceptions": {
+    "same": 0.5797,
+    "average": 0.6774,
+    "pulled": 0.5189,
+    "model": 0.5228
+   },
+   "aerials_won": {
+    "same": 0.2564,
+    "average": 0.421,
+    "pulled": 0.2517,
+    "model": 0.2524
+   },
+   "clearances": {
+    "same": 0.2791,
+    "average": 0.3159,
+    "pulled": 0.2582,
+    "model": 0.255
+   }
+  },
+  "coverage": {
+   "shots": 0.825,
+   "key_passes": 0.825,
+   "dribbles": 0.912,
+   "passes": 0.798,
+   "interceptions": 0.851,
+   "aerials_won": 0.904,
+   "clearances": 0.886
+  },
+  "coverage_all": 0.857,
+  "gain_over_pulled": [
+   0.0033,
+   -0.0163,
+   0.0232
+  ],
+  "gain_over_same": [
+   0.1146,
+   0.0423,
+   0.1854
+  ],
+  "gain_over_average": [
+   0.262,
+   0.2,
+   0.3186
+  ]
+ },
+ "stayed": {
+  "n": 703,
+  "error": {
+   "shots": {
+    "same": 0.3747,
+    "average": 0.5725,
+    "pulled": 0.3762,
+    "model": 0.3681
+   },
+   "key_passes": {
+    "same": 0.6017,
+    "average": 0.7455,
+    "pulled": 0.5678,
+    "model": 0.5596
+   },
+   "dribbles": {
+    "same": 0.6316,
+    "average": 0.8566,
+    "pulled": 0.5908,
+    "model": 0.5844
+   },
+   "passes": {
+    "same": 0.0527,
+    "average": 0.1335,
+    "pulled": 0.0552,
+    "model": 0.0513
+   },
+   "interceptions": {
+    "same": 0.4891,
+    "average": 0.5369,
+    "pulled": 0.452,
+    "model": 0.4512
+   },
+   "aerials_won": {
+    "same": 0.2688,
+    "average": 0.5366,
+    "pulled": 0.2591,
+    "model": 0.2572
+   },
+   "clearances": {
+    "same": 0.2991,
+    "average": 0.3825,
+    "pulled": 0.2817,
+    "model": 0.2838
+   }
+  },
+  "coverage": {
+   "shots": 0.815,
+   "key_passes": 0.802,
+   "dribbles": 0.888,
+   "passes": 0.814,
+   "interceptions": 0.855,
+   "aerials_won": 0.886,
+   "clearances": 0.892
+  },
+  "coverage_all": 0.85,
+  "gain_over_pulled": [
+   0.0169,
+   0.0101,
+   0.025
+  ],
+  "gain_over_same": [
+   0.0515,
+   0.0289,
+   0.0709
+  ],
+  "gain_over_average": [
+   0.354,
+   0.3225,
+   0.3835
+  ]
+ },
+ "ranges": {
+  "made": 1869,
+  "held": 1579
+ },
+ "by_metric_over_pulled": {
+  "shots": [
+   0.0074,
+   -0.031,
+   0.0509
+  ],
+  "key_passes": [
+   -0.017,
+   -0.0532,
+   0.0293
+  ],
+  "dribbles": [
+   -0.0273,
+   -0.0587,
+   0.0109
+  ],
+  "passes": [
+   0.1746,
+   0.0785,
+   0.2662
+  ],
+  "interceptions": [
+   -0.0187,
+   -0.0511,
+   0.0118
+  ],
+  "aerials_won": [
+   -0.0244,
+   -0.0664,
+   0.0076
+  ],
+  "clearances": [
+   -0.0557,
+   -0.116,
+   -0.0054
+  ]
+ }
+}

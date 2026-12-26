@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="rs-page rs-data" data-rs-styles="c a d">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What travels with a player? · Ram Shiri</title>
+<meta name="description" content="Which of a player's numbers survive a transfer. Forecasts for the moves of summer 2026 were fixed first and then checked against 267 of them, next to simple baselines, with a range for every number." />
+<meta name="author" content="Ram Shiri" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/brand/brand.css" />
+<script src="../assets/brand/brand.js"></script>
+<link rel="stylesheet" href="page.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main class="wrap" id="main">
+
+<header class="top">
+  <h1>What travels with a player?</h1>
+  <p class="lead">Strength in the air mostly moves with the player: about 75 to 80% of his lead over others is still there at the next club. Passing belongs more to the team. A player who changes clubs keeps about 60% of his lead, and one who stays keeps about 90%.</p>
+  <p>So I built a forecast of what a player will do at a new club, fixed it, and then checked it on 267 transfers of summer 2026.</p>
+</header>
+
+<section aria-labelledby="h-try" class="first">
+  <h2 id="h-try">Pick a move</h2>
+  <div class="tabs" role="group" aria-label="Kind of move">
+    <button type="button" id="tab-real" aria-pressed="true">It happened</button>
+    <button type="button" id="tab-any" aria-pressed="false">What if</button>
+  </div>
+  <div id="pick-real">
+    <div class="quick" id="quick"></div>
+    <label class="lab" for="real">All 267 moves, most minutes first</label>
+    <select id="real"></select>
+  </div>
+  <div id="pick-any" hidden>
+    <div class="two">
+      <div><label class="lab" for="who">Player, 2025-26</label>
+        <input id="who" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a name" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" />
+        <ul id="found" role="listbox" aria-label="Players" hidden></ul></div>
+      <div><label class="lab" for="where">New club, 2026-27</label><select id="where"></select></div>
+    </div>
+  </div>
+  <article class="card" id="card" aria-live="polite"><p>Loading the moves…</p></article>
+</section>
+
+<section aria-labelledby="h-kept">
+  <h2 id="h-kept">How much of a player's edge is left</h2>
+  <p>Take a player who does more of something than others in his position and league. This is the share of that lead he still has the next season.</p>
+  <div class="tabs" role="group" aria-label="Which seasons">
+    <button type="button" id="s-learned" aria-pressed="true">Up to 2025-26</button>
+    <button type="button" id="s-repeat" aria-pressed="false">Repeat, autumn 2026</button>
+  </div>
+  <p class="key"><span class="k stay"></span>stayed at his club <span class="k move"></span>changed club</p>
+  <div id="kept"></div>
+  <p class="note" id="kept-note"></p>
+</section>
+
+<section aria-labelledby="h-score">
+  <h2 id="h-score">Did the forecast work?</h2>
+  <p>Partly. It beats repeating last season's numbers. Against a simple rule it wins only on passing.</p>
+  <ul class="results">
+    <li><b>11% less error</b> than "he repeats last season". <span>90% interval: 6% to 16%.</span></li>
+    <li><b>No clear gain overall</b> on a simple rule: pull his numbers towards average and adjust for age. <span>1% less error, interval -2% to 3%.</span></li>
+    <li><b>17% less error on passing</b> than that same simple rule. Here the new club matters. <span>Interval 8% to 27%.</span></li>
+    <li><b>1,579 of 1,869 ranges held.</b> They were meant to hold 80% of the time and held 84%, so they are a little too wide. <span>267 moves, 7 numbers each.</span></li>
+  </ul>
+  <details class="fold"><summary>Error for each number</summary><div class="scroll" tabindex="0" role="region" aria-label="Error for each number"><table id="errors"></table></div>
+  <p class="note">Squared error of a player's multiple of his position's average, weighted by minutes played. Lower is better.</p></details>
+  <h3>What I would do next</h3>
+  <p>Use the new club only for passing, and the simple rule for the rest. I saw this after the test, so it needs a new season to be tested on. I have not changed the forecasts.</p>
+</section>
+
+<section aria-labelledby="h-same">
+  <h2 id="h-same">Same name, same number?</h2>
+  <p>The forecasts come from FotMob's totals, which I have until 14 October 2026. The later matches come from WhoScored's events. Before scoring anything, the code compares the two on 1,834 players over the same weeks.</p>
+  <p>Shots agree for 99.8% of them. Tackles do not: one source counts 45% more under the same name. Tackles, xG and xA are therefore left out.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Agreement between the two sources"><table id="agree"></table></div>
+  <p class="note">Ratio: WhoScored's total divided by FotMob's. Identical: the share of players with exactly the same value.</p>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How it was built</h2>
+  <ol class="steps">
+    <li><b>Tables in SQL.</b> 20,075 player seasons from 12 leagues become pairs: the season before and the season after.</li>
+    <li><b>League difficulty from the players who moved.</b> 451 season pairs across two leagues teach the model what a number is worth elsewhere.</li>
+    <li><b>Settings chosen on earlier moves only.</b> 937 moves up to 2025-26, tested on clubs the model had not seen.</li>
+    <li><b>Forecasts fixed in a file.</b> The file's fingerprint is stored, and scoring stops if the file changes.</li>
+    <li><b>Scored on later matches.</b> 15 October to 21 December 2026, in five leagues.</li>
+  </ol>
+  <p class="links"><a href="https://github.com/RShiri/rshiri.github.io/tree/main/what-travels">Code, tests and README</a> <a href="../scout-finder/">Scout Finder</a> <a href="../data-platform/">Football data warehouse</a></p>
+</section>
+
+<section aria-labelledby="h-limits">
+  <h2 id="h-limits">Limits</h2>
+  <ul class="limits">
+    <li>422 players moved into these leagues. 155 of them played too little afterwards to be scored, so this says nothing about whether a player will play.</li>
+    <li>The scored players had about 6 full matches each after the cut. Luck is a large part of such a short run.</li>
+    <li>The forecasts were computed in December 2026 from data up to the end of 2025-26. I had looked at the first weeks of this season while building; the matches scored here start after them.</li>
+    <li>It was scored twice. My season file had rounded club ids, so Newcastle and Manchester United looked like one club. I fixed that and ran everything again with the same steps. The first run gave 10%, 0% and 14% where the page now says 11%, 1% and 17%.</li>
+    <li>Loans count as moves. Injuries, a new coach and a new role are not in the data.</li>
+    <li>Israel has one full season in the data, so there is no past move to learn from and no forecast is given.</li>
+  </ul>
+</section>
+
+</main>
+<script src="forecast.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
