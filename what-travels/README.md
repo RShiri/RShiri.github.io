@@ -14,7 +14,7 @@ Page: https://rshiri.github.io/what-travels/
 |---|---|---|---|---|
 | Passes | 88% | 60% | 94% | 65% |
 | Chances created | 77% | 56% | 71% | 54% |
-| Shots | 70% | 60% | 91% | 58% |
+| Shots | 71% | 60% | 91% | 58% |
 | Dribbles | 64% | 54% | 71% | 66% |
 | Interceptions | 54% | 45% | 68% | 66% |
 | Clearances | 77% | 72% | 76% | 61% |
