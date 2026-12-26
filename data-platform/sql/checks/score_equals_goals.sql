@@ -2,7 +2,7 @@
 -- kind: reconcile
 -- severity: warn
 -- known: 5
--- finding: Four Champions League ties that went to extra time keep the score after 90 minutes: Inter 4-3 Barcelona is stored as 3-3. The fifth, Hapoel Petah Tikva 0-3 Maccabi Netanya, has a result and no events at all, so it is flagged as awarded.
+-- finding: Four Champions League ties that went to extra time keep the score after 90 minutes: Inter 4-3 Barcelona is stored as 3-3. The fifth, Hapoel Petah Tikva 0-3 Maccabi Netanya, has a result but no line-up and no events. It looks like an awarded win, so it is flagged as one.
 SELECT m.match_id, m.competition, m.season, h.team_name AS home, a.team_name AS away,
        m.home_goals || '-' || m.away_goals AS stored,
        count(g.goal_id) FILTER (WHERE g.side = 'home') || '-' || count(g.goal_id) FILTER (WHERE g.side = 'away') AS counted,

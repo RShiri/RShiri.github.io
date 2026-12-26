@@ -30,7 +30,7 @@ SELECT
   coalesce((r.record->>'aet')::BOOLEAN, false)                    AS extra_time,
   f.home_pens, f.away_pens,
   f.match_id IS NOT NULL                                          AS has_file,
-  -- a result with a file and no shot by either side was not decided on the pitch
+  -- a result with a file and no shot by either side: most likely decided off the pitch
   f.match_id IS NOT NULL AND e.shots IS NULL                      AS awarded,
   coalesce(e.shots, 0) > 0                                        AS has_events,
   f.last_minute,

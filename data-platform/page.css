@@ -47,7 +47,7 @@ p { margin: 0 0 14px; max-width: 70ch; text-wrap: pretty; }
 .node[aria-pressed="true"] { background: var(--rs-accent); color: var(--rs-accent-ink); }
 .node[aria-pressed="true"] b { color: inherit; }
 .node.up, .node.down { background: var(--rs-accent-soft); border-color: var(--rs-line-strong); }
-.flow.picked .node:not(.up, .down, [aria-pressed="true"]) { opacity: .55; }
+.flow.picked .node:not(.up, .down, [aria-pressed="true"]) { opacity: .72; }
 .flow-info { margin-top: 14px; padding: 14px 16px; min-height: 104px; border: 1px solid var(--rs-line); }
 .flow-info p { margin: 0 0 4px; }
 .flow-info b { color: var(--rs-ink); }
