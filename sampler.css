@@ -1,7 +1,46 @@
-/* Home-page sampler: one small, real piece of each project in the hero, with a link to the project.
-   Loaded after both looks (C and A); uses only the variables they share. */
+/* What is the same in all three looks: the phone menu, the hero sampler, "What I bring", "How the data flows",
+   the builds filter and the chart helpers. Loaded after styles.css or style-a.css and before style-d.css;
+   uses only the variables the looks share, so a new look needs nothing here. */
+
+/* ---- nav: links and the design switch fold into a menu when they no longer fit ---- */
+.nav-menu { display: flex; align-items: center; gap: inherit; flex: 1; min-width: 0; }
+.nav-toggle { display: none; align-items: center; gap: 9px; height: 40px; padding: 0 13px; border: 1px solid var(--line-strong); background: transparent;
+  color: var(--ink); font: 600 13px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.nav-toggle:hover { border-color: var(--c); }
+.nav-toggle-bars { position: relative; width: 16px; height: 10px; }
+.nav-toggle-bars::before, .nav-toggle-bars::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--c); transition: transform .2s var(--ease); }
+.nav-toggle-bars::before { top: 0; }
+.nav-toggle-bars::after { bottom: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(4px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-4px) rotate(-45deg); }
+@media (max-width: 1200px) {
+  .nav-inner .nav-toggle { display: inline-flex; order: 2; }
+  .nav-inner .nav-cv { order: 1; margin-left: auto !important; }
+  .nav-menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0;
+    max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px 28px 24px; background: var(--bg); border-bottom: 1px solid var(--line-strong); }
+  .nav-menu.open { display: flex; }
+  .nav-menu .nav-links { display: flex; flex-direction: column; gap: 0; margin: 0; }
+  .nav-menu .nav-links a { padding: 17px 0; font-size: 16px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .nav-menu .nav-links a.active { color: var(--c); background: none; transform: none; border-bottom-color: var(--line); }
+  .nav-menu .style-switch { align-self: flex-start; height: 44px; margin: 20px 0 0; padding: 0 16px; }
+}
+@media (max-width: 680px) { .nav-menu { padding-left: 16px; padding-right: 16px; } }
+
+/* ---- hero sampler: one small, real piece of each project, with a link to it ---- */
 .sampler { padding: 0 0 6px; display: flex; flex-direction: column; min-height: 540px; }
-.smp-tabs { display: flex; gap: 6px; padding: 14px 18px 12px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--line); }
+.smp-strip { position: relative; border-bottom: 1px solid var(--line); }
+.smp-tabs { display: flex; gap: 6px; padding: 14px 18px 12px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.smp-tabs::-webkit-scrollbar { display: none; }
+/* tabs fade out at an edge only while there are more of them behind it (data-more is set by main.js) */
+.smp-strip[data-more="end"] .smp-tabs { -webkit-mask-image: linear-gradient(to left, transparent 14px, #000 64px); mask-image: linear-gradient(to left, transparent 14px, #000 64px); }
+.smp-strip[data-more="start"] .smp-tabs { -webkit-mask-image: linear-gradient(to right, transparent 14px, #000 64px); mask-image: linear-gradient(to right, transparent 14px, #000 64px); }
+.smp-strip[data-more="start end"] .smp-tabs { -webkit-mask-image: linear-gradient(to right, transparent 14px, #000 64px, #000 calc(100% - 64px), transparent calc(100% - 14px)); mask-image: linear-gradient(to right, transparent 14px, #000 64px, #000 calc(100% - 64px), transparent calc(100% - 14px)); }
+.smp-nudge { display: none; position: absolute; top: 14px; width: 28px; height: 30px; padding: 0; place-items: center; color: var(--c); background: transparent; border: 0; cursor: pointer; }
+.smp-nudge:hover { color: var(--ink); }
+.smp-nudge--prev { left: 4px; }
+.smp-nudge--next { right: 6px; }
+@media (hover: hover) { .smp-strip[data-more~="start"] .smp-nudge--prev, .smp-strip[data-more~="end"] .smp-nudge--next { display: grid; } }
 .smp-tab { flex: none; font: 600 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
   background: transparent; border: 1px solid var(--line); padding: 8px 11px; cursor: pointer; transition: color .15s, border-color .15s, background-color .15s; }
 .smp-tab:hover { color: var(--ink); border-color: var(--line-strong); }
@@ -56,3 +95,101 @@
 }
 @media (prefers-reduced-motion: reduce) { .smp-shot img { transition: none; } }
 .style-switch[hidden] { display: none !important; }
+
+/* ---- featured work: every card says what it is, at every width ---- */
+.grid { grid-auto-rows: 292px; }
+.proj:not(.proj--xl):not(.proj--wide) .pd { display: block; font-size: 14.5px; line-height: 1.45; }
+@media (max-width: 680px) {
+  .grid { grid-auto-rows: auto; }
+  .proj, .proj--xl, .proj--wide { grid-row: auto; }
+  .proj { height: 300px; }
+  .proj--xl { height: 480px; }
+  .proj--wide { height: 360px; }
+}
+
+/* ---- what I bring: a heading that stays, beside a ruled list of needs with their proof ---- */
+.needs { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.9fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.needs-head { position: sticky; top: 104px; }
+.needs-head h2 { font-size: clamp(34px, 3.7vw, 54px); }
+.needs-head h2::before { content: "// "; color: var(--c); }
+html:is([data-style="a"], [data-style="d"]) .needs-head h2 { font-size: clamp(42px, 4.6vw, 70px); }
+html:is([data-style="a"], [data-style="d"]) .needs-head h2::before { content: ""; display: block; width: 54px; height: 8px; margin-bottom: 16px; background: var(--c); transform: skewX(-18deg); }
+.needs-head p { margin: 20px 0 0; font-size: 17px; line-height: 1.6; max-width: 44ch; }
+.needs-head p + p { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.needs-list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.needs-list li { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 8px 28px; padding: 24px 0; border-top: 1px solid var(--line); }
+.needs-list li:first-child { border-top-color: var(--c); }
+.needs-n { margin: 0; }
+.needs-n[hidden] { display: none; }
+.needs-n b { display: block; font: 700 34px/1 var(--font); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.needs-n b small { font-size: .55em; font-weight: 600; color: var(--muted); }
+html:is([data-style="a"], [data-style="d"]) .needs-n b { font: italic 800 46px/.9 var(--font); }
+.needs-n > span { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.needs-list h3 { font-size: 20px; line-height: 1.1; }
+html:is([data-style="a"], [data-style="d"]) .needs-list h3 { font-size: 27px; line-height: .95; }
+.needs-list div p { margin: 9px 0 0; max-width: 62ch; }
+.needs-list .needs-go { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; }
+.needs-go a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; font-weight: 600; font-size: 15px; color: var(--c); border-bottom: 1px solid transparent; }
+.needs-go a:hover { border-bottom-color: currentColor; }
+.needs-go .ic { width: 14px; height: 14px; }
+@media (max-width: 1000px) {
+  .needs { grid-template-columns: minmax(0, 1fr); }
+  .needs-head { position: static; }
+  .needs-head p { max-width: 60ch; }
+}
+@media (max-width: 680px) {
+  .needs-list li { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px 0; }
+}
+
+/* ---- how the data flows: five stages across, one rail down on narrow screens ---- */
+.flow { --gap: 30px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.flow-stage { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.flow-stage h3 { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; line-height: 1.08; }
+html:is([data-style="a"], [data-style="d"]) .flow-stage h3 { font-size: 22px; line-height: .95; }
+.flow-stage h3 span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--c); color: var(--c); font: 700 15px/1 var(--font); }
+.flow-stage--check h3 span { background: var(--c); color: var(--accent-ink); }
+/* the arrow into a stage sits in the gap before it */
+.flow-stage + .flow-stage::before { content: ""; position: absolute; left: calc(-1 * var(--gap) + 5px); top: 21px; width: calc(var(--gap) - 12px); height: 2px; background: var(--line-strong); }
+.flow-stage + .flow-stage::after { content: ""; position: absolute; left: -14px; top: 18px; width: 6px; height: 6px; border: solid var(--line-strong); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.flow-stage a { display: block; padding: 13px 14px 14px; border: 1px solid var(--line); background: var(--panel); transition: border-color .2s, background-color .2s; }
+.flow-stage a:hover { border-color: var(--c); background: var(--accent-soft); }
+.flow-stage--check a { border-left: 2px solid var(--c); }
+.flow-stage a b { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.25; color: var(--ink); }
+.flow-stage a span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.flow-live { margin: 22px 0 0; padding-left: 14px; border-left: 2px solid var(--c); font-size: 15px; }
+.flow-live b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.flow-live a { color: var(--c); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) {
+  .flow { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .flow-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); padding: 0 0 28px 48px; }
+  .flow-stage h3 { grid-column: 1 / -1; position: relative; min-height: 32px; font-size: 18px; }
+  .flow-stage h3 span { position: absolute; left: -48px; top: 1px; }
+  /* one rail through the numbers, ending in an arrow above the next one */
+  .flow-stage:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 38px; bottom: 8px; width: 2px; height: auto; background: var(--line-strong); }
+  .flow-stage:last-child::before { display: none; }
+  .flow-stage + .flow-stage::after { display: none; }
+  .flow-stage:not(:last-child)::after { content: ""; display: block; position: absolute; left: 11px; top: auto; bottom: 8px; width: 6px; height: 6px; border: solid var(--line-strong); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .flow-stage:last-child { padding-bottom: 0; }
+}
+
+/* ---- builds filter ---- */
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px; }
+.filter .toggle-chip { min-height: 38px; }
+.filter .toggle-chip[aria-pressed="false"] { opacity: 1; text-decoration: none; color: var(--muted); }
+.filter .toggle-chip[aria-pressed="true"] { border-color: var(--c); color: var(--c); background: var(--accent-soft); }
+.filter-count { margin-left: 6px; font-size: 14px; color: var(--muted); }
+#buildList li[hidden] { display: none; }
+#buildList li.first-shown { border-top: 0; }
+
+/* ---- chart helpers: step through the dots with two buttons, and the same data as a list ---- */
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line-strong); background: transparent; color: var(--c); cursor: pointer; }
+.stepper button:hover { border-color: var(--c); }
+.stepper span { min-width: 5.5em; text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart-list { padding: 0 22px 18px; }
+.chart-list-scroll { max-height: 340px; overflow: auto; margin-top: 8px; }
+.chart-list table { width: 100%; max-width: 620px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.chart-list th { position: sticky; top: 0; background: var(--panel); text-align: right; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line-strong); }
+.chart-list td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.chart-list :is(th, td):first-child { text-align: left; padding-left: 0; }
+.chart-list td:first-child { color: var(--ink); }

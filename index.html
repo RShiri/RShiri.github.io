@@ -3,34 +3,57 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ram Shiri - Football Data &amp; Recruitment Analysis</title>
-<meta name="description" content="Ram Shiri - Data Engineering student at Ben-Gurion University building football recruitment tools on his own data and models: a 12-league player-scouting engine, an xG model and live analytics for seven competitions. Open to football data science, recruitment analysis and data engineering roles." />
+<title>Ram Shiri | Football Data &amp; Recruitment Analysis</title>
+<meta name="description" content="Ram Shiri, a Data Engineering student at Ben-Gurion University, builds football recruitment tools on his own data and models: a 12-league player-scouting engine, an xG model and live analytics for seven competitions. Open to football data science, recruitment analysis and data engineering roles." />
 <meta name="author" content="Ram Shiri" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Ram Shiri - Football Data &amp; Recruitment Analysis" />
+<meta property="og:site_name" content="Ram Shiri" />
+<meta property="og:title" content="Ram Shiri | Football Data &amp; Recruitment Analysis" />
 <meta property="og:description" content="Football recruitment analysis on my own data and models: Scout Finder, RSoccer and an xG model." />
 <meta property="og:url" content="https://rshiri.github.io/" />
-<meta property="og:image" content="https://rshiri.github.io/assets/img/og.png" />
+<meta property="og:image" content="https://rshiri.github.io/assets/img/og-card.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ram Shiri: football recruitment, on my own data and models. A shot map of Lamine Yamal's 2025/26 season." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#050b14" />
-<link rel="stylesheet" href="assets/brand/brand.css" />
-<script src="assets/i18n-he.js"></script>
-<script src="assets/brand/brand.js"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://rshiri.github.io/" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://rshiri.github.io/",
+  "name": "Ram Shiri | Football Data & Recruitment Analysis",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Ram Shiri",
+    "url": "https://rshiri.github.io/",
+    "image": "https://rshiri.github.io/assets/img/ram.jpg",
+    "description": "Third-year Data Engineering student who builds football recruitment tools on data he collects and models he trains.",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Ben-Gurion University of the Negev" },
+    "knowsAbout": ["Football analytics", "Player recruitment analysis", "Expected goals", "Data engineering", "Machine learning", "SQL", "Python"],
+    "sameAs": ["https://github.com/rshiri", "https://www.linkedin.com/in/ram-shiri-1a1056304/"]
+  }
+}
+</script>
 <script>document.documentElement.setAttribute("data-theme","dark");</script>
-<link rel="stylesheet" id="styleC" href="styles.css?v=27" />
-<link rel="stylesheet" id="styleA" href="style-a.css?v=6" />
-<link rel="stylesheet" href="sampler.css?v=2" />
-<link rel="stylesheet" id="styleD" href="style-d.css?v=2" />
-<script>/* three looks: C (HUD, default), A (Matchday), D (Daylight: A's layout + style-d.css); the switch in the nav turns them */
+<link rel="preload" href="assets/fonts/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" id="styleC" href="styles.css?v=28" />
+<script>/* three looks: C (HUD, default), A (Matchday), D (Daylight: A's layout + style-d.css); the switch in the nav turns them.
+   Only the sheets of the chosen look are downloaded; main.js fetches the others when somebody presses the switch. */
 (function(){var q=/[?&]style=([acd])\b/.exec(location.search),v=q?q[1]:"c";try{if(q)localStorage.setItem("site-style",v);else v=localStorage.getItem("site-style")||"c"}catch(e){}
 if(!/^[acd]$/.test(v))v="c";
-document.getElementById("styleA").disabled=v==="c";document.getElementById("styleC").disabled=v!=="c";document.getElementById("styleD").disabled=v!=="d";
-document.documentElement.setAttribute("data-style",v);})();</script>
+var S=window.SITE_STYLES={A:"style-a.css?v=7",D:"style-d.css?v=3",write:function(k){document.write('<link rel="stylesheet" id="style'+k+'" href="'+S[k]+'">')}};
+document.documentElement.setAttribute("data-style",v);
+if(v!=="c"){document.getElementById("styleC").disabled=true;S.write("A");document.querySelector('meta[name="theme-color"]').content=v==="d"?"#11140f":"#0c0d10"}})();</script>
+<link rel="stylesheet" id="styleShared" href="sampler.css?v=3" data-rs-fonts />
+<script>if(document.documentElement.getAttribute("data-style")==="d")SITE_STYLES.write("D");</script>
+<script src="assets/brand/brand.js" defer></script>
+<script src="main.js?v=27" defer></script>
+<noscript><style>.nav-toggle{display:none!important}.nav-menu{display:block!important;position:static!important;overflow-x:auto;padding:0!important;border:0!important}.nav-menu .nav-links{display:flex!important;flex-direction:row!important;gap:18px!important}.nav-menu .nav-links a{white-space:nowrap;border:0!important}.nav-menu .style-switch{display:none}.js-only{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +63,8 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 16 16"><path fill="currentColor" d="M13.6 1H2.4C1.6 1 1 1.6 1 2.4v11.2c0 .8.6 1.4 1.4 1.4h11.2c.8 0 1.4-.6 1.4-1.4V2.4c0-.8-.6-1.4-1.4-1.4ZM5.2 13H3.1V6.2h2.1V13ZM4.1 5.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM13 13h-2.1V9.7c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.8V13H6.4V6.2h2v.9h.1c.3-.5 1-1.1 2-1.1 2.1 0 2.5 1.4 2.5 3.2V13Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-replay" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -51,16 +76,20 @@ document.documentElement.setAttribute("data-style",v);})();</script>
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#top">RAM<i>/</i>SHIRI</a>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#reports">Reports</a>
-      <a href="#analytics">Live analysis</a>
-      <a href="#builds">All builds</a>
-      <a href="#about">About</a>
-    </nav>
-    <button class="style-switch lang-switch" id="langSwitch" type="button" lang="he">עברית</button>
-    <button class="style-switch" id="styleSwitch" type="button" aria-label="Switch design"><span class="hide-sm">Style </span><b>C</b><span aria-hidden="true">/</span><b>A</b><span aria-hidden="true">/</span><b>D</b></button>
-    <a class="btn btn--solid btn--sm" href="assets/Ram_Shiri_CV.pdf" download><span class="hide-sm">Download&nbsp;</span>CV</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu"><span class="nav-toggle-bars" aria-hidden="true"></span>Menu</button>
+    <div class="nav-menu" id="navMenu">
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#reports">Reports</a>
+        <a href="#analytics">Live analysis</a>
+        <a href="#flow">Data flow</a>
+        <a href="#builds">All builds</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="style-switch lang-switch" id="langSwitch" type="button" lang="he" hidden>עברית</button>
+      <button class="style-switch" id="styleSwitch" type="button" aria-label="Switch design"><span>Style </span><b>C</b><span aria-hidden="true">/</span><b>A</b><span aria-hidden="true">/</span><b>D</b></button>
+    </div>
+    <a class="btn btn--solid btn--sm nav-cv" href="assets/Ram_Shiri_CV.pdf" download><span class="hide-sm">Download&nbsp;</span>CV</a>
   </div>
 </header>
 
@@ -70,11 +99,11 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   <div class="hero-copy">
     <p class="sys"><span class="blink" aria-hidden="true"></span>Online · open to football data, recruitment and data engineering roles</p>
     <h1 data-he-html="ניתוח גיוס שחקנים,<br /><span class=&quot;hl&quot;>על הדאטה</span><br />והמודלים שלי.">Football recruitment,<br /><span class="hl">on my own</span><br />data and models.</h1>
-    <p class="lead">I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model tested on a season it never saw, and live analytics for seven competitions. Data and football are what I build even when nobody asks.</p>
+    <p class="lead">I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model checked against the goals of a new season, and live analytics for seven competitions. Data and football are what I build even when nobody asks.</p>
     <div class="readouts">
-      <div><b>3,880</b><span>Players scouted</span></div>
-      <div><b>4,000+</b><span>Matches analysed</span></div>
-      <div><b>77,627</b><span>Shots modelled</span></div>
+      <div><b data-fact="players_scouted">3,880</b><span>Players scouted</span></div>
+      <div><b data-fact="matches_analysed">4,000+</b><span>Matches analysed</span></div>
+      <div><b data-fact="xg_training_shots">77,627</b><span>Shots modelled</span></div>
     </div>
     <div class="actions">
       <a class="btn btn--solid" href="#work">View work</a>
@@ -82,6 +111,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
     </div>
   </div>
   <div class="panel hero-panel sampler" id="sampler">
+    <div class="smp-strip" id="smpStrip">
     <div class="smp-tabs" role="tablist" aria-label="A sample from each project">
       <button class="smp-tab" type="button" role="tab" id="smpt-sf" aria-controls="smp-sf" aria-selected="true" tabindex="0">Scout Finder</button>
       <button class="smp-tab" type="button" role="tab" id="smpt-report" aria-controls="smp-report" aria-selected="false" tabindex="-1">Report</button>
@@ -92,11 +122,25 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       <button class="smp-tab" type="button" role="tab" id="smpt-amb" aria-controls="smp-amb" aria-selected="false" tabindex="-1">AMB</button>
       <button class="smp-tab" type="button" role="tab" id="smpt-nba" aria-controls="smp-nba" aria-selected="false" tabindex="-1">NBA</button>
     </div>
+      <button class="smp-nudge smp-nudge--prev" type="button" tabindex="-1" aria-hidden="true" data-dir="-1"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button class="smp-nudge smp-nudge--next" type="button" tabindex="-1" aria-hidden="true" data-dir="1"><svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
     <div class="smp-pane" role="tabpanel" id="smp-sf" aria-labelledby="smpt-sf">
       <div class="ph smp-ph"><span>Scout Finder · Lamine Yamal · winger · 2025/26</span><a class="btn btn--sm btn--line smp-open" href="scout-finder/" target="_blank" rel="noopener">Open Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></a></div>
       <div class="smp-body">
-        <div class="smp-who" id="smpSfWho"><!-- filled by JS --></div>
-        <div class="smp-bars" id="smpSfBars"><!-- filled by JS from assets/data/sf_compare.json --></div>
+        <div class="smp-who"><b>Lamine Yamal</b><span>Barcelona, 18 · <em>#2 of 411</em> wingers</span></div>
+        <div class="smp-bars" id="smpSfBars"><!-- his row in assets/data/sf_compare.json; tests/test_site_facts.py keeps the two equal -->
+          <div class="smp-bar"><span title="xG">xG</span><i style="--w:100%"></i><b>100</b></div>
+          <div class="smp-bar"><span title="xA (expected assists)">xA (expected assists)</span><i style="--w:100%"></i><b>100</b></div>
+          <div class="smp-bar"><span title="Shots">Shots</span><i style="--w:100%"></i><b>100</b></div>
+          <div class="smp-bar"><span title="Chances created">Chances created</span><i style="--w:99%"></i><b>99</b></div>
+          <div class="smp-bar"><span title="Big chances created">Big chances created</span><i style="--w:100%"></i><b>100</b></div>
+          <div class="smp-bar"><span title="Successful dribbles">Successful dribbles</span><i style="--w:100%"></i><b>100</b></div>
+          <div class="smp-bar"><span title="Dribble success %">Dribble success %</span><i style="--w:88%"></i><b>88</b></div>
+          <div class="smp-bar"><span title="Accurate crosses">Accurate crosses</span><i style="--w:75%"></i><b>75</b></div>
+          <div class="smp-bar"><span title="Touches in the box">Touches in the box</span><i style="--w:100%"></i><b>100</b></div>
+          <div class="smp-bar low"><span title="Dispossessed (fewer is better)">Dispossessed (fewer is better)</span><i style="--w:31%"></i><b>31</b></div>
+        </div>
       </div>
       <p class="smp-note">Percentile against every winger in 12 leagues, adjusted for league strength. Search any of 3,880 players, find who plays like him somewhere cheaper, and check how a move might go.</p>
     </div>
@@ -115,7 +159,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
     </div>
     <div class="smp-pane" role="tabpanel" id="smp-xg" aria-labelledby="smpt-xg" hidden>
       <div class="ph smp-ph"><span>xG model · Lamine Yamal · 2025/26</span><span class="smp-ph-r"><span class="viz-stats" id="shotStats"></span><a class="btn btn--sm btn--line smp-open" href="xg-model/" target="_blank" rel="noopener">Open the xG model<svg class="ic"><use href="#i-arrow"/></svg></a></span></div>
-    <div class="pitch-wrap"><svg id="shotmap" viewBox="0 0 680 345" role="img" aria-label="Lamine Yamal shot map">
+    <div class="pitch-wrap"><svg id="shotmap" viewBox="0 0 680 345" role="img" aria-label="Shot map: Lamine Yamal, 2025/26. The numbers are above the map.">
           <defs>
             <linearGradient id="goalDot" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#5b7cff"/>
@@ -141,7 +185,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
           <span><i class="lg-blocked"></i> Blocked</span>
           <span class="lg-size"><i></i><i></i><i></i> size = xG</span>
           <span class="lg-path"><i></i> shot path → goal</span>
-        </div><div class="chart-tip" id="shotTip">Tap or hover a shot. Dot size is xG from my model; highlighted dots are goals.</div></div>
+        </div><div class="chart-tip" id="shotTip">Tap or hover a shot. Dot size is xG from my model; highlighted dots are goals.</div><div class="stepper" id="shotStep"></div></div>
     </div>
     <div class="smp-pane" role="tabpanel" id="smp-rsoccer" aria-labelledby="smpt-rsoccer" hidden>
       <div class="ph smp-ph"><span>RSoccer · seven competitions, one site</span><a class="btn btn--sm btn--line smp-open" href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener">Open RSoccer<svg class="ic"><use href="#i-arrow"/></svg></a></div>
@@ -171,24 +215,71 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   </div>
 </section>
 
+<section id="needs" class="sect wrap needs">
+  <div class="needs-head">
+    <h2>What I bring to a football data team</h2>
+    <p>I'm not offering you my model. I'm offering myself: a data engineering student who loves football and can take a question from raw events to an answer a coach can use.</p>
+    <p>Six things such a team needs, and where you can already see me doing them.</p>
+  </div>
+  <ol class="needs-list">
+    <li>
+      <p class="needs-n"><b data-fact="matches_analysed">4,000+</b><span>matches, two sources</span></p>
+      <div><h3>Pipelines from source to site</h3>
+        <p>RSoccer collects seven competitions, merges two sources into one record per match, flags what is missing and publishes on a schedule. The same matches sit in a SQL warehouse<span hidden data-when="warehouse_matches,warehouse_tests"> of <span data-fact="warehouse_matches"></span> matches with <span data-fact="warehouse_tests"></span> data tests</span>.</p>
+        <p class="needs-go"><a href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener">RSoccer<svg class="ic"><use href="#i-arrow"/></svg></a><a href="data-platform/" target="_blank" rel="noopener">Data warehouse<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
+    </li>
+    <li>
+      <p class="needs-n"><b data-fact="players_scouted">3,880</b><span>players in 12 leagues</span></p>
+      <div><h3>Scoring and ranking players</h3>
+        <p>Every player ranked against his position, with leagues made comparable by a strength factor fitted on <span data-fact="league_movers">765</span> players who changed leagues.</p>
+        <p class="needs-go"><a href="scout-finder/" target="_blank" rel="noopener">Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
+    </li>
+    <li>
+      <p class="needs-n" data-unless="similarity_hit_learned"><b data-fact="similarity_hit_current" data-fmt="pct">32%</b><span>found again a year later, 2% by chance</span></p>
+      <p class="needs-n" hidden data-when="similarity_hit_learned"><b data-fact="similarity_hit_learned" data-fmt="pct"></b><span>found again a year later<span hidden data-when="similarity_hit_baseline">, <span data-fact="similarity_hit_baseline" data-fmt="pct"></span> before</span></span></p>
+      <div><h3>Similarity search that is tested</h3>
+        <p>"Who plays like him, somewhere cheaper?" only counts if the search recognises a player. So I search with one season and check whether the same player comes back from the other one.</p>
+        <p class="needs-go"><a href="scout-finder/" target="_blank" rel="noopener">Find a look-alike<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
+    </li>
+    <li>
+      <p class="needs-n"><b><span data-fact="holdout_xg">1,618</span><small> v </small><span data-fact="holdout_goals">1,590</span></b><span>goals predicted, goals scored</span></p>
+      <div><h3>Models checked on what really happened</h3>
+        <p>The xG model against <span data-fact="holdout_shots">14,955</span> shots of the new season. The transfer model against <span data-fact="transfers_backtested">1,469</span> real moves, with the honest result: a small gain over minutes played alone.</p>
+        <p class="needs-go"><a href="xg-model/" target="_blank" rel="noopener">xG model<svg class="ic"><use href="#i-arrow"/></svg></a><a href="scout-finder/backtest.html" target="_blank" rel="noopener">Transfer back-test<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
+    </li>
+    <li>
+      <p class="needs-n"><b><span data-fact="amb_readable">97%</span><small> v </small><span data-fact="amb_baseline">39%</span></b><span>readable signs, mine v a plain agent</span></p>
+      <div><h3>AI agents with checks</h3>
+        <p>AMB designs LEGO models. The language model proposes, my own geometry code decides what holds, and failures go back for repair up to three times.</p>
+        <p class="needs-go"><a href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener">AMB demo<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
+    </li>
+    <li>
+      <p class="needs-n"><b>12 of 18</b><span>goals conceded just after losing it</span></p>
+      <div><h3>Explaining it to football people</h3>
+        <p>A full report on Barcelona in football terms: how they play, where they get hurt, how to play against them and who they should sign.</p>
+        <p class="needs-go"><a href="reports/barcelona/" target="_blank" rel="noopener">Read the report<svg class="ic"><use href="#i-arrow"/></svg></a></p></div>
+    </li>
+  </ol>
+</section>
+
 <section id="work" class="sect wrap">
   <div class="sh"><h2>Featured work</h2><a class="more" href="#builds">All builds<svg class="ic"><use href="#i-arrow"/></svg></a></div>
   <div class="grid">
     <a class="proj proj--xl" href="scout-finder/" target="_blank" rel="noopener">
-      <img src="assets/img/scout-finder.png?v=2" alt="" loading="lazy" />
+      <img src="assets/img/card/scout-finder.webp" srcset="assets/img/card/scout-finder-720.webp 720w, assets/img/card/scout-finder.webp 1280w" sizes="(max-width: 1000px) 100vw, 800px" width="1280" height="800" alt="Screen: a winger's percentile bars and radar." loading="lazy" decoding="async" />
       <span class="meta"><span class="tag">Recruitment</span><span class="pt">Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">Pick a player and see where he ranks in his position across 12 leagues, who plays like him somewhere cheaper, and a scouting note written only from the numbers. Back-tested against 1,469 real transfers, and its squad-fit score against 182 moves into La Liga and Premier League clubs.</span><span class="stack">Python · Pandas · FotMob data</span></span>
     </a>
     <a class="proj" href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener">
-      <img src="assets/img/rsoccer.png?v=3" alt="" loading="lazy" />
+      <img src="assets/img/card/rsoccer.webp" width="800" height="500" alt="Screen: latest results with xG across seven competitions." loading="lazy" decoding="async" />
       <span class="meta"><span class="tag">7 competitions</span><span class="pt">RSoccer<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">Europe's big five leagues, the Champions League and the Israeli Premier League in one site.</span><span class="stack">Python · xG model · Scheduled pipeline</span></span>
     </a>
     <a class="proj" href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener">
-      <img src="assets/img/amb.png?v=2" alt="" loading="lazy" />
+      <img src="assets/img/card/amb.webp" width="800" height="500" alt="Screen: describe a LEGO model, and the agent builds it." loading="lazy" decoding="async" />
       <span class="meta"><span class="tag">AI agent</span><span class="pt">AMB<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">An AI agent that designs LEGO models, checked by my own geometry engine. Live demo with real recorded builds.</span><span class="stack">Python · Claude API · NumPy</span></span>
     </a>
     <a class="proj proj--wide" href="xg-model/" target="_blank" rel="noopener">
-      <img src="assets/img/xg-model.png?v=2" alt="" loading="lazy" />
-      <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
+      <img src="assets/img/card/xg-model.webp" srcset="assets/img/card/xg-model-720.webp 720w, assets/img/card/xg-model.webp 1280w" sizes="100vw" width="1280" height="800" alt="Screen: what makes this shot worth 0.36 of a goal?" loading="lazy" decoding="async" />
+      <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked against real goals on 14,955 shots from the new season.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
     </a>
   </div>
 </section>
@@ -211,17 +302,17 @@ document.documentElement.setAttribute("data-style",v);})();</script>
     <div class="viz">
       <div class="viz-head">
         <div>
-          <h3>Lamine Yamal - take-on map · 2025/26</h3>
-          <p class="viz-sub">388 take-ons attempted (all competitions). Won = beat his marker (arrow shows where he carried it); failed = tackled or dispossessed. Hover a dot for details; use the buttons to remove a category.</p>
+          <h3>Lamine Yamal · take-on map · 2025/26</h3>
+          <p class="viz-sub"><span data-fact="takeons">388</span> take-ons attempted (all competitions). Won = beat his marker (arrow shows where he carried it); failed = tackled or dispossessed. Hover a dot for details; use the buttons to remove a category.</p>
         </div>
         <div class="viz-stats" id="takeonStats"><!-- filled by JS --></div>
       </div>
-      <div class="toggles" id="takeonToggles">
-        <button class="toggle-chip won" data-cat="won" aria-pressed="true"><i></i> Won</button>
-        <button class="toggle-chip failed" data-cat="failed" aria-pressed="true"><i></i> Failed</button>
+      <div class="toggles" id="takeonToggles" role="group" aria-label="Show or hide take-ons">
+        <button type="button" class="toggle-chip won" data-cat="won" aria-pressed="true"><i></i> Won</button>
+        <button type="button" class="toggle-chip failed" data-cat="failed" aria-pressed="true"><i></i> Failed</button>
       </div>
       <div class="pitch-wrap">
-        <svg id="takeonmap" viewBox="0 0 700 440" role="img" aria-label="Lamine Yamal take-on map">
+        <svg id="takeonmap" viewBox="0 0 700 440" role="img" aria-label="Take-on map: Lamine Yamal, 2025/26. 179 won, 209 failed, a 46% success rate. The list below the map has them by opponent.">
           <defs>
             <marker id="tkArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
               <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
@@ -250,7 +341,9 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       </div>
       <div class="viz-foot">
         <div class="chart-tip">Attacking → · each dot is one take-on. Toggle Won / Failed above to remove a category.</div>
+        <div class="stepper" id="takeonStep"></div>
       </div>
+      <details class="notes chart-list" id="takeonList" hidden><summary>The same take-ons as a list, by opponent</summary><div class="chart-list-scroll" tabindex="0" role="region" aria-label="Take-ons by opponent"></div></details>
     </div>
 
     <!-- Match centre (native) -->
@@ -258,12 +351,12 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       <div class="viz-head">
         <div>
           <h3>Argentina Match Centre · WC2026</h3>
-          <p class="viz-sub" data-he-html="כל משחקי ארגנטינה במונדיאל, בנויים ישר לתוך העמוד מה־Pipeline שלי: סטטיסטיקות ראש בראש, הבעיטות של שתי הקבוצות וכל שער משוחזר מסירה אחר מסירה. <b>בחרו משחק</b> למטה, ואז לחצו <b>הפעלה</b> על שער כדי לראות אותו נבנה מחדש.">Every Argentina game at the World Cup, built straight into this page from my event pipeline - head-to-head stats, both teams' shots, and every goal replayed pass-by-pass. <b>Pick a match</b> below, then press <b>Play</b> on a goal to watch it rebuild.</p>
+          <p class="viz-sub" data-he-html="כל משחקי ארגנטינה במונדיאל, בנויים ישר לתוך העמוד מה־Pipeline שלי: סטטיסטיקות ראש בראש, הבעיטות של שתי הקבוצות וכל שער משוחזר מסירה אחר מסירה. <b>בחרו משחק</b> למטה, ואז לחצו <b>הפעלה</b> על שער כדי לראות אותו נבנה מחדש.">Every Argentina game at the World Cup, built straight into this page from my event pipeline: head-to-head stats, both teams' shots, and every goal replayed pass-by-pass. <b>Pick a match</b> below, then press <b>Play</b> on a goal to watch it rebuild.</p>
         </div>
         <a class="btn btn--sm btn--line" id="mcFullLink" href="https://rshiri.github.io/XWORLDCUPTWIT/wc2026_dashboard/match.html?id=2026_06_17_Argentina_vs_Algeria" target="_blank" rel="noopener">Full WC2026 match centre<svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
 
-      <div class="toggles mc-matchtabs" id="mcMatchTabs" role="tablist" aria-label="Choose an Argentina match"><!-- filled by JS --></div>
+      <div class="toggles mc-matchtabs" id="mcMatchTabs" role="group" aria-label="Choose an Argentina match"><!-- filled by JS --></div>
 
       <div class="mc-score" id="mcScore"><!-- filled by JS --></div>
       <div class="mc-stats" id="mcStats"><!-- filled by JS --></div>
@@ -271,7 +364,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
 
       <h4 class="mc-subhead">Shot map <span>· dot size = xG · hover for details</span></h4>
       <div class="pitch-wrap">
-        <svg id="mcShotmap" viewBox="0 0 700 440" role="img" aria-label="Argentina vs Algeria shot map">
+        <svg id="mcShotmap" viewBox="0 0 700 440" role="img" aria-label="Shot map of the chosen match">
           <rect x="4" y="4" width="692" height="432" rx="12" fill="#0f1626"/>
           <g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2">
             <rect x="18" y="18" width="664" height="404" rx="4"/>
@@ -295,12 +388,13 @@ document.documentElement.setAttribute("data-style",v);})();</script>
       <div class="viz-foot">
         <div class="legend" id="mcShotLegend"><!-- filled by JS --></div>
         <div class="chart-tip" id="mcShotTip">Argentina attack → · ← Algeria attack. Tap or hover a shot.</div>
+        <div class="stepper" id="mcShotStep"></div>
       </div>
 
       <h4 class="mc-subhead">Goal replays <span>· the ball travels the real build-up: passes, carries, then the finish</span></h4>
       <div class="mc-goalbar">
-        <div class="toggles mc-goaltabs" id="mcGoalTabs"><!-- filled by JS --></div>
-        <button class="btn btn--sm btn--solid mc-play" id="mcPlay"><svg class="ic"><use href="#i-play"/></svg>Play</button>
+        <div class="toggles mc-goaltabs" id="mcGoalTabs" role="group" aria-label="Choose a goal"><!-- filled by JS --></div>
+        <button type="button" class="btn btn--sm btn--solid mc-play" id="mcPlay"><svg class="ic"><use href="#i-play"/></svg>Play</button>
       </div>
       <div class="pitch-wrap">
         <svg id="mcReplay" viewBox="0 0 700 452" role="img" aria-label="Goal replay">
@@ -352,7 +446,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         </div>
         <a class="btn btn--sm btn--line" id="sfcFull" href="scout-finder/" target="_blank" rel="noopener">Open in Scout Finder<svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="toggles sfc-groups" id="sfcGroups" role="tablist" aria-label="Position group"><!-- filled by JS --></div>
+      <div class="toggles sfc-groups" id="sfcGroups" role="group" aria-label="Position group"><!-- filled by JS --></div>
       <div class="sfc-pick">
         <label><span>Player A</span><select id="sfcA" aria-label="Player A"></select></label>
         <label><span>Player B</span><select id="sfcB" aria-label="Player B"></select></label>
@@ -366,11 +460,55 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   </div>
 </section>
 
+<section id="flow" class="sect wrap">
+  <div class="sh"><h2>How the data flows</h2><a class="more" href="data-platform/" target="_blank" rel="noopener">The warehouse<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  <p class="sect-sub">From a finished match to a page you can open. Every box is a link to the code or to the thing that runs.</p>
+  <ol class="flow">
+    <li class="flow-stage">
+      <h3><span>1</span>Sources</h3>
+      <a href="https://github.com/RShiri/XLALIGA/blob/main/laliga/scrape_whoscored.py" target="_blank" rel="noopener"><b>WhoScored</b><span>every pass, shot and duel, with its place on the pitch</span></a>
+      <a href="https://github.com/RShiri/XLALIGA/blob/main/laliga/fotmob_pages.py" target="_blank" rel="noopener"><b>FotMob</b><span>fixtures, line-ups and player stats, read from its public pages</span></a>
+    </li>
+    <li class="flow-stage">
+      <h3><span>2</span>Pipelines</h3>
+      <a href="https://github.com/RShiri/RSoccer/blob/main/tools/sync_all.py" target="_blank" rel="noopener"><b>One scheduler</b><span>looks for finished matches and runs one competition at a time</span></a>
+      <a href="https://github.com/RShiri/XLALIGA/blob/main/laliga/weekly_update.py" target="_blank" rel="noopener"><b>One pipeline per competition</b><span>collects, merges the two sources, rebuilds</span></a>
+      <a href="https://github.com/RShiri/rshiri.github.io/tree/main/scout-finder/pipeline" target="_blank" rel="noopener"><b>Scout Finder build</b><span>12 leagues into one row per player and season</span></a>
+    </li>
+    <li class="flow-stage flow-stage--check">
+      <h3><span>3</span>Checks</h3>
+      <a href="https://github.com/RShiri/XLALIGA/blob/main/laliga/check_data.py" target="_blank" rel="noopener"><b>Per match</b><span>which source is missing, and what to collect again</span></a>
+      <a href="https://github.com/RShiri/RSoccer/blob/main/tools/health_check.py" target="_blank" rel="noopener"><b>Per competition</b><span>played against analysed, and anything overdue</span></a>
+    </li>
+    <li class="flow-stage">
+      <h3><span>4</span>Warehouse and models</h3>
+      <a href="data-platform/" target="_blank" rel="noopener"><b>SQL warehouse</b><span>raw, cleaned and ready-to-ask tables</span></a>
+      <a href="xg-model/" target="_blank" rel="noopener"><b>xG and xA</b><span>a value for every shot and every pass</span></a>
+      <a href="https://github.com/RShiri/rshiri.github.io/blob/main/scout-finder/pipeline/league_strength.py" target="_blank" rel="noopener"><b>League strength</b><span>makes players from 12 leagues comparable</span></a>
+    </li>
+    <li class="flow-stage">
+      <h3><span>5</span>Sites and reports</h3>
+      <a href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener"><b>RSoccer</b><span>match centres, clubs and players</span></a>
+      <a href="scout-finder/" target="_blank" rel="noopener"><b>Scout Finder</b><span>rankings, look-alikes, transfers</span></a>
+      <a href="reports/barcelona/" target="_blank" rel="noopener"><b>Barcelona report</b><span>the numbers, written for a coach</span></a>
+    </li>
+  </ol>
+  <p class="flow-live" id="flowLive">After every run the pipeline writes a health file: matches played, matches analysed, anything late. <a href="https://rshiri.github.io/RSoccer/health.json" target="_blank" rel="noopener">See it</a></p>
+</section>
+
 <section id="builds" class="sect wrap">
   <div class="sh"><h2>All builds</h2></div>
   <p class="sect-sub" data-he-html="כל הפרויקטים שבעמוד. פתחו <b>איך בניתי את זה</b> בכל שורה כדי לראות את הבעיה, הנתונים, השיטה והתוצאה.">Every project on this page. Open <b>How I built it</b> on any row for the problem, the data, the method and the result.</p>
-  <ol class="table builds">
-    <li>
+  <div class="filter js-only" id="buildFilter" role="group" aria-label="Show builds by skill">
+    <button class="toggle-chip" type="button" data-skill="" aria-pressed="true">All</button>
+    <button class="toggle-chip" type="button" data-skill="recruitment" aria-pressed="false">Recruitment</button>
+    <button class="toggle-chip" type="button" data-skill="ml" aria-pressed="false">Machine learning</button>
+    <button class="toggle-chip" type="button" data-skill="data" aria-pressed="false">Data engineering</button>
+    <button class="toggle-chip" type="button" data-skill="ai" aria-pressed="false">AI agents</button>
+    <span class="filter-count" id="buildCount" role="status"></span>
+  </div>
+  <ol class="table builds" id="buildList">
+    <li data-skills="recruitment ml data">
       <a href="scout-finder/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/scout-finder.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">01</span><span class="bt">Scout Finder</span><span class="bd">Percentiles and look-alikes for 3,880 players in 12 leagues</span><span class="bw">Python, Pandas</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Recruitment starts with a question like "who plays like this, somewhere cheaper?". After FBref lost its advanced stats in 2026 there was no free tool to answer it across leagues.</dd></div>
@@ -379,7 +517,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Result</dt><dd>Search any player for positional percentiles, a head to head, a replacement list with age, value and contract filters, and a scouting note written only from the numbers.</dd></div>
       </dl></details>
     </li>
-    <li>
+    <li data-skills="data ml">
       <a href="https://rshiri.github.io/RSoccer/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/rsoccer.webp?v=3" alt="" width="96" height="60" loading="lazy" /><span class="n">02</span><span class="bt">RSoccer</span><span class="bd">The big five leagues, the Champions League and the Israeli Premier League in one site</span><span class="bw">Python, xG model, Poisson</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>League tables say who won, not who created the better chances, how a team plays, or where the season is heading. And one site per competition does not scale.</dd></div>
@@ -388,8 +526,17 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Result</dt><dd>Tables, match centres, team pages with playing style, club comparison, player profiles with percentiles and a Poisson season projection, the same for every competition.</dd></div>
       </dl></details>
     </li>
-    <li>
-      <a href="https://rshiri.github.io/RSFootEconomy/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/rsfoot.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">03</span><span class="bt">RSFootEconomy</span><span class="bd">Football money for 96 clubs in five leagues: income, transfers, release clauses, contracts</span><span class="bw">Python, JavaScript</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <li data-skills="data">
+      <a href="data-platform/" target="_blank" rel="noopener"><span class="bimg bimg--text" aria-hidden="true">SQL</span><span class="n">03</span><span class="bt">Football data warehouse</span><span class="bd">RSoccer's files turned into tables you can question in SQL<span hidden data-when="warehouse_matches">: <span data-fact="warehouse_matches"></span> matches</span></span><span class="bw">SQL, DuckDB, Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>A site needs files that load fast; an analyst needs tables that join. Questions that cross seasons and competitions were slow to answer from one file per match.</dd></div>
+        <div><dt>Data</dt><dd>The match, shot, pass and line-up files that RSoccer publishes for its competitions.</dd></div>
+        <div><dt>Method</dt><dd>Three layers in SQL: the records as they came, cleaned tables with one name per club and player, and tables shaped for the questions. A second run skips what did not change.</dd></div>
+        <div><dt>Result</dt><dd>One place to ask football questions in SQL<span hidden data-when="warehouse_tests">, guarded by <span data-fact="warehouse_tests"></span> data tests</span>. The page shows the tables and the queries.</dd></div>
+      </dl></details>
+    </li>
+    <li data-skills="recruitment data">
+      <a href="https://rshiri.github.io/RSFootEconomy/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/rsfoot.webp" alt="" width="96" height="60" loading="lazy" /><span class="n">04</span><span class="bt">RSFootEconomy</span><span class="bd">Football money for 96 clubs in five leagues: income, transfers, release clauses, contracts</span><span class="bw">Python, JavaScript</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Transfer fees, club income and release clauses are spread over press reports, club accounts and databases that disagree, and most sites do not say where a number came from.</dd></div>
         <div><dt>Data</dt><dd>1,671 deals of the 2026-27 season in the big five leagues, with a fee found for 972 of them; club accounts, contract dates and future-sale shares. What was not found stays "unknown".</dd></div>
@@ -397,17 +544,17 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Result</dt><dd>A page for every league and club, in English and Hebrew, with totals shown as ranges where fees are missing. It uses player performance from RSoccer for its own value estimates.</dd></div>
       </dl></details>
     </li>
-    <li>
-      <a href="xg-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/xg-model.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">04</span><span class="bt">xG model</span><span class="bd">What every shot on this site is worth</span><span class="bw">Scikit-learn, LightGBM</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <li data-skills="ml">
+      <a href="xg-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/xg-model.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">05</span><span class="bt">xG model</span><span class="bd">What every shot on this site is worth</span><span class="bw">Scikit-learn, LightGBM</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Public xG numbers are black boxes. I wanted a model I built myself and can explain line by line.</dd></div>
         <div><dt>Data</dt><dd>77,627 real shots with 23 features each, and 2.4 million passes with 19 features for xA.</dd></div>
         <div><dt>Method</dt><dd>Three blended models: a transparent logistic score, a gradient-boosted model forced to respect distance and angle, and a light nudge toward public xG shapes. Then calibration against real goals and a small per-competition adjustment. xA is two stages: will a shot follow this pass, and how good would it be.</dd></div>
-        <div><dt>Result</dt><dd>Every xG and xA number on this site and in RSoccer. On 14,955 shots from 2026-27, a season it never saw, it predicted 1,618 goals; 1,590 were scored.</dd></div>
+        <div><dt>Result</dt><dd>Every xG and xA number on this site and in RSoccer. Checked on 14,955 shots from the 2026-27 season, all but 752 of them new to it: it predicted 1,618 goals and 1,590 were scored.</dd></div>
       </dl></details>
     </li>
-    <li>
-      <a href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/amb.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">05</span><span class="bt">AMB</span><span class="bd">AI agent that designs LEGO models</span><span class="bw">Python, Claude API, NumPy</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <li data-skills="ai">
+      <a href="https://rshiri.github.io/amb-demo/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/amb.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">06</span><span class="bt">AMB</span><span class="bd">AI agent that designs LEGO models</span><span class="bw">Python, Claude API, NumPy</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Language models can describe a LEGO model, but they cannot be trusted to design one that actually holds together.</dd></div>
         <div><dt>Data</dt><dd>The LDraw parts library: real part geometry, studs, clips, pins and axles, colours and prices.</dd></div>
@@ -415,8 +562,8 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Result</dt><dd>A Windows desktop app (React + Three.js) with 191 tests. On my benchmark its sign generator produces readable signs 97% of the time, against 39% for a baseline AI agent.</dd></div>
       </dl></details>
     </li>
-    <li>
-      <a href="https://rshiri.github.io/XWORLDCUPTWIT/wc2026_dashboard/index.html" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/wc2026.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">06</span><span class="bt">World Cup 2026</span><span class="bd">Tournament hub and event pipeline</span><span class="bw">Python, MongoDB</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <li data-skills="data">
+      <a href="https://rshiri.github.io/XWORLDCUPTWIT/wc2026_dashboard/index.html" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/wc2026.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">07</span><span class="bt">World Cup 2026</span><span class="bd">Tournament hub and event pipeline</span><span class="bw">Python, MongoDB</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Cover a whole World Cup as it happens: every match, every shot, every goal build-up.</dd></div>
         <div><dt>Data</dt><dd>All 104 matches of the 2026 tournament as event data, plus the 2018 and 2022 editions, stored in MongoDB.</dd></div>
@@ -424,8 +571,8 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Result</dt><dd>A full tournament hub. The Argentina match centre on this page is built from the same pipeline.</dd></div>
       </dl></details>
     </li>
-    <li>
-      <a href="winprob-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/winprob-model.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">07</span><span class="bt">Win-probability model</span><span class="bd">Who is winning, minute by minute</span><span class="bw">Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <li data-skills="ml">
+      <a href="winprob-model/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/winprob-model.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">08</span><span class="bt">Win-probability model</span><span class="bd">Who is winning, minute by minute</span><span class="bw">Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>Show who is winning a match in probability terms, minute by minute, from data I collected myself.</dd></div>
         <div><dt>Data</dt><dd>3,272 matches and 82,310 shots: four seasons of the EPL and La Liga plus the 2018, 2022 and 2026 World Cups.</dd></div>
@@ -433,8 +580,8 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Result</dt><dd>Trained on 2,408 matches and tested blind on 864 it never saw; it beats quoting base rates at every checkpoint. One JSON file feeds the match centres.</dd></div>
       </dl></details>
     </li>
-    <li>
-      <a href="https://rshiri.github.io/nba-dashboard/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/nba.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">08</span><span class="bt">NBA analytics</span><span class="bd">Every Israeli player in the NBA, updated daily</span><span class="bw">Python, Plotly.js</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+    <li data-skills="data">
+      <a href="https://rshiri.github.io/nba-dashboard/" target="_blank" rel="noopener"><img class="bimg" src="assets/img/thumb/nba.webp?v=2" alt="" width="96" height="60" loading="lazy" /><span class="n">09</span><span class="bt">NBA analytics</span><span class="bd">Every Israeli player in the NBA, updated daily</span><span class="bw">Python, Plotly.js</span><svg class="ic"><use href="#i-arrow"/></svg></a>
       <details class="notes"><summary>How I built it</summary><dl>
         <div><dt>Problem</dt><dd>See how a player is really doing this season, beyond the box score.</dd></div>
         <div><dt>Data</dt><dd>The official NBA stats API (via nba_api): game logs, career and advanced stats, every shot location, refreshed daily by a GitHub Action.</dd></div>
@@ -479,11 +626,10 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   <span>© <span id="year"></span> Ram Shiri</span>
   <span class="footer-links">
     <a href="https://github.com/rshiri" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>GitHub</a>
-    <a href="#" data-linkedin target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a>
+    <a href="https://www.linkedin.com/in/ram-shiri-1a1056304/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg>LinkedIn</a>
   </span>
 </footer>
 
-<div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="main.js?v=26" defer></script>
+<div class="tooltip" id="tooltip" aria-hidden="true"></div>
 </body>
 </html>

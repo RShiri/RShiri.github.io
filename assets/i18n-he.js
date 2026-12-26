@@ -42,7 +42,7 @@ window.RS_I18N = {
   "The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator.": "המודל שמאחורי כל מספר xG באתר: 77,627 בעיטות אמיתיות ו־2.4 מיליון מסירות, מוסבר צעד אחר צעד עם מחשבון חי.",
 
   "How the xG works": "איך ה־xG עובד",
-  "Lamine Yamal - take-on map · 2025/26": "לאמין ימאל - מפת דריבלים · 2025/26",
+  "Lamine Yamal · take-on map · 2025/26": "לאמין ימאל - מפת דריבלים · 2025/26",
   "388 take-ons attempted (all competitions). Won = beat his marker (arrow shows where he carried it); failed = tackled or dispossessed. Hover a dot for details; use the buttons to remove a category.":
     "388 ניסיונות דריבל (כל המסגרות). הצליח = עבר את השומר (החץ מראה לאן המשיך עם הכדור); נכשל = נתקל או איבד כדור. רחפו על נקודה לפרטים; הכפתורים מסתירים קטגוריה.",
   "Won": "הצליח",

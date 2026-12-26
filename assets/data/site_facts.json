@@ -1,0 +1,64 @@
+{
+  "about": "The one place the site's headline numbers live. index.html shows them through data-fact attributes (main.js), and tests/test_site_facts.py fails when a number written on the home page or in cv-src/ disagrees, or when the data in this repo no longer gives the number. null = not known yet: the page then uses wording without a number.",
+  "updated": "2026-12-26",
+  "facts": {
+    "players_scouted": 3880,
+    "leagues": 12,
+    "league_movers": 765,
+    "transfers_backtested": 1469,
+    "squad_fit_moves": 182,
+    "squad_fit_top_half": 0.54,
+    "squad_fit_bottom_half": 0.36,
+    "similarity_hit_current": 0.32,
+    "similarity_hit_random": 0.02,
+    "similarity_hit_learned": null,
+    "similarity_hit_baseline": null,
+
+    "competitions": 7,
+    "matches_analysed": "4,000+",
+    "matches_counted": 4625,
+    "shots_valued": "100,000+",
+    "shots_counted": 114104,
+    "warehouse_matches": null,
+    "warehouse_tests": null,
+
+    "xg_training_shots": 77627,
+    "xg_features": 23,
+    "xa_training_passes": 2431470,
+    "holdout_shots": 14955,
+    "holdout_xg": 1618,
+    "holdout_goals": 1590,
+    "holdout_shots_in_training": 752,
+
+    "takeons": 388,
+    "takeons_won": 179,
+    "takeons_failed": 209,
+
+    "winprob_matches": 3272,
+    "winprob_shots": 82310,
+    "winprob_tested_blind": 864,
+
+    "amb_readable": "97%",
+    "amb_baseline": "39%",
+    "amb_tests": 191,
+
+    "economy_clubs": 96,
+    "economy_deals": 1671,
+    "economy_fees_found": 972
+  },
+  "sources": {
+    "players_scouted, leagues, league_movers": "scout-finder/data/universe_2025-26.json",
+    "transfers_backtested": "scout-finder/data/backtest_train.json",
+    "squad_fit_*": "scout-finder/data/squad_fit_backtest.json",
+    "similarity_hit_current, similarity_hit_random": "scout-finder/data/hit_rate.json, 2025-26 players looked up in 2024-25, top 8 of the same position (shrunk rates, 1,695 players)",
+    "similarity_hit_learned, similarity_hit_baseline": "to fill: the learned similarity test in scout-finder/, as shares (0.41 = 41%). Give both from the same test",
+    "matches_counted, shots_counted": "counted on 2026-12-26 from RSoccer <competition>/data/<season>.js (counts.played, LL_SHOTS). Lives in another repo, so the test here only checks that the rounded claims stay below the counts",
+    "warehouse_matches, warehouse_tests": "to fill: data-platform/",
+    "xg_training_shots, xg_features, xa_training_passes": "xg_core_v3/xg_artifact.json and xa_artifact.json in the XEPL repo (metrics.n_shots, feature_names, metrics.n_passes)",
+    "holdout_*": "the table in xg-model/index.html. holdout_shots_in_training: the 752 shots by which the model of 2026-09-03 (78,379 shots, La Liga and Serie A) is larger than the one of 2026-07-07 (77,627); they are the non-penalty shots of the first 30 La Liga matches of 2026-27",
+    "takeons*": "assets/data/yamal_takeons.json",
+    "winprob_*": "assets/data/winprob/model_params.json",
+    "economy_*": "RSFootEconomy site/data/all.js and README (another repo), read on 2026-12-26",
+    "amb_*": "Ram's own benchmark and test suite; the repo is private, so these are not checked by anything here"
+  }
+}

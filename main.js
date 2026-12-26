@@ -1,15 +1,12 @@
 /* ===========================================================================
    Ram Shiri - portfolio interactions (dependency-free).
-   Nav + scrollspy + interactive Lamine Yamal shot map (real season data).
-   Each shot draws a path to goal + a marker sized by xG, styled by outcome:
-     goal = team colour · on target = solid · off target = hollow · blocked = black
-   Page content is fully visible without JS; this only adds enhancements.
+   Nav and phone menu, headline numbers (assets/data/site_facts.json), the charts,
+   the hero sampler, the builds filter and the design switch.
+   Page content is readable without JS; this only adds to it. Chart data is fetched
+   when its chart comes near the screen (near()), never on page load.
    =========================================================================== */
 (function () {
   "use strict";
-
-  /* Set your LinkedIn URL here to activate the LinkedIn link: */
-  var LINKEDIN_URL = "https://www.linkedin.com/in/ram-shiri-1a1056304/";
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -19,7 +16,41 @@
                                     // gy 50 → x 340 (centre), gy 45/55 → x 308/372 (posts)
 
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
-  if (LINKEDIN_URL) $$("[data-linkedin]").forEach(function (a) { a.href = LINKEDIN_URL; });
+
+  var getJSON = function (url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+  };
+  /* run fn once, when el is about to scroll into view (or at once in browsers that cannot tell) */
+  var near = function (el, fn, margin) {
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
+    }, { rootMargin: (margin || 500) + "px" });
+    io.observe(el);
+  };
+  /* Previous / next buttons that walk through a chart's dots, for keyboards and thumbs. The chart itself is
+     one image to a screen reader; the chosen dot is read from the line of text beside the buttons. */
+  var stepper = function (host, says, dots, one) {
+    if (!host || !dots.length) return;
+    var at = -1;
+    host.innerHTML = '<button type="button" aria-label="Previous ' + one + '"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>' +
+      "<span>" + dots.length + " in all</span>" +
+      '<button type="button" aria-label="Next ' + one + '"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>';
+    if (says) says.setAttribute("aria-live", "polite");
+    var go = function (d) {
+      if (at >= 0) dots[at].leave();
+      at = at < 0 ? (d > 0 ? 0 : dots.length - 1) : (at + d + dots.length) % dots.length;
+      dots[at].enter();
+      host.querySelector("span").textContent = (at + 1) + " of " + dots.length;
+    };
+    var b = host.querySelectorAll("button");
+    b[0].addEventListener("click", function () { go(-1); });
+    b[1].addEventListener("click", function () { go(1); });
+    b[0].addEventListener("blur", function () { if (at >= 0) dots[at].leave(); });
+    b[1].addEventListener("blur", function () { if (at >= 0) dots[at].leave(); });
+  };
+  var byMinute = function (a, b) { return a.min - b.min; };
 
   /* ---- theme toggle (dark by default; choice saved per visitor) ---- */
   var themeBtn = $("#themeToggle");
@@ -43,16 +74,23 @@
   var onScroll = function () { if (nav) nav.classList.toggle("scrolled", window.scrollY > 8); };
   onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* ---- mobile menu ---- */
-  var toggle = $("#navToggle"), links = $("#navLinks");
-  if (toggle && links) {
-    var close = function () { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); };
-    toggle.addEventListener("click", function () {
-      var open = links.classList.toggle("open");
+  /* ---- phone menu: a disclosure button and the panel it opens ---- */
+  var toggle = $("#navToggle"), menu = $("#navMenu") || $("#navLinks");
+  if (toggle && menu) {
+    var setMenu = function (open, refocus) {
+      menu.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open && refocus) toggle.focus();
+    };
+    var isOpen = function () { return toggle.getAttribute("aria-expanded") === "true"; };
+    toggle.addEventListener("click", function () { setMenu(!isOpen()); });
+    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) setMenu(false, true); });
+    document.addEventListener("click", function (e) { if (isOpen() && nav && !nav.contains(e.target)) setMenu(false); });
+    /* tabbing out of the panel closes it, so focus never sits behind it */
+    menu.addEventListener("focusout", function (e) {
+      if (isOpen() && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) setMenu(false);
     });
-    $$("a", links).forEach(function (a) { a.addEventListener("click", close); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   }
 
   /* ---- scrollspy ---- */
@@ -72,22 +110,13 @@
   /* =========================================================================
      Lamine Yamal - xG shot map.
      Real 2025/26 shots aggregated from WhoScored match data
-     (assets/data/yamal_shots.json). xG is a geometry-based model estimate.
+     (assets/data/yamal_shots.json). xG comes from my own model (xg-model/).
      out ∈ {goal, saved (on target), off, blocked}.
      gy = WhoScored goalMouthY (0–100) where the ball crossed the line: 50 = centre,
      ≈45/≈55 = posts. Optional - without it a path fans out to a stable, outcome-aware
      spot (see goalEndX) so shots don't all stack on the goal centre.
      ========================================================================= */
-  var FALLBACK = [
-    { x: 560, y: 222, xg: 0.34, min: 38, out: "goal",    body: "Right foot", note: "", situ: "Open play", gy: 46.5 },
-    { x: 512, y: 150, xg: 0.05, min: 21, out: "goal",    body: "Left foot",  note: "", situ: "Open play", gy: 53   },
-    { x: 470, y: 250, xg: 0.06, min: 12, out: "saved",   body: "Left foot",  note: "", situ: "Open play", gy: 48   },
-    { x: 505, y: 300, xg: 0.04, min: 60, out: "off",     body: "Left foot",  note: "", situ: "Open play", gy: 58   },
-    { x: 540, y: 205, xg: 0.09, min: 71, out: "blocked", body: "Right foot", note: "", situ: "Open play", gy: 44   }
-  ];
-
   var pathLayer = $("#pathLayer"), layer = $("#shotLayer"), tip = $("#tooltip"), caption = $("#shotTip");
-  if (!layer) return;
 
   var radius = function (xg) { return Math.max(3, Math.min(14, 3.5 + xg * 12)); };
   var showTip = function (h, x, yy) {
@@ -147,22 +176,17 @@
     var c = document.createElementNS(NS, "circle");
     c.setAttribute("cx", s.x); c.setAttribute("cy", s.y); c.setAttribute("r", radius(s.xg));
     c.setAttribute("class", "shot " + s.out);
-    c.setAttribute("tabindex", "0"); c.setAttribute("role", "img");
-    c.setAttribute("aria-label", vs(s) + ", " + s.min + " min, " + OUT_LABEL[s.out] + ", xG " + Number(s.xg).toFixed(2));
     var enter = function (ev) {
       c.classList.add("active"); if (line) line.classList.add("lit"); setCaption(s);
-      var p = ("touches" in ev && ev.touches[0]) ? ev.touches[0] : ev;
-      if (p && p.clientX != null && (p.clientX || p.clientY)) showTip(tipHtml(s), p.clientX, p.clientY);
+      if (ev && (ev.clientX || ev.clientY)) showTip(tipHtml(s), ev.clientX, ev.clientY);
       else { var r = c.getBoundingClientRect(); showTip(tipHtml(s), r.left + r.width / 2, r.top); }
     };
     var leave = function () { c.classList.remove("active"); if (line) line.classList.remove("lit"); hideTip(); };
     c.addEventListener("mouseenter", enter);
     c.addEventListener("mousemove", function (ev) { showTip(tipHtml(s), ev.clientX, ev.clientY); });
     c.addEventListener("mouseleave", leave);
-    c.addEventListener("focus", enter);
-    c.addEventListener("blur", leave);
     c.addEventListener("click", function (ev) { ev.preventDefault(); enter(ev); });
-    return c;
+    return { el: c, min: s.min, enter: enter, leave: leave };
   };
 
   var render = function (shots) {
@@ -170,11 +194,14 @@
     // draw non-goals first, goals last, so goals sit on top in both layers
     var ordered = shots.filter(function (s) { return s.out !== "goal"; })
                        .concat(shots.filter(function (s) { return s.out === "goal"; }));
-    ordered.forEach(function (s) {
+    var dots = ordered.map(function (s) {
       var line = null;
       if (pathLayer) { line = makePath(s); pathLayer.appendChild(line); }
-      layer.appendChild(makeDot(s, line));
+      var d = makeDot(s, line);
+      layer.appendChild(d.el);
+      return d;
     });
+    stepper($("#shotStep"), caption, dots, "shot");
 
     var goals = shots.filter(function (s) { return s.out === "goal"; }).length;
     var xgSum = shots.reduce(function (a, s) { return a + Number(s.xg); }, 0);
@@ -185,16 +212,19 @@
         "<div class='st'><b>" + goals + "</b><span>Goals</span></div>" +
         "<div class='st'><b>" + xgSum.toFixed(1) + "</b><span>Total xG</span></div>";
     }
+    var map = $("#shotmap");
+    if (map) map.setAttribute("aria-label", "Shot map: Lamine Yamal, 2025/26. " + shots.length + " shots, " + goals + " goals, " + xgSum.toFixed(1) + " xG.");
   };
 
   document.addEventListener("click", function (e) {
-    if (!e.target.closest || !e.target.closest(".shot, .takeon")) hideTip();
+    if (!e.target.closest || !e.target.closest(".shot, .takeon, .mc-shot, .mc-nodeg, .mc-hit, .stepper")) hideTip();
   });
 
-  fetch("assets/data/yamal_shots.json?v=4", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .then(function (data) { render(Array.isArray(data) && data.length ? data : FALLBACK); })
-    .catch(function () { render(FALLBACK); });
+  /* the map sits in a closed sampler tab, so this runs when the tab first opens */
+  near(layer && $("#shotmap"), function () {
+    getJSON("assets/data/yamal_shots.json?v=4").then(render)
+      .catch(function () { if (caption) caption.textContent = "The shots did not load. The xG model page has the same model, step by step."; });
+  }, 0);
 
   /* =========================================================================
      Lamine Yamal - take-on map (assets/data/yamal_takeons.json).
@@ -203,6 +233,27 @@
   (function () {
     var tkLayer = $("#takeonLayer"), tkArrows = $("#takeonArrows"), tkSvg = $("#takeonmap");
     if (!tkLayer || !tkSvg) return;
+    var tkSays = tkSvg.closest(".viz").querySelector(".chart-tip"), tkDots = [];
+    /* the buttons walk only through what is on the map now */
+    var tkSteps = function () {
+      stepper($("#takeonStep"), tkSays, tkDots.filter(function (d) { return !tkSvg.classList.contains("hide-" + d.cat); }), "take-on");
+    };
+    var tkTable = function (won, failed) {
+      var box = $("#takeonList"), by = {};
+      if (!box) return;
+      [won, failed].forEach(function (list, k) {
+        list.forEach(function (p) { var o = p.opp || "Unknown"; (by[o] = by[o] || [0, 0])[k]++; });
+      });
+      var table = document.createElement("table");
+      table.innerHTML = "<thead><tr><th scope='col'>Opponent</th><th scope='col'>Won</th><th scope='col'>Failed</th><th scope='col'>Success</th></tr></thead><tbody></tbody>";
+      Object.keys(by).sort(function (a, b) { return by[b][0] + by[b][1] - by[a][0] - by[a][1] || a.localeCompare(b); }).forEach(function (o) {
+        var row = table.tBodies[0].insertRow(), n = by[o][0] + by[o][1];
+        [o, by[o][0], by[o][1], Math.round(100 * by[o][0] / n) + "%"].forEach(function (v) { row.insertCell().textContent = v; });
+      });
+      var into = box.querySelector(".chart-list-scroll");
+      into.textContent = ""; into.appendChild(table);
+      box.hidden = false;
+    };
     var tkTip = function (p, cat) {
       return "<b>" + (p.opp ? "vs " + p.opp : "Take-on") + "</b><br>" + p.min + "' · " +
              (cat === "won" ? "<span class='tt-x'>Won</span>" : "Failed") + " take-on";
@@ -212,21 +263,18 @@
       c.setAttribute("cx", p.x); c.setAttribute("cy", p.y);
       c.setAttribute("r", cat === "won" ? 4.6 : 4);
       c.setAttribute("class", "takeon " + cat);
-      c.setAttribute("tabindex", "0"); c.setAttribute("role", "img");
-      c.setAttribute("aria-label", (p.opp ? "vs " + p.opp + ", " : "") + p.min + " min, " + (cat === "won" ? "won" : "failed") + " take-on");
       var enter = function (ev) {
         c.classList.add("active");
-        var q = ("touches" in ev && ev.touches[0]) ? ev.touches[0] : ev;
-        if (q && q.clientX != null && (q.clientX || q.clientY)) showTip(tkTip(p, cat), q.clientX, q.clientY);
+        if (tkSays) { tkSays.textContent = p.min + "' " + (p.opp ? "vs " + p.opp + " · " : "") + (cat === "won" ? "Won" : "Failed"); tkSays.classList.add("show"); }
+        if (ev && (ev.clientX || ev.clientY)) showTip(tkTip(p, cat), ev.clientX, ev.clientY);
         else { var r = c.getBoundingClientRect(); showTip(tkTip(p, cat), r.left + r.width / 2, r.top); }
       };
       c.addEventListener("mouseenter", enter);
       c.addEventListener("mousemove", function (ev) { showTip(tkTip(p, cat), ev.clientX, ev.clientY); });
-      c.addEventListener("mouseleave", function () { c.classList.remove("active"); hideTip(); });
-      c.addEventListener("focus", enter);
-      c.addEventListener("blur", function () { c.classList.remove("active"); hideTip(); });
+      var leave = function () { c.classList.remove("active"); hideTip(); };
+      c.addEventListener("mouseleave", leave);
       c.addEventListener("click", function (ev) { ev.preventDefault(); enter(ev); });
-      return c;
+      return { el: c, cat: cat, min: p.min, enter: enter, leave: leave };
     };
     var arrow = function (p) {
       var ln = document.createElementNS(NS, "line");
@@ -239,8 +287,10 @@
       var won = (data && data.won) || [], failed = (data && data.failed) || [];
       [tkLayer, tkArrows].forEach(function (g) { if (g) while (g.firstChild) g.removeChild(g.firstChild); });
       won.forEach(function (p) { if (tkArrows && p.ex != null && p.ey != null) tkArrows.appendChild(arrow(p)); });
-      failed.forEach(function (p) { tkLayer.appendChild(dot(p, "failed")); });
-      won.forEach(function (p) { tkLayer.appendChild(dot(p, "won")); });   // won on top
+      tkDots = failed.map(function (p) { return dot(p, "failed"); })
+        .concat(won.map(function (p) { return dot(p, "won"); }));   // won on top
+      tkDots.forEach(function (d) { tkLayer.appendChild(d.el); });
+      tkSteps(); tkTable(won, failed);
       var total = won.length + failed.length;
       var rate = total ? Math.round(100 * won.length / total) : 0;
       var stats = $("#takeonStats");
@@ -255,12 +305,13 @@
         var on = btn.getAttribute("aria-pressed") === "false";  // becomes ON
         btn.setAttribute("aria-pressed", on ? "true" : "false");
         tkSvg.classList.toggle("hide-" + cat, !on);
+        tkSteps();
       });
     });
-    fetch("assets/data/yamal_takeons.json?v=2", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(renderTk)
-      .catch(function () {});
+    near(tkSvg, function () {
+      getJSON("assets/data/yamal_takeons.json?v=2").then(renderTk)
+        .catch(function () { if (tkSays) tkSays.textContent = "The take-ons did not load."; });
+    });
   })();
 
   /* =========================================================================
@@ -341,7 +392,7 @@
     var renderShots = function (D) {
       while (shotLayerMc.firstChild) shotLayerMc.removeChild(shotLayerMc.firstChild);
       if (shotCaption) { shotCaption.textContent = esc(D.home.name) + " attack → · ← " + esc(D.away.name) + " attack. Tap or hover a shot."; shotCaption.classList.remove("show"); }
-      var name = { home: D.home.name, away: D.away.name };
+      var name = { home: D.home.name, away: D.away.name }, steps = [];
       // shot-path lines to the attacked goal (drawn first, behind the dots): goals
       // get a prominent team-coloured line, other shots stay faint — like the
       // Lamine Yamal xG shot map. Endpoints fan across the goal via mcGoalY().
@@ -357,26 +408,28 @@
         var out = OUTC(s);
         var c = E("circle", {
           cx: tx(s.team, s.x).toFixed(1), cy: ty(s.team, s.y).toFixed(1), r: mcRadius(s.xg),
-          "class": "mc-shot " + s.team + " " + out, tabindex: "0", role: "img",
-          "aria-label": s.player + " (" + name[s.team] + "), " + s.min + " min, " + OUT_TXT[out] + ", xG " + s.xg.toFixed(2)
+          "class": "mc-shot " + s.team + " " + out
         });
         var html = "<b>" + esc(s.player) + "</b> · " + esc(name[s.team]) + "<br>" + s.min + "' · " + esc(s.body) + " · " + esc(s.sit) +
                    "<br><span class='tt-x'>xG " + s.xg.toFixed(2) + "</span> · " + OUT_TXT[out];
         var enter = function (ev) {
           c.classList.add("active");
           if (shotCaption) { shotCaption.textContent = s.min + "' " + s.player + " (" + name[s.team] + ") · " + OUT_TXT[out] + " · xG " + s.xg.toFixed(2); shotCaption.classList.add("show"); }
-          var p = ("touches" in ev && ev.touches[0]) ? ev.touches[0] : ev;
-          if (p && p.clientX != null && (p.clientX || p.clientY)) showTip(html, p.clientX, p.clientY);
+          if (ev && (ev.clientX || ev.clientY)) showTip(html, ev.clientX, ev.clientY);
           else { var r = c.getBoundingClientRect(); showTip(html, r.left + r.width / 2, r.top); }
         };
         c.addEventListener("mouseenter", enter);
         c.addEventListener("mousemove", function (ev) { showTip(html, ev.clientX, ev.clientY); });
-        c.addEventListener("mouseleave", function () { c.classList.remove("active"); hideTip(); });
-        c.addEventListener("focus", enter);
-        c.addEventListener("blur", function () { c.classList.remove("active"); hideTip(); });
+        var leave = function () { c.classList.remove("active"); hideTip(); };
+        c.addEventListener("mouseleave", leave);
         c.addEventListener("click", function (ev) { ev.preventDefault(); enter(ev); });
         shotLayerMc.appendChild(c);
+        steps.push({ min: s.min, enter: enter, leave: leave });
       });
+      stepper($("#mcShotStep"), shotCaption, steps.sort(byMinute), "shot");
+      var map = $("#mcShotmap"), cnt = function (side) { return D.shots.filter(function (s) { return s.team === side; }).length; };
+      if (map) map.setAttribute("aria-label", "Shot map: " + D.home.name + " " + cnt("home") + " shots, " + D.xg[0].toFixed(2) + " xG; " +
+        D.away.name + " " + cnt("away") + " shots, " + D.xg[1].toFixed(2) + " xG.");
       if (shotLegend) shotLegend.innerHTML =
         '<span><i class="lg-mc-h"></i> ' + esc(D.home.name) + "</span>" +
         '<span><i class="lg-mc-a"></i> ' + esc(D.away.name) + "</span>" +
@@ -661,14 +714,12 @@
     var loadMatch = function (m) {
       if (replayMeta) replayMeta.textContent = "Loading…";
       if (fullLink && m.id) fullLink.href = DASH + encodeURIComponent(m.id);
-      fetch(m.file + "?v=1", { cache: "no-cache" })
-        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      getJSON(m.file + "?v=1")
         .then(function (D) {
           renderMatch(D);
           // win-prob timeline is optional: render it when the file exists, hide otherwise
           if (!winprobEl || !m.id) { if (winprobEl) winprobEl.hidden = true; return; }
-          fetch("assets/data/winprob/" + m.id + ".json?v=1", { cache: "no-cache" })
-            .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+          getJSON("assets/data/winprob/" + m.id + ".json?v=1")
             .then(function (W) { renderWinprob(D, W); })
             .catch(function () { winprobEl.hidden = true; });
         })
@@ -683,8 +734,8 @@
              '</span> <span class="mc-mt-date">' + esc(day) + "</span>";
     };
 
-    fetch("assets/data/argentina/index.json?v=1", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    near($("#matchcentre"), function () {
+    getJSON("assets/data/argentina/index.json?v=1")
       .then(function (idx) {
         var matches = (idx && idx.matches) || [];
         if (!matches.length) throw new Error("no matches");
@@ -697,7 +748,6 @@
           matches.forEach(function (m, i) {
             var b = document.createElement("button");
             b.className = "toggle-chip mc-matchtab";
-            b.setAttribute("role", "tab");
             b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
             b.innerHTML = mcLabel(m);
             b.addEventListener("click", function () { select(i); });
@@ -708,11 +758,11 @@
       })
       .catch(function () {
         // Fall back to the original single-match file if the index is unavailable.
-        fetch("assets/data/arg_alg_match.json?v=1", { cache: "no-cache" })
-          .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        getJSON("assets/data/arg_alg_match.json?v=1")
           .then(renderMatch)
           .catch(function () { if (replayMeta) replayMeta.textContent = "Match data could not be loaded."; });
       });
+    });
   })();
 
   /* -----------------------------------------------------------------------
@@ -784,39 +834,58 @@
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-lang", "lang"] });
     }
     function load() {
-      fetch("assets/data/sf_compare.json?v=2")
-        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      getJSON("assets/data/sf_compare.json?v=2")
         .then(build)
         .catch(function () { var t = $("#sfcTip"); if (t) t.textContent = "Player data could not be loaded."; });
     }
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
-      }, { rootMargin: "400px" });
-      io.observe(host);
-    } else load();
+    near(host, load, 400);
   })();
 
-  /* design switch: C (styles.css), A (style-a.css), D (style-a.css + style-d.css) */
-  var styleBtn = $("#styleSwitch");
+  /* design switch: C (styles.css), A (style-a.css), D (style-a.css + style-d.css). The page loads with the sheets
+     of one look; the others are fetched on the first switch, and the old look stays until the new one is ready. */
+  var styleBtn = $("#styleSwitch"), sheets = window.SITE_STYLES || {};
+  var sheet = function (k) {
+    var el = $("#style" + k);
+    if (el || !sheets[k]) return Promise.resolve(el);
+    return new Promise(function (done) {
+      el = document.createElement("link");
+      el.rel = "stylesheet"; el.id = "style" + k; el.href = sheets[k];
+      el.onload = el.onerror = function () { done(el); };
+      if (k === "A") document.head.insertBefore(el, $("#styleShared")); else document.head.appendChild(el);
+    });
+  };
   if (styleBtn) styleBtn.addEventListener("click", function () {
     var next = { c: "a", a: "d", d: "c" }[document.documentElement.getAttribute("data-style")] || "c";
-    $("#styleA").disabled = next === "c"; $("#styleC").disabled = next !== "c"; $("#styleD").disabled = next !== "d";
-    document.documentElement.setAttribute("data-style", next);
-    try { localStorage.setItem("site-style", next); } catch (e) {}
-    syncOffsiteStyle();
+    Promise.all((next === "c" ? [] : next === "a" ? ["A"] : ["A", "D"]).map(sheet)).then(function () {
+      var on = { C: next === "c", A: next !== "c", D: next === "d" };
+      ["C", "A", "D"].forEach(function (k) { var el = $("#style" + k); if (el) el.disabled = !on[k]; });
+      document.documentElement.setAttribute("data-style", next);
+      var tc = $('meta[name="theme-color"]'); if (tc) tc.content = { c: "#050b14", a: "#0c0d10", d: "#11140f" }[next];
+      try { localStorage.setItem("site-style", next); } catch (e) {}
+      syncOffsiteStyle();
+      window.dispatchEvent(new Event("resize"));   /* the tab strip measures itself again */
+    });
   });
   /* language: English by default, Hebrew on request (assets/brand/brand.js does the swapping) */
-  var langBtn = $("#langSwitch");
+  var langBtn = $("#langSwitch"), heAsked = false;
+  /* 38 KB of Hebrew is only fetched by somebody who asks for it (?lang=he while the switch is parked) */
+  function loadHebrew() {
+    if (heAsked || !window.RSBrand) return;
+    heAsked = true;
+    var s = document.createElement("script");
+    s.src = "assets/i18n-he.js"; s.onload = function () { RSBrand.refresh(); };
+    document.head.appendChild(s);
+  }
+  if (window.RSBrand && RSBrand.lang() === "he") loadHebrew();
   function syncLangBtn() {
     var he = window.RSBrand && RSBrand.lang() === "he";
     langBtn.textContent = he ? "EN" : "עברית";
     langBtn.setAttribute("lang", he ? "en" : "he");
     langBtn.setAttribute("aria-label", he ? "Switch to English" : "Switch to Hebrew");
   }
-  if (langBtn && window.RSBrand && RSBrand.langUI === false) langBtn.hidden = true;
-  else if (langBtn && window.RSBrand) {
-    langBtn.addEventListener("click", function () { RSBrand.setLang(RSBrand.lang() === "he" ? "en" : "he"); syncLangBtn(); });
+  if (langBtn && window.RSBrand && RSBrand.langUI) {
+    langBtn.hidden = false;
+    langBtn.addEventListener("click", function () { loadHebrew(); RSBrand.setLang(RSBrand.lang() === "he" ? "en" : "he"); syncLangBtn(); });
     syncLangBtn();
   }
 
@@ -842,8 +911,32 @@
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
       });
-      if (focus) tab.focus();
-      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (focus) tab.focus({ preventScroll: true });
+      reveal(tab);
+    }
+    /* move the strip, never the page: scrollIntoView would do both */
+    var strip = $("#smpStrip"), rail = tabs[0].parentElement;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function slide(x) { if (rail.scrollTo) rail.scrollTo({ left: x, behavior: calm ? "auto" : "smooth" }); else rail.scrollLeft = x; }
+    function reveal(tab) {
+      var edge = 56, l = tab.offsetLeft - rail.offsetLeft, r = l + tab.offsetWidth;
+      if (l - edge < rail.scrollLeft) slide(Math.max(0, l - edge));
+      else if (r + edge > rail.scrollLeft + rail.clientWidth) slide(r + edge - rail.clientWidth);
+    }
+    function edges() {
+      var more = [];
+      if (rail.scrollLeft > 4) more.push("start");
+      if (rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4) more.push("end");
+      strip.setAttribute("data-more", more.join(" "));
+    }
+    if (strip) {
+      rail.addEventListener("scroll", edges, { passive: true });
+      window.addEventListener("resize", edges);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(edges);
+      edges();
+      $$(".smp-nudge", strip).forEach(function (b) {
+        b.addEventListener("click", function () { slide(rail.scrollLeft + Number(b.dataset.dir) * rail.clientWidth * .7); });
+      });
     }
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () { show(t); });
@@ -854,19 +947,66 @@
         show(tabs[(j + tabs.length) % tabs.length], true);
       });
     });
+  })();
 
-    /* Scout Finder sample: one player's percentiles from the same file as the comparison below */
-    var bars = $("#smpSfBars"), who = $("#smpSfWho");
-    if (!bars) return;
-    fetch("assets/data/sf_compare.json?v=1", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
-      var p = d.players.filter(function (x) { return x.n === "Lamine Yamal"; })[0] || d.players[0];
-      var labels = d.groups[p.g] || [];
-      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-      who.innerHTML = "<b>" + esc(p.n) + "</b><span>" + esc(p.t) + ", " + p.a + " · <em>#" + p.r + " of " + (d.of[p.g] || "?") + "</em> wingers</span>";
-      bars.innerHTML = labels.map(function (l, k) {
-        var v = p.p[k]; if (v == null) return "";
-        return '<div class="smp-bar' + (v < 50 ? " low" : "") + '"><span title="' + esc(l[1]) + '">' + esc(l[1]) + '</span><i style="--w:' + v + '%"></i><b>' + v + "</b></div>";
-      }).join("");
-    }).catch(function () { bars.innerHTML = '<p class="smp-note">The sample did not load. <a href="scout-finder/">Open Scout Finder</a>.</p>'; });
+  /* =====================================================================
+     Headline numbers: assets/data/site_facts.json is the one place they live.
+       data-fact="key"          shows the number (data-fmt="pct" for a share)
+       data-when="key,key"      shown only when every key has a value
+       data-unless="key"        shown only while the key has none
+     The page is written to read well before this runs, or if it never does.
+     ===================================================================== */
+  (function () {
+    var facts = $$("[data-fact]"), when = $$("[data-when]"), unless = $$("[data-unless]");
+    if (!facts.length) return;
+    var show = function (F) {
+      var has = function (k) { return F[k] !== null && F[k] !== undefined; };
+      facts.forEach(function (el) {
+        var v = F[el.dataset.fact];
+        if (v === null || v === undefined) return;
+        el.textContent = el.dataset.fmt === "pct" ? Math.round(v * 100) + "%" : typeof v === "number" ? v.toLocaleString("en-US") : v;
+      });
+      when.forEach(function (el) { el.hidden = !el.dataset.when.split(",").every(has); });
+      unless.forEach(function (el) { el.hidden = has(el.dataset.unless); });
+    };
+    getJSON("assets/data/site_facts.json").then(function (d) { show(d.facts); }).catch(function () {});
+  })();
+
+  /* ---- "How the data flows": the pipeline's own health file, read live ---- */
+  (function () {
+    var out = $("#flowLive");
+    near(out, function () {
+      getJSON("https://rshiri.github.io/RSoccer/health.json").then(function (h) {
+        var L = h.leagues, sum = function (k) { return L.reduce(function (a, l) { return a + (Number(l[k]) || 0); }, 0); };
+        var last = L.map(function (l) { return String(l.data_updated || ""); }).sort().pop().slice(0, 10), day = new Date(last + "T12:00:00");
+        if (!sum("played") || isNaN(day)) return;
+        var late = sum("overdue"), line = document.createElement("span");
+        line.innerHTML = "From the pipeline's health file: <b>" + sum("analysed").toLocaleString("en-US") + "</b> of <b>" + sum("played").toLocaleString("en-US") +
+          "</b> matches played this season are analysed, " + (late ? "<b>" + late + "</b> overdue" : "none overdue") + ". Updated " +
+          day.toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ". ";
+        out.insertBefore(line, out.firstChild);
+        while (line.nextSibling && line.nextSibling.nodeType === 3) out.removeChild(line.nextSibling);
+      }).catch(function () {});
+    });
+  })();
+
+  /* ---- all builds: filter by skill ---- */
+  (function () {
+    var box = $("#buildFilter"), rows = $$("#buildList > li"), count = $("#buildCount");
+    if (!box || !rows.length) return;
+    var btns = $$("button", box);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var skill = b.dataset.skill, n = 0;
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        rows.forEach(function (li) {
+          var on = !skill || li.dataset.skills.split(" ").indexOf(skill) >= 0;
+          li.hidden = !on;
+          li.classList.toggle("first-shown", on && n === 0);
+          if (on) n++;
+        });
+        count.textContent = skill ? n + " of " + rows.length : "";
+      });
+    });
   })();
 })();
