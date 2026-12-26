@@ -38,8 +38,9 @@ Brackets are 95% bootstrap intervals over players. Two things to read in it:
   For players who changed club, equal weights were level or slightly ahead in the top 8, and behind on MRR
   (0.187 against 0.210). The learned version stays the default because it won in validation and on MRR.
 
-**Do the numbers predict a transfer?** 1,469 real moves: AUC 0.632 against 0.612 for "how much did he play
-before". A weak signal, shown on the page as a warning light. **Does squad fit?** 182 moves into LaLiga and
+**Do the numbers predict a transfer?** 1,469 real moves: AUC 0.625 against 0.611 for "how much did he play
+before", a gain that could be chance (90% interval -0.005 to 0.032). A weak signal, shown on the page as a
+warning light. **Does squad fit?** 182 moves into LaLiga and
 the Premier League: 54% of the top half by fit became regulars, 36% of the bottom half. Details in
 [backtest.html](backtest.html).
 

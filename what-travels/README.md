@@ -84,7 +84,7 @@ python run.py freeze --again                         # writes the forecasts; ref
 python run.py score                                  # uses data/after_cut.csv
 python run.py score --rsoccer ../../RSoccer          # reads the matches again from a clone of RSoccer
 python run.py page
-python -m pytest                                     # 17 tests
+python -m pytest                                     # 18 tests
 node --test tests/*.test.js                          # the browser's copy of the model against the frozen file
 ```
 
@@ -98,8 +98,8 @@ average, that the published scores can be computed again, and that the numbers i
 * The scored players had about six full matches each. That is short, and luck is a large part of it.
 * The forecasts were computed in December 2026, from data up to the end of 2025-26. The first weeks of 2026-27 had been looked
   at while building; scoring uses only matches after them.
-* Scored twice. The first run used the club ids in `stints.csv`, which keep four digits, so some clubs shared an id (Newcastle and
-  Manchester United, for one). `travel/clubs.py` restores them. Same steps, run again from `choose`: 10%, 0% and 14% became 11%, 1%
+* Scored twice. The first run used the club ids in `stints.csv`, which then kept four digits, so some clubs shared an id (Newcastle and
+  Manchester United, for one). `travel/clubs.py` restores them, and the file itself was corrected later, with the same ids. Same steps, run again from `choose`: 10%, 0% and 14% became 11%, 1%
   and 17%. No setting was changed after seeing a score.
 * One pair of seasons to learn from. Loans count as moves. Injuries, a new coach and a new role are not in the data.
 * Israel has one full season in the data, so no forecast is given. Argentina and Brazil teach the model and are not in the

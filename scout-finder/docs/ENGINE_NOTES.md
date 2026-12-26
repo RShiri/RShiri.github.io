@@ -87,8 +87,9 @@ then a real browser.
 - `team_share` and `rating` were rounded to one decimal in the universe files, so a 4% share of a
   club's minutes read as 0% and the transfer-odds model saw 0.6 for anything from 0.55 to 0.65. Both
   now carry two decimals (`build._plain`), and the shipped files were corrected from `stints.csv`.
-- `stints.csv` and `transfers.csv` hold club ids at four significant digits (161728 as 1.617e+05).
-  The writers now keep ids whole; the files get exact ids at the next export, which needs the raw
-  match files. Nothing published reads club identity from these two files except the fold grouping of
-  the transfer back-test, where merged ids only make the folds stricter.
+- `stints.csv` and `transfers.csv` held club ids at four significant digits (161728 as 1.617e+05), so
+  68 clubs shared 19 ids. Fixed on 2026-12-27: the ids were put back by club name from the universe
+  files, every one of them rounds to the value it replaced, and `export_stints.write_csv` reads the ids
+  back and stops if a digit was lost. The only published result that used them was the fold grouping of
+  the transfer back-test: AUC 0.632 against 0.612 became 0.625 against 0.611 (BACKTEST.md).
 - 2024-25 has eleven leagues. The page used to say twelve for every season.

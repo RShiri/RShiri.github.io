@@ -2,7 +2,7 @@
 -- FotMob labels the calendar seasons of Argentina and Brazil "2024-25" for 2024, so those start in January
 -- and the others in August. Without this, a move from Brazil to Portugal looks like two clubs at once.
 --
--- The club's id comes from its name (see travel/clubs.py): the one in the file has lost its last digit. A club that is
+-- The club's id comes from its name (see travel/clubs.py): the one in the file used to lose its last digit. A club that is
 -- in no list gets an id of its own, below zero.
 CREATE OR REPLACE TABLE spells AS
 SELECT

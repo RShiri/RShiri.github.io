@@ -17,6 +17,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from pipeline.export_stints import write_csv
+
 from .options import player_clubs
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -90,9 +92,7 @@ def main() -> None:
     seasons = {t for t, _ in pairs} | {"2025-26"}  # 2025-26 carries the 12-league factors
     universes = {s: json.loads((DATA / f"universe_{s}.json").read_text(encoding="utf-8")) for s in seasons}
     out = pd.concat([with_features(transfers(pc, t, t1), stints, universes) for t, t1 in pairs])
-    for c in ("prev_team_id", "new_team_id"):    # ids keep every digit; "%.4g" is for measurements
-        out[c] = out[c].astype("Int64")
-    out.to_csv(DATA / "transfers.csv", index=False, float_format="%.4g")
+    write_csv(out, DATA / "transfers.csv", ids=("prev_team_id", "new_team_id"))
     print(out.groupby(["season_t", "status"]).size().unstack(fill_value=0).to_string())
     print("success rate:", out.groupby("season_t")["success"].mean().round(3).to_dict())
 

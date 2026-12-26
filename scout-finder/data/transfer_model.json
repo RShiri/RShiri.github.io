@@ -4,8 +4,8 @@
  "transfers": 1469,
  "success_rate": 0.4383934649421375,
  "success_share": 0.5,
- "auc": 0.6318821757952191,
- "auc_prev_share": 0.6121748541313758,
+ "auc": 0.6250592885375494,
+ "auc_prev_share": 0.6107058159232073,
  "intercept": -0.22167470065862743,
  "numeric": {
   "prev_share": {

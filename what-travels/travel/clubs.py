@@ -1,5 +1,6 @@
-"""Which club is it? stints.csv keeps four digits of FotMob's club id, so Newcastle (10261) and Manchester United (10260)
-became one club, and Parma and Queens Park Rangers another. Scout Finder's universe files hold the whole id next to the club's name and season.
+"""Which club is it? Until 27 December 2026 stints.csv kept four digits of FotMob's club id, so Newcastle (10261) and Manchester
+United (10260) became one club, and Parma and Queens Park Rangers another. This list of names and whole ids, from Scout Finder's
+universe files, was the way round it. The file now holds the same ids; the list stays because the published forecasts used it.
 
   python -m travel.clubs          # writes data/clubs.csv
 """

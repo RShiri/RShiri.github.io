@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
+
 from .sources import fotmob
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -26,10 +28,24 @@ def stints(season_rows):
     df["player_id"] = df["player_id"].str.extract(r"^(fotmob:\d+)")[0]
     totals = [c for c in fotmob.SUM_COLS.values() if c in df]
     cols = [c for c in USAGE if c in df] + totals
-    out = df[cols].sort_values(["player_id", "season", "league"]).reset_index(drop=True)
-    if "team_id" in out:                 # an id is not a measurement: "%.4g" would write 161728 as 1.617e+05
-        out["team_id"] = out["team_id"].astype("Int64")
-    return out
+    return df[cols].sort_values(["player_id", "season", "league"]).reset_index(drop=True)
+
+
+def write_csv(df: pd.DataFrame, path: Path, ids: tuple[str, ...]) -> None:
+    """Measurements at four significant digits, ids whole. Then read the ids back.
+
+    An id is not a measurement: "%.4g" writes 10261 (Newcastle) and 10260 (Manchester United)
+    both as 1.026e+04. Until December 2026 it did, and 68 clubs shared 19 ids.
+    """
+    df = df.astype({c: "Int64" for c in ids})
+    tmp = path.with_suffix(".tmp")
+    df.to_csv(tmp, index=False, float_format="%.4g")
+    back = pd.read_csv(tmp, usecols=list(ids), dtype="string")
+    for c in ids:
+        if not back[c].equals(df[c].astype("string").reset_index(drop=True)):
+            tmp.unlink()
+            raise SystemExit(f"{path.name}: {c} lost digits on the way to the file; the old file was kept")
+    tmp.replace(path)
 
 
 def main() -> None:
@@ -37,7 +53,7 @@ def main() -> None:
     if not paths:
         raise SystemExit("no match CSVs in data/fotmob/ - run pipeline.fetch_fotmob first")
     out = stints(fotmob.load_fetched(paths))
-    out.to_csv(DATA / "stints.csv", index=False, float_format="%.4g")
+    write_csv(out, DATA / "stints.csv", ids=("team_id",))
     print(f"{len(out)} stints, {out['player_id'].nunique()} players")
     print(out.groupby(["season", "league"]).size().unstack(fill_value=0).to_string())
 

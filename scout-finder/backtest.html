@@ -74,7 +74,7 @@ details { margin-top: 14px; } summary { cursor: pointer; color: var(--rs-accent)
       tiles: ["Transfers", "Reached half the minutes", "Missing the next season", "Stayed at their club"],
       verdict: "The result", metric: ["Prediction", "Brier (lower is better)", "Log loss (lower is better)", "AUC (higher is better)"],
       names: { base_rate: "Everyone gets the average", prev_share: "Previous club minutes share only", model: "Full model" },
-      read: function (g, m, s) { return "The full model ranks transfers a little better than knowing only how much he played before: AUC " + m.auc.toFixed(3) + " against " + s.auc.toFixed(3) + " (90% interval for the gain " + g.auc[0].toFixed(3) + " to " + g.auc[1].toFixed(3) + "). The probabilities are not clearly better: the Brier interval, " + g.brier[0].toFixed(3) + " to " + g.brier[1].toFixed(3) + ", includes zero. An AUC near 0.63 is a weak signal, useful as a screen and not as a verdict."; },
+      read: function (g, m, s) { return "The full model scores a little higher than knowing only how much he played before: AUC " + m.auc.toFixed(3) + " against " + s.auc.toFixed(3) + ". That gain could be chance: its 90% interval, " + g.auc[0].toFixed(3) + " to " + g.auc[1].toFixed(3) + ", includes zero. So does the Brier interval, " + g.brier[0].toFixed(3) + " to " + g.brier[1].toFixed(3) + ". An AUC near 0.6 is a weak signal, useful as a screen and not as a verdict."; },
       ev: function () { return "Evaluated by " + D.evaluation.replace("5-fold CV", "5-fold cross-validation") + ", on this season pair only. Success: at least 50% of the new club's minutes from the player's first appearance."; },
       desc: "Who succeeds", groups: { direction: "By direction", age: "By age", value: "By market value" },
       labels: { up: "To a stronger league", same: "Same league", down: "To a weaker league", unknown: "Unknown" },
@@ -85,7 +85,7 @@ details { margin-top: 14px; } summary { cursor: pointer; color: var(--rs-accent)
       steps: function () { return [
         ["The trap: only seeing the transfers that worked.", "Scout Finder's own data keeps only players with 900+ minutes, so a test built on it would only see movers who kept playing. That hides exactly the failures: the player who moved and then sat on the bench. Every player who appeared at all is in here instead. Even among players with 900+ minutes in both seasons, 35% of movers played under half the minutes the next season, against 23% of players who stayed."],
         ["Only what a club knew on the day of the move.", "The model sees the season before the transfer: minutes share, age, market value, rating, overall score, position and the step up or down in league strength. Nothing from after the move. The folds are grouped by destination club, so teammates' outcomes never sit on both sides."],
-        ["Measured against a simple rule, not against nothing.", "\"Bet on players who already play a lot\" is the rule to beat. The full model beats it, but only a little. If a club knows one thing about a target, it should be how much he plays now."],
+        ["Measured against a simple rule, not against nothing.", "\"Bet on players who already play a lot\" is the rule to beat. The full model scores a little higher, but not by enough to rule out chance. If a club knows one thing about a target, it should be how much he plays now."],
         ["Where it is used.", "In Scout Finder's squad fit, next to every candidate, as a warning light and not a verdict: a strong fit with low odds deserves a second look before anyone pays a fee."]
       ]; },
       limits: "Limits",
@@ -104,7 +104,7 @@ details { margin-top: 14px; } summary { cursor: pointer; color: var(--rs-accent)
       tiles: ["העברות", "הגיעו לחצי מהדקות", "לא מופיעים בעונה הבאה", "נשארו במועדון"],
       verdict: "התוצאה", metric: ["חיזוי", "Brier (נמוך יותר טוב)", "Log loss (נמוך יותר טוב)", "AUC (גבוה יותר טוב)"],
       names: { base_rate: "לכולם את הממוצע", prev_share: "רק חלק הדקות במועדון הקודם", model: "המודל המלא" },
-      read: function (g, m, s) { return "המודל המלא מדרג העברות קצת יותר טוב מאשר לדעת רק כמה השחקן שיחק קודם: AUC של " + m.auc.toFixed(3) + " לעומת " + s.auc.toFixed(3) + " (רווח של " + g.auc[0].toFixed(3) + " עד " + g.auc[1].toFixed(3) + " ברווח סמך של 90%). ההסתברויות לא טובות יותר באופן ברור: רווח הסמך של Brier, ‏" + g.brier[0].toFixed(3) + " עד " + g.brier[1].toFixed(3) + ", כולל אפס. AUC של כ־0.63 הוא סיגנל חלש: טוב לסינון ראשוני, לא לפסק דין."; },
+      read: function (g, m, s) { return "המודל המלא מקבל ציון קצת יותר גבוה מאשר לדעת רק כמה השחקן שיחק קודם: AUC של " + m.auc.toFixed(3) + " לעומת " + s.auc.toFixed(3) + ". ייתכן שהיתרון מקרי: רווח הסמך שלו (90%), ‏" + g.auc[0].toFixed(3) + " עד " + g.auc[1].toFixed(3) + ", כולל אפס. כך גם רווח הסמך של Brier, ‏" + g.brier[0].toFixed(3) + " עד " + g.brier[1].toFixed(3) + ". AUC של כ־0.6 הוא סיגנל חלש: טוב לסינון ראשוני, לא לפסק דין."; },
       ev: function () { return "נבדק ב־cross-validation של 5 חלקים, מקובץ לפי מועדון היעד, על זוג העונות הזה בלבד. הצלחה: לפחות 50% מדקות המועדון החדש מההופעה הראשונה של השחקן."; },
       desc: "מי מצליח", groups: { direction: "לפי כיוון", age: "לפי גיל", value: "לפי שווי שוק" },
       labels: { up: "לליגה חזקה יותר", same: "באותה ליגה", down: "לליגה חלשה יותר", unknown: "לא ידוע" },
@@ -115,7 +115,7 @@ details { margin-top: 14px; } summary { cursor: pointer; color: var(--rs-accent)
       steps: function () { return [
         ["המלכודת: לראות רק את ההעברות שהצליחו.", "הנתונים של Scout Finder שומרים רק שחקנים עם 900 דקות ומעלה, ולכן בדיקה שנבנית עליהם הייתה רואה רק שחקנים שעברו והמשיכו לשחק. זה מסתיר בדיוק את הכישלונות: השחקן שעבר וישב על הספסל. כאן נכלל כל שחקן שעלה למגרש. גם בין מי ששיחק 900 דקות ומעלה בשתי העונות, 35% ממי שעבר שיחק פחות מחצי מהדקות בעונה שאחרי, לעומת 23% ממי שנשאר."],
         ["רק מה שמועדון ידע ביום המעבר.", "המודל רואה את העונה שלפני ההעברה: חלק הדקות, גיל, שווי שוק, ציון, ציון כולל, עמדה, והמעבר לליגה חזקה או חלשה יותר. שום דבר מאחרי המעבר. החלוקה לחלקים מקובצת לפי מועדון היעד, כך שתוצאות של חברים לקבוצה לא נמצאות משני הצדדים."],
-        ["השוואה לכלל פשוט, לא לכלום.", "\"להמר על שחקנים שכבר משחקים הרבה\" הוא הכלל שצריך לנצח. המודל המלא מנצח אותו, אבל רק בקצת. אם מועדון יודע דבר אחד על שחקן, זה צריך להיות כמה הוא משחק עכשיו."],
+        ["השוואה לכלל פשוט, לא לכלום.", "\"להמר על שחקנים שכבר משחקים הרבה\" הוא הכלל שצריך לנצח. המודל המלא מקבל ציון קצת יותר גבוה, אבל לא במידה ששוללת מקריות. אם מועדון יודע דבר אחד על שחקן, זה צריך להיות כמה הוא משחק עכשיו."],
         ["איפה זה בשימוש.", "בהתאמה לסגל ב־Scout Finder, ליד כל מועמד, כנורת אזהרה ולא כפסק דין: התאמה גבוהה עם סיכוי נמוך שווה בדיקה נוספת לפני שמשלמים על שחקן."]
       ]; },
       limits: "מגבלות",
