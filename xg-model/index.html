@@ -1,9 +1,16 @@
+<!DOCTYPE html>
 <html lang="en" class="rs-page rs-explainer" data-rs-styles="c a d">
 <meta charset="utf-8" />
 <title>How This Model Decides What a Shot Is Worth</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="stylesheet" href="/assets/brand/brand.css" />
-<script src="/assets/brand/brand.js"></script>
+<meta name="description" content="What makes a shot worth 0.36 of a goal? How my xG and xA models work, step by step, and how they did on the goals of a new season." />
+<meta property="og:title" content="How This Model Decides What a Shot Is Worth" />
+<meta property="og:description" content="What makes a shot worth 0.36 of a goal? How my xG and xA models work, step by step, and how they did on the goals of a new season." />
+<meta property="og:image" content="https://rshiri.github.io/assets/img/og-card.png" />
+<link rel="canonical" href="https://rshiri.github.io/xg-model/" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/brand/brand.css" />
+<script src="../assets/brand/brand.js"></script>
 <style>
 /* ---------------------------------------------------------------------
    Fonts — inlined as data URIs (CSP blocks external font requests).
@@ -365,7 +372,7 @@ details.fold>.fold-body{ padding:0 20px 20px; }
   .numline .step{ min-width:100px; padding:8px 12px; }
 }
 </style>
-<link rel="stylesheet" href="/assets/brand/pages-theme.css" />
+<link rel="stylesheet" href="../assets/brand/pages-theme.css" />
 
 <div class="hero">
   <div class="hero-glow"></div>
@@ -566,10 +573,10 @@ details.fold>.fold-body{ padding:0 20px 20px; }
 
 <section class="tight" id="calibration-check">
   <div class="prose">
-    <div class="eyebrow">the receipts &mdash; a season the model never saw</div>
+    <div class="eyebrow">the receipts: shots from a new season</div>
     <h2 style="font-size:34px;">Does it hold up on new matches?</h2>
     <p style="margin-top:18px; font-size:15.5px; color:var(--paper-dim); line-height:1.65;">
-      The model was trained on 7 July 2026. Every shot below is from the 2026&ndash;27 season, which it never saw:
+      The model was trained on 7 July 2026. Every shot below is from the 2026&ndash;27 season, played after that:
       <b style="color:var(--paper)">14,955 shots</b> in La Liga, the Premier League, the Champions League and Serie A.
       It predicted <b style="color:var(--paper)">1,618</b> goals; <b style="color:var(--paper)">1,590</b> were scored.
       Shots are grouped by their xG, and each dot shows how often that group really went in.
@@ -581,6 +588,10 @@ details.fold>.fold-body{ padding:0 20px 20px; }
         <b style="color:var(--paper)">0.074</b>, against <b style="color:var(--paper)">0.095</b> for a guess of the average rate on every shot.
         One Champions League match (Fenerbahçe v Slavia Prague, 30 shots) is left out: it only has FotMob's data so far,
         so its xG is FotMob's, not this model's.</p>
+      <p class="chart-caption">One thing to know about this check: on 3 September the copy of the model that values La Liga and Serie A
+        was retrained with the first 30 La Liga matches of this season, so 752 of these shots were not new to it.
+        Without those 30 matches the picture is the same:
+        <b style="color:var(--paper)">1,537</b> predicted, <b style="color:var(--paper)">1,506</b> scored, on 14,193 shots.</p>
       <table class="cal-table" id="holdout-table">
         <thead><tr><th>Competition</th><th>Shots</th><th>xG</th><th>Goals</th></tr></thead>
         <tbody>
@@ -1366,4 +1377,4 @@ details.fold>.fold-body{ padding:0 20px 20px; }
 })();
 </script>
 <script src="content-he.js"></script>
-<script src="/assets/brand/pages-he.js"></script>
+<script src="../assets/brand/pages-he.js"></script>

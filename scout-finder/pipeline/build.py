@@ -173,9 +173,12 @@ def _present(x) -> bool:
 
 
 def _plain(x):
-    """numpy scalars -> JSON-friendly Python values (ages and values as ints)."""
-    if isinstance(x, (np.integer, np.floating)):
-        return int(x) if float(x).is_integer() else round(float(x), 1)
+    """JSON-friendly Python values: whole numbers as ints, the rest to 2 decimals.
+
+    One decimal turned a 4% share of the club's minutes into 0 and every rating into 7.1.
+    """
+    if isinstance(x, (int, float, np.integer, np.floating)):
+        return int(x) if float(x).is_integer() else round(float(x), 2)
     return x
 
 

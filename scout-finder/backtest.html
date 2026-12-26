@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Transfer Back-test · Ram Shiri</title>
-<meta name="description" content="Does what we know about a player predict whether his transfer works out? A back-test on 1,469 real moves, and of the squad-fit score on 182 moves into La Liga and Premier League clubs." />
+<title>Scout Finder, tested · Ram Shiri</title>
+<meta name="description" content="Three checks against what really happened: 1,469 transfers, a squad-fit score on 182 moves, and whether a look-alike search can find the same player a season later among everyone at his position." />
 <meta name="author" content="Ram Shiri" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="/assets/brand/brand.css" />
-<script src="/assets/brand/brand.js"></script>
+<link rel="stylesheet" href="../assets/brand/brand.css" />
+<script src="../assets/brand/brand.js"></script>
 <style>
 html[data-site-style] { color-scheme: dark; }
 html[data-site-style="d"] { color-scheme: light; --hi: #0b7a3e; --lo: #c20f33; }
@@ -47,13 +47,24 @@ ul, ol { margin: 0; padding-inline-start: 20px; max-width: 72ch; }
 ol b { color: var(--rs-ink); }
 li { margin-bottom: 8px; }
 footer { padding: 24px 0 48px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; max-width: none; }
+.toc li { margin: 0; }
+.toc a { display: block; padding: 9px 13px; border: 1px solid var(--rs-line-strong); color: var(--rs-ink); text-decoration: none; }
+.toc a:hover { border-color: var(--rs-accent); }
+:is(a, summary, [tabindex="0"]):focus-visible { outline: 2px solid var(--rs-accent); outline-offset: 2px; }
+.tile b small { font-size: 15px; font-weight: 600; color: var(--rs-body); }
+.fill.now { background: var(--rs-muted); } .fill.none { background: var(--rs-line-strong); }
+.trio { margin-bottom: 20px; } .trio h4 { margin: 0 0 8px; font: 600 15px/1.35 var(--rs-text); color: var(--rs-ink); }
+.trio .note { font-weight: 400; }
+section h3 { margin: 22px 0 8px; font: 600 17px/1.3 var(--rs-display); color: var(--rs-ink); }
+details { margin-top: 14px; } summary { cursor: pointer; color: var(--rs-accent); padding: 4px 0; }
 </style>
 </head>
 <body>
 <main class="wrap" id="app"><p>Loading…</p></main>
 <script>
 (function () {
-  var D, F, lang = "en";
+  var D, F, E, lang = "en";
   var pct = function (x) { return Math.round(x * 100) + "%"; };
   var num = function (x) { return x.toLocaleString("en-US"); };
   var T = {
@@ -163,17 +174,19 @@ footer { padding: 24px 0 48px; }
     }).join("");
     document.getElementById("app").dir = lang === "he" ? "rtl" : "ltr";
     document.getElementById("app").innerHTML =
-      '<header><a href="./">' + t.back + '</a><div class="kicker" style="margin-top:18px">' + t.kicker + "</div><h1>" + t.title + "</h1><p>" + t.lead() + "</p></header>" +
-      '<section><div class="tiles">' + tiles + "</div></section>" +
+      '<header><a href="./">' + t.back + '</a><div class="kicker" style="margin-top:18px">' + t.kicker + "</div><h1>" + t.title + "</h1><p>" + t.lead() + "</p>" +
+      '<nav aria-label="On this page"><ul class="toc"><li><a href="#transfers">Transfers</a></li><li><a href="#squad-fit">Squad fit</a></li><li><a href="#look-alikes">Look-alikes</a></li></ul></nav></header>' +
+      '<section id="transfers"><div class="tiles">' + tiles + "</div></section>" +
       "<section><h2>" + t.story + "</h2><ol>" + t.steps().map(function (x) { return "<li><b>" + x[0] + "</b> " + x[1] + "</li>"; }).join("") + "</ol></section>" +
-      "<section><h2>" + t.verdict + '</h2><p>' + t.read(D.model_minus_prev_share, m.model, m.prev_share) + '</p><div class="scroll"><table dir="ltr"><thead><tr>' +
-      t.metric.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + '</tbody></table></div><p class="note" style="margin-top:12px">' + t.ev() + "</p></section>" +
-      fitSection(F) +
+      "<section><h2>" + t.verdict + '</h2><p>' + t.read(D.model_minus_prev_share, m.model, m.prev_share) + '</p><div class="scroll" tabindex="0" role="region" aria-label="Transfer model results"><table dir="ltr"><thead><tr>' +
+      t.metric.map(function (h) { return "<th scope=col>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + '</tbody></table></div><p class="note" style="margin-top:12px">' + t.ev() + "</p></section>" +
       "<section><h2>" + t.desc + '</h2><div class="charts">' + charts + '</div><p class="note">' + t.overall() + "</p></section>" +
-      "<section><h2>" + t.calib + "</h2><p>" + t.calibText + '</p><div class="calib">' + calibration(D.calibration, t) + '<div class="scroll"><table><thead><tr>' +
-      t.calTable.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + cal + "</tbody></table></div></div></section>" +
-      "<section><h2>" + t.limits + "</h2><ul>" + t.lim().map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></section>";
-    if (F && !jumped && location.hash === "#squad-fit") { jumped = true; document.getElementById("squad-fit").scrollIntoView(); }
+      "<section><h2>" + t.calib + "</h2><p>" + t.calibText + '</p><div class="calib">' + calibration(D.calibration, t) + '<div class="scroll" tabindex="0" role="region" aria-label="Predicted against happened"><table><thead><tr>' +
+      t.calTable.map(function (h) { return "<th scope=col>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" + cal + "</tbody></table></div></div></section>" +
+      "<section><h2>" + t.limits + "</h2><ul>" + t.lim().map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></section>" + fitSection(F) + alikeSection(E);
+    // The sections are drawn after the data arrives, so the browser cannot jump to #squad-fit by itself.
+    var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target && !jumped && (target.id === "transfers" || (F && E))) { jumped = true; target.scrollIntoView(); }
   }
   var jumped = false;
 
@@ -195,13 +208,66 @@ footer { padding: 24px 0 48px; }
       "<p>Scout Finder's squad fit says how well a player suits a club: half style match, half need against the club's current starters at his position. Here it is scored for every move into a La Liga or Premier League club in " + F.season + ", using only that season's data: " + F.moves + " moves into " + F.clubs + " clubs, of which " + pct(F.success_rate) + " became regulars.</p>" +
       '<div class="charts"><div class="chart"><h3>Became a regular</h3>' + bars(rows, T.en) + '</div><div class="chart"><h3>By quarter of fit</h3>' + bars(qrows, T.en) + "</div></div>" +
       '<p style="margin-top:16px">Moves with a higher fit worked out more often: ' + pct(h.top.success) + " against " + pct(h.bottom.success) + " (90% interval for the gap " + pct(h.gap_ci90[0]) + " to " + pct(h.gap_ci90[1]) + "). But the signal is modest, and most of it is need and the player's own quality: fit and overall score correlate " + F.corr_fit_score.toFixed(2) + ", and style on its own is weak. Added to the transfer-odds model above, it does not improve it on this sample. So on the page, fit is a first filter and the odds sit next to it.</p>" +
-      '<div class="scroll"><table dir="ltr"><thead><tr><th>Score (no fitting)</th><th>AUC</th><th>90% interval</th></tr></thead><tbody>' + trs + "</tbody></table></div>" +
+      '<div class="scroll" tabindex="0" role="region" aria-label="Squad fit results"><table dir="ltr"><thead><tr><th>Score (no fitting)</th><th>AUC</th><th>90% interval</th></tr></thead><tbody>' + trs + "</tbody></table></div>" +
       '<p class="note" style="margin-top:12px">Raw scores, nothing fitted, so there is no cross-validation to do; the intervals come from 4,000 bootstrap draws. ' + F.moves + " moves is a small sample. Players need 900+ minutes in " + F.season + " to have a profile. The test pair waits for the end of 2026-27, like the main back-test.</p></section>";
+  }
+
+  /* Look-alikes (pipeline/embedding.py -> data/embedding_eval.json). English only for now. */
+  function alikeSection(E) {
+    if (!E || !E.test) return "";
+    var T_ = E.test, V = E.validation, A = T_.all, M = T_.changed_club, G = T_.changed_league, d3 = function (x) { return x.toFixed(3); };
+    var ci = function (x) { return pct(x[0]) + " to " + pct(x[1]); }, pts = function (x) { return Math.round(100 * x[0]) + " to " + Math.round(100 * x[1]) + " points"; };
+    var names = { learned: "Learned (45 statistics, learned weights)", same_stats_not_learned: "The same 45 statistics, all weighted equally", current: "Same numbers (8 to 10 profile metrics)", naive: "Closest overall score", random: "Random order" };
+    var bar = function (label, v, cls, tip) { return '<div class="bar" title="' + tip + '"><div class="bar-label"><span>' + label + "</span><b>" + pct(v) + '</b></div><div class="track"><div class="fill ' + cls + '" style="width:' + 100 * v + '%"></div></div></div>'; };
+    var trio = function (name, c) {
+      return '<div class="trio"><h4>' + name + ' <span class="note">n=' + num(c.n) + "</span></h4>" + ["learned", "current"].map(function (k) {
+        return bar({ learned: "Learned", current: "Same numbers" }[k], c.methods[k].hit8, { learned: "", current: "now" }[k], "95% interval " + ci(c.ci95[k].hit8)); }).join("") + bar("Random order", c.random.hit8, "none", "by chance") + "</div>";
+    };
+    var table = function (c, name) {
+      return '<div class="scroll" tabindex="0" role="region" aria-label="' + name + '"><table><thead><tr><th scope="col">Method</th><th scope="col">First (hit@1)</th><th scope="col">Top 8 (hit@8)</th><th scope="col">95% interval</th><th scope="col">MRR</th></tr></thead><tbody>' +
+        ["learned", "same_stats_not_learned", "current", "naive", "random"].map(function (k) {
+          var m = k === "random" ? c.random : c.methods[k];
+          return '<tr class="' + (k === "learned" ? "model" : "") + '"><td>' + names[k] + "</td><td>" + (100 * m.hit1).toFixed(1) + "%</td><td>" + (100 * m.hit8).toFixed(1) + "%</td><td>" + (k === "random" ? "" : ci(c.ci95[k].hit8)) + "</td><td>" + d3(m.mrr) + "</td></tr>";
+        }).join("") + "</tbody></table></div>";
+    };
+    var band = T_.hit8_by_minutes_next_season, posn = T_.hit8_by_position;
+    var small = function (o, head) {
+      return '<div class="scroll" tabindex="0" role="region" aria-label="' + head + '"><table><thead><tr><th scope="col">' + head + '</th><th scope="col">Players</th><th scope="col">Learned</th><th scope="col">45 equal</th><th scope="col">Same numbers</th></tr></thead><tbody>' +
+        Object.keys(o).map(function (k) { return "<tr><td>" + k + "</td><td>" + num(o[k].n) + "</td><td>" + pct(o[k].learned) + "</td><td>" + pct(o[k].same_stats_not_learned) + "</td><td>" + pct(o[k].current) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    };
+    var gain = A.ci95.learned_minus_current.hit8, own = A.ci95.learned_minus_same_stats_not_learned.hit8, thinBand = band["under 450"], thickBand = band["900-1799"];
+    return '<section id="look-alikes"><h2>Look-alikes: can a player find himself a season later?</h2>' +
+      "<p>Nobody can say for sure who plays like Pedri. But everybody agrees that Pedri plays like Pedri. So the test hides the name: take a player's " + T_.query + " numbers, rank every player of his position in " + T_.target + " by likeness, and see where he himself comes up. A search that cannot find the same man a year later is not finding style.</p>" +
+      '<div class="tiles"><div class="tile"><b>' + pct(A.methods.learned.hit8) + "</b>of players are in their own top 8, learned</div><div class=\"tile\"><b>" + pct(A.methods.current.hit8) + "</b>with the first version, same numbers</div><div class=\"tile\"><b>" + pct(M.methods.learned.hit8) + " <small>v " + pct(M.methods.current.hit8) + "</small></b>for the " + M.n + " who changed club</div><div class=\"tile\"><b>" + pct(A.random.hit8) + "</b>by chance</div></div>" +
+      "<h3>The result, players who stayed and players who moved</h3>" +
+      '<div class="charts"><div>' + trio("Stayed at his club", T_.stayed) + trio("Changed club", M) + "</div><div>" + trio("Changed league (also counted in changed club)", G) + trio("Everyone", A) + "</div></div>" +
+      "<p>The learned version finds the same player in the top 8 about twice as often: a gain of " + pts(gain) + " (95% interval). Moves are the honest hard case, because a player who stays keeps his team's style in his numbers. There the gain is " + pts(M.ci95.learned_minus_current.hit8) + ". When a player changes league everything is harder: " + pct(G.methods.learned.hit8) + " against " + pct(G.methods.current.hit8) + ".</p>" +
+      "<h3>What did not work as hoped</h3>" +
+      "<p>Most of the gain comes from reading 45 statistics instead of about ten, not from the learning. The same 45, all weighted equally, reach " + pct(A.methods.same_stats_not_learned.hit8) + " in the test, and the gap between the two (" + (100 * own[0]).toFixed(1) + " to " + (100 * own[1]).toFixed(1) + " points) includes zero. In validation, on two full seasons, learning added a clear " + pts(V.all.ci95.learned_minus_same_stats_not_learned.hit8) +
+      ". The likely reason is minutes: " + T_.target + " is about two months old in Europe, and the weights were learned on players with 900 minutes or more. Where the next season already has 900 to 1,799 minutes, learning helps (" + pct(thickBand.learned) + " against " + pct(thickBand.same_stats_not_learned) + "); under 450 minutes it hurts (" + pct(thinBand.learned) + " against " + pct(thinBand.same_stats_not_learned) + "). For players who changed club, equal weights put " + pct(M.methods.same_stats_not_learned.hit8) + " in the top 8 against " + pct(M.methods.learned.hit8) + ", while the learned version ranks the right man higher on average (MRR " + d3(M.methods.learned.mrr) + " against " + d3(M.methods.same_stats_not_learned.mrr) + "). It stays the default because it won in validation and on MRR.</p>" +
+      "<h3>All methods, everyone</h3>" + table(A, "All methods, everyone") + "<h3>All methods, players who changed club</h3>" + table(M, "All methods, players who changed club") +
+      '<p class="note" style="margin-top:12px">MRR is the mean of 1 divided by the rank: 1.000 would be first place every time. Intervals resample players, 2,000 draws. ' + num(T_.in_both_seasons) + " players are in both seasons; " + num(T_.same_position) + " kept their position group and are tested. The median tested player has " + num(T_.target_median_minutes) + " minutes in " + T_.target + ".</p>" +
+      "<details><summary>By minutes and by position (top 8)</summary>" + small(band, "Minutes in " + T_.target) + '<div style="height:16px"></div>' + small(posn, "Position") + "</details>" +
+      "<h3>How it works, in plain words</h3><ol>" +
+      "<li><b>Read everything.</b> 45 season statistics per 90 minutes (17 for goalkeepers), compared with the same position in the same season. A number built on few minutes is pulled toward average.</li>" +
+      "<li><b>Learn what sticks.</b> For " + num(V.same_position) + " players seen in both " + V.query + " and " + V.target + ", measure how much each statistic moves for the same man from one season to the next, and how much it differs between men. Directions where men differ and one man stays put get the weight. This is linear discriminant analysis with one class per player, down to " + E.chosen.dims + " numbers.</li>" +
+      "<li><b>Score a pair.</b> How much more likely are these two profiles if they are one man than if they are two? That log-likelihood ratio is the ranking.</li></ol>" +
+      "<h3>How the test was kept fair</h3><ul>" +
+      "<li>Club, league, league strength, minutes share, age, value, name and id are not inputs.</li>" +
+      "<li>The method, its size and its settings (" + E.grid.length + " combinations) were chosen by 5-fold cross-validation on " + V.query + " to " + V.target + ", taking the smallest model within one standard error of the best. " + T_.query + " to " + T_.target + " did not take part in the choice and was scored with that one model.</li>" +
+      "<li>Did it just learn clubs? In " + E.club_echo.season + ", " + (100 * E.club_echo.learned).toFixed(1) + "% of learned look-alikes are team-mates, against " + (100 * E.club_echo.current).toFixed(1) + "% for same numbers and " + (100 * E.club_echo.random).toFixed(1) + "% by chance. A little of a team's style is in both.</li></ul>" +
+      "<h3>Limits</h3><ul>" +
+      "<li>Finding the same man is a stand-in for finding a similar one. It is a fair test of a likeness score, not proof that the second name on the list would do the job.</li>" +
+      "<li>Only players with a profile in both seasons are tested. The ones who dropped out of the data, often because they stopped playing, are not.</li>" +
+      "<li>" + num(T_.in_both_seasons - T_.same_position) + " players changed position group between the seasons and are left out, because each position is searched on its own.</li>" +
+      "<li>Israel publishes no xG, so those statistics count as average for its players.</li>" +
+      "<li>The test should be run again when " + T_.target + " ends.</li></ul></section>";
   }
 
   window.addEventListener("sitelangchange", function (e) { lang = e.detail === "he" ? "he" : "en"; render(); });
   lang = document.documentElement.getAttribute("data-site-lang") === "he" ? "he" : "en";
-  fetch("data/backtest_train.json").then(function (r) { return r.json(); }).then(function (d) { D = d; render(); });
+  fetch("data/backtest_train.json").then(function (r) { return r.json(); }).then(function (d) { D = d; render(); }).catch(function () { document.getElementById("app").innerHTML = '<p style="padding:40px 0">The results did not load. Reload the page to try again.</p>'; });
+  fetch("data/embedding_eval.json").then(function (r) { return r.json(); }).then(function (d) { E = d; render(); }).catch(function () {});
   fetch("data/squad_fit_backtest.json").then(function (r) { return r.json(); }).then(function (d) { F = d; render(); }).catch(function () {});
 })();
 </script>
