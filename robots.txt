@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://rshiri.github.io/sitemap.xml
 Sitemap: https://rshiri.github.io/RSoccer/sitemap.xml

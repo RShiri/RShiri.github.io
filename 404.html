@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-rs-styles="c a d">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found · Ram Shiri</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<!-- absolute paths on purpose: GitHub Pages shows this file at whatever address was not found -->
+<link rel="stylesheet" href="/assets/brand/brand.css" />
+<script src="/assets/brand/brand.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--rs-bg, #050b14); color: var(--rs-body, #a9c6d3); font: 400 17px/1.6 var(--rs-text, sans-serif); }
+main { max-width: 1000px; margin: 0 auto; padding: clamp(40px, 9vh, 96px) 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; }
+h1 { margin: 0; font: 700 clamp(44px, 7vw, 84px)/.95 var(--rs-display, sans-serif); text-transform: uppercase; color: var(--rs-ink, #e8f8ff); }
+html:is([data-site-style="a"], [data-site-style="d"]) h1 { font-style: italic; font-weight: 800; }
+p { margin: 20px 0 0; max-width: 44ch; }
+ul { list-style: none; margin: 26px 0 0; padding: 0; border-bottom: 1px solid var(--rs-line, #22303c); }
+li { border-top: 1px solid var(--rs-line, #22303c); }
+li a { display: flex; justify-content: space-between; padding: 13px 0; color: var(--rs-ink, #e8f8ff); font-weight: 600; text-decoration: none; }
+li a::after { content: "\2192"; color: var(--rs-accent, #4df0ff); }
+li a:hover { color: var(--rs-accent, #4df0ff); }
+a:focus-visible { outline: 2px solid var(--rs-accent, #4df0ff); outline-offset: 3px; }
+svg { width: 100%; height: auto; display: block; }
+@media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr); } svg { max-width: 360px; } }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Off target</h1>
+    <p>There is no page at this address. It may have moved, or the link has a typo.</p>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/scout-finder/">Scout Finder</a></li>
+      <li><a href="/RSoccer/">RSoccer</a></li>
+      <li><a href="/xg-model/">xG model</a></li>
+    </ul>
+  </div>
+  <svg viewBox="0 0 360 260" role="img" aria-label="A shot going wide of the goal">
+    <g fill="none" stroke="var(--rs-line-strong, #3a5563)" stroke-width="2">
+      <path d="M10 40H350M60 40v110h240V40M120 40v44h120V40M126 150a60 60 0 0 0 108 0" />
+      <path d="M148 40V22h64v18" stroke="var(--rs-ink, #e8f8ff)" />
+    </g>
+    <path d="M186 214 262 26" fill="none" stroke="var(--rs-accent, #4df0ff)" stroke-width="2.5" stroke-dasharray="7 6" />
+    <circle cx="186" cy="214" r="9" fill="var(--rs-accent, #4df0ff)" />
+    <path d="m255 14 14 14m0-14-14 14" stroke="var(--rs-accent, #4df0ff)" stroke-width="2.5" />
+  </svg>
+</main>
+</body>
+</html>
