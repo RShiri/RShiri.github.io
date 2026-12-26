@@ -137,6 +137,27 @@ components:
 
 # Design System: Ram Shiri Portfolio
 
+> **Read this first (December 2026).** The live site has three designs, not the graphite one described below, which
+> is kept as history: its rules on restraint, hairlines and honest copy still apply, its colours and fonts do not.
+>
+> | | C "HUD" (default) | A "Matchday" | D "Daylight" |
+> |---|---|---|---|
+> | File | `styles.css` | `style-a.css` | `style-a.css` + `style-d.css` |
+> | Ground, signal | navy, cyan `#4df0ff` | near-black, lime `#d7ff3a` | white, dark green `#456b00`; soft sage only in the hero and contact |
+> | Type | Chakra Petch, IBM Plex Sans | Barlow Condensed italic, Barlow | as A |
+> | Shapes | hairlines and corner brackets | plates with a chamfered corner, skewed buttons | as A |
+>
+> Anything new goes in `sampler.css` and uses only the shared variables (`--ink --body --muted --c --line --line-strong
+> --panel --bg --accent-soft --accent-ink --font --text`), so all three get it at once. Where the condensed font of A and D
+> needs a bigger size, use `html:is([data-style="a"], [data-style="d"])`.
+>
+> - **Numbers:** display font, tabular figures, with a plain-language label under them. Never a number without what it counts.
+> - **Needs list ("What I bring"):** a heading that stays while a ruled list scrolls beside it. Rows, not cards.
+> - **Flow diagram:** five stages across above 1000px, one rail down below it. The arrow lives in the gap. The check stage is the only filled number.
+> - **Charts:** one text summary on the SVG, no focus stop per dot; Previous and Next buttons walk the dots, and a list holds the same data where that is cheap.
+> - **Scrolling strips:** no visible scrollbar, a fade at an edge only while there is more behind it, and never a script that scrolls the page.
+> - **Phone menu:** below 1200px the links and the design switch fold into a panel under the bar.
+
 ## Overview
 
 **Creative North Star: "The Engineered Sheet"**
