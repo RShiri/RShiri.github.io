@@ -74,3 +74,13 @@ def test_what_the_pages_say_about_the_back_test():
     assert index.count("a gain that could be chance") == 2
     assert f"AUC {auc['model']:.2f} against {auc['prev_share']:.2f}" in index
     assert f"AUC {auc['model']:.3f} against {auc['prev_share']:.3f}" in re.sub(r"\s+", " ", readme)
+
+
+def test_movers_and_stayers_with_900_minutes_twice():
+    def main_club(season):
+        ps = json.loads((DATA / f"universe_{season}.json").read_text(encoding="utf-8"))["players"]
+        return {p["id"].split("@")[0]: p for p in sorted(ps, key=lambda p: p["minutes"])}
+    a, b = main_club("2024-25"), main_club("2025-26")
+    under = {moved: [b[i]["team_share"] < 0.5 for i in a if i in b and (a[i]["team_id"] != b[i]["team_id"]) == moved] for moved in (True, False)}
+    moved, stayed = (round(100 * sum(under[k]) / len(under[k])) for k in (True, False))
+    assert f"{moved}% of movers played under half the minutes the next season, against {stayed}% of players who stayed" in (PAGE / "backtest.html").read_text(encoding="utf-8")
