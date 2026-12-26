@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="rs-page rs-data" data-rs-styles="c a d">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Football Data Warehouse · Ram Shiri</title>
+<meta name="description" content="4,374 matches, 114,104 shots and 4.3 million passes, taken from raw match files to tables that answer football questions. Python, DuckDB and SQL, with 28 data-quality checks and what they found." />
+<meta name="author" content="Ram Shiri" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/brand/brand.css" />
+<script src="../assets/brand/brand.js"></script>
+<link rel="stylesheet" href="page.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main class="wrap" id="main">
+
+<header class="top">
+  <h1>Football data warehouse</h1>
+  <p class="lead">This takes the raw match files behind RSoccer and turns them into clean tables that answer football questions. It is Python, DuckDB and plain SQL: it loads only the files that changed, checks the result 28 ways and writes down what it found.</p>
+  <dl class="tiles" id="tiles" aria-label="What it holds"></dl>
+  <p class="links"><a href="https://github.com/RShiri/rshiri.github.io/tree/main/data-platform">Code and README on GitHub</a> <a href="https://rshiri.github.io/RSoccer/">RSoccer, the site the files come from</a></p>
+</header>
+
+<section aria-labelledby="h-flow">
+  <h2 id="h-flow">From file to answer</h2>
+  <p>Each layer reads only the ones before it. Choose a table to see what it holds, what it reads and what depends on it.</p>
+  <div class="flow" id="flow"></div>
+  <div class="flow-info" id="flow-info" role="status"></div>
+</section>
+
+<section aria-labelledby="h-ask">
+  <h2 id="h-ask">Eight questions, with the SQL</h2>
+  <p>Computed by the last run<span id="ask-date"></span>. The page shows saved results; it does not query a live database.</p>
+  <div class="ask">
+    <div class="ask-pick">
+      <label class="ask-label" for="ask-select">Question</label>
+      <select id="ask-select"></select>
+      <ul id="ask-list"></ul>
+    </div>
+    <p class="sr" id="ask-status" role="status"></p>
+    <article class="answer" id="answer"><p>Loading the results…</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="h-checks">
+  <h2 id="h-checks">What the checks found</h2>
+  <p id="checks-lead"></p>
+  <div id="findings"></div>
+  <h3 id="h-passed"></h3>
+  <ul class="passed" id="passed" aria-labelledby="h-passed"></ul>
+</section>
+
+<section aria-labelledby="h-run">
+  <h2 id="h-run">The last runs</h2>
+  <p>A file is known by the hash of its content. The first run reads everything; after that, only changed files are loaded, and only the tables whose input or SQL changed are built again.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Run history"><table id="runs"></table></div>
+  <p class="note" id="run-note"></p>
+  <details class="fold"><summary>Every table in the last build</summary><div class="scroll" tabindex="0" role="region" aria-label="Tables in the last build"><table id="built"></table></div></details>
+</section>
+
+<section aria-labelledby="h-counts">
+  <h2 id="h-counts">What is in it</h2>
+  <p id="counts-lead"></p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Counts for each competition"><table id="counts"></table></div>
+  <p class="note">A player or club in two competitions is counted once in the total, so the columns add up to more. Goals include own goals.</p>
+</section>
+
+<section aria-labelledby="h-limits">
+  <h2 id="h-limits">Limits</h2>
+  <ul class="limits">
+    <li>It starts from RSoccer's published files, not from the raw scrapes, so the shot and pass definitions and the xG model are RSoccer's.</li>
+    <li>It runs on one machine when I start it. There is no scheduler and no server, because 350 MB of files do not need them.</li>
+    <li>Silver and gold tables are rebuilt whole when something under them changes. That takes about three seconds here; with much more data the big ones would have to be updated in parts.</li>
+    <li>Assist totals are left out: seasons before 2026-27 count fewer than were given.</li>
+    <li>Ligat HaAl comes from another source, without the order of play. It is loaded and checked, and left out of answers that mix leagues.</li>
+  </ul>
+</section>
+
+</main>
+<script src="page.js"></script>
+</body>
+</html>

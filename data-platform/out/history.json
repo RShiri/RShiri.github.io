@@ -1,7 +1,33 @@
 [
  {
-  "run_id": "20261226T015848Z",
-  "started_utc": "2026-12-26T01:58:48",
+  "run_id": "20261226T020553Z",
+  "started_utc": "2026-12-26T02:05:53",
+  "source": "39a2331d 2026-12-25",
+  "files": {
+   "files": 4401,
+   "new": 0,
+   "changed": 0,
+   "unchanged": 4401,
+   "removed": 0,
+   "bytes": 348216884
+  },
+  "models_built": 14,
+  "models_unchanged": 7,
+  "checks": {
+   "pass": 16,
+   "known finding": 12,
+   "fail": 0
+  },
+  "seconds": {
+   "load": 1.0,
+   "models": 3.4,
+   "checks": 0.2,
+   "total": 4.6
+  }
+ },
+ {
+  "run_id": "20261226T020532Z",
+  "started_utc": "2026-12-26T02:05:32",
   "source": "39a2331d 2026-12-25",
   "files": {
    "files": 4401,
@@ -26,8 +52,8 @@
   }
  },
  {
-  "run_id": "20261226T015839Z",
-  "started_utc": "2026-12-26T01:58:39",
+  "run_id": "20261226T020522Z",
+  "started_utc": "2026-12-26T02:05:22",
   "source": "39a2331d 2026-12-25",
   "files": {
    "files": 4401,
@@ -45,15 +71,15 @@
    "fail": 0
   },
   "seconds": {
-   "load": 4.6,
-   "models": 3.2,
+   "load": 5.7,
+   "models": 3.4,
    "checks": 0.2,
-   "total": 8.0
+   "total": 9.3
   }
  },
  {
-  "run_id": "20261226T015755Z",
-  "started_utc": "2026-12-26T01:57:55",
+  "run_id": "20261226T020435Z",
+  "started_utc": "2026-12-26T02:04:35",
   "source": "449bc4a8 2026-12-24",
   "files": {
    "files": 4401,
@@ -71,10 +97,10 @@
    "fail": 0
   },
   "seconds": {
-   "load": 40.6,
-   "models": 3.3,
+   "load": 43.0,
+   "models": 3.4,
    "checks": 0.2,
-   "total": 44.1
+   "total": 46.6
   }
  }
 ]

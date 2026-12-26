@@ -39,6 +39,8 @@ def run(con, checks, sample=5):
         cur = con.execute(c["sql"])
         cols = [d[0] for d in cur.description]
         rows = cur.fetchall()
+        if "\nORDER BY" not in c["sql"]:
+            rows.sort(key=repr)                        # the same rows in the same order every run, so the report's diff is real
         s = status(c["severity"], len(rows), c["known"])
         out.append({"check": c["check"], "title": c["title"], "kind": c["kind"], "severity": c["severity"], "status": s,
                     "rows": len(rows), "known": c["known"], "finding": c["finding"] if rows else "",

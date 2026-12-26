@@ -2,7 +2,7 @@
 -- grain: competition, season, club, player_id
 SELECT
   p.competition, p.season, t.team_id,
-  -- ids of two sources never mix: Sofascore's and WhoScored's numbers overlap
+  -- the prefix keeps two sources apart: nothing stops Sofascore and WhoScored from using the same number
   CASE c.events_source WHEN 'sofascore' THEN 'ss:' ELSE 'ws:' END || (p.record->>'pid')          AS player_id,
   p.record->>'name'                                                                              AS player_name,
   p.record->>'pos'                                                                               AS position,

@@ -8,7 +8,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.03,
+  "seconds": 0.04,
   "columns": [],
   "sample": []
  },
@@ -21,7 +21,7 @@
   "rows": 1,
   "known": 1,
   "finding": "Barcelona 4-0 Real Sociedad, March 2025: 33 shots to 0. The other counts of the match agree (0 shots, 1 touch in the box), so this is a real match and not missing data.",
-  "seconds": 0.004,
+  "seconds": 0.003,
   "columns": [
    "match_id",
    "competition",
@@ -52,7 +52,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.007,
+  "seconds": 0.009,
   "columns": [],
   "sample": []
  },
@@ -78,7 +78,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.001,
+  "seconds": 0.002,
   "columns": [],
   "sample": []
  },
@@ -143,7 +143,7 @@
     -4
    ],
    [
-    "4813705",
+    "4813708",
     "epl",
     "2025-26",
     34,
@@ -152,7 +152,7 @@
     -3
    ],
    [
-    "4813708",
+    "4813705",
     "epl",
     "2025-26",
     34,
@@ -171,7 +171,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.003,
+  "seconds": 0.002,
   "columns": [],
   "sample": []
  },
@@ -210,31 +210,31 @@
   "rows": 3,
   "known": 3,
   "finding": "Three pairs share a photo, such as Andrey Santos and Danilo Santos, because photos were matched by name. That is why a photo id is the last step when a line-up name is matched to a player.",
-  "seconds": 0.006,
+  "seconds": 0.009,
   "columns": [
    "photo_id",
    "players"
   ],
   "sample": [
    [
-    "477615",
+    "1372921",
     [
-     "Benito Ramirez",
-     "Sandro Ramirez"
+     "Andrey Santos",
+     "Danilo Santos"
     ]
    ],
    [
     "160844",
     [
-     "Samu Costa",
-     "Jaume Costa"
+     "Jaume Costa",
+     "Samu Costa"
     ]
    ],
    [
-    "1372921",
+    "477615",
     [
-     "Danilo Santos",
-     "Andrey Santos"
+     "Benito Ramirez",
+     "Sandro Ramirez"
     ]
    ]
   ]
@@ -248,7 +248,7 @@
   "rows": 251,
   "known": 251,
   "finding": "The Champions League seasons 2022-23 and 2023-24 were collected as results only (250 matches). The other one is the awarded match. They count for tables and are left out of everything built on shots.",
-  "seconds": 0.001,
+  "seconds": 0.002,
   "columns": [
    "competition",
    "season",
@@ -257,34 +257,34 @@
   ],
   "sample": [
    [
-    "ucl",
-    "2022-23",
-    "of-2022-23-050",
-    "1-1"
+    "ligat",
+    "2026-27",
+    "1000015285",
+    "0-3"
    ],
    [
     "ucl",
     "2022-23",
-    "of-2022-23-062",
-    "1-4"
+    "of-2022-23-001",
+    "4-0"
    ],
    [
     "ucl",
-    "2023-24",
-    "of-2023-24-008",
-    "1-3"
+    "2022-23",
+    "of-2022-23-002",
+    "4-1"
    ],
    [
     "ucl",
-    "2023-24",
-    "of-2023-24-050",
-    "1-0"
+    "2022-23",
+    "of-2022-23-003",
+    "2-1"
    ],
    [
     "ucl",
-    "2023-24",
-    "of-2023-24-025",
-    "3-2"
+    "2022-23",
+    "of-2022-23-004",
+    "0-3"
    ]
   ]
  },
@@ -307,6 +307,20 @@
   ],
   "sample": [
    [
+    "ws:name:abdul fatawu issahaku",
+    "Abdul Fatawu Issahaku",
+    "epl",
+    "2026-27",
+    10
+   ],
+   [
+    "ws:name:adria altimira",
+    "Adria Altimira",
+    "laliga",
+    "2026-27",
+    2
+   ],
+   [
     "ws:name:javi morcillo",
     "Javi Morcillo",
     "laliga",
@@ -319,20 +333,6 @@
     "ucl",
     "2026-27",
     1
-   ],
-   [
-    "ws:name:adria altimira",
-    "Adria Altimira",
-    "laliga",
-    "2026-27",
-    2
-   ],
-   [
-    "ws:name:abdul fatawu issahaku",
-    "Abdul Fatawu Issahaku",
-    "epl",
-    "2026-27",
-    10
    ]
   ]
  },
@@ -345,7 +345,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.001,
+  "seconds": 0.002,
   "columns": [],
   "sample": []
  },
@@ -371,7 +371,7 @@
   "rows": 5,
   "known": 5,
   "finding": "Four Champions League ties that went to extra time keep the score after 90 minutes: Inter 4-3 Barcelona is stored as 3-3. The fifth, Hapoel Petah Tikva 0-3 Maccabi Netanya, has a result and no events at all, so it is flagged as awarded.",
-  "seconds": 0.011,
+  "seconds": 0.01,
   "columns": [
    "match_id",
    "competition",
@@ -384,6 +384,16 @@
   ],
   "sample": [
    [
+    "1000015285",
+    "ligat",
+    "2026-27",
+    "Hapoel Petah Tikva",
+    "Maccabi Netanya",
+    "0-3",
+    "0-0",
+    false
+   ],
+   [
     "4723905",
     "ucl",
     "2024-25",
@@ -394,24 +404,14 @@
     true
    ],
    [
-    "5205736",
+    "4737578",
     "ucl",
-    "2025-26",
-    "Sporting CP",
-    "Bodø/Glimt",
-    "3-0",
-    "5-0",
+    "2024-25",
+    "Inter",
+    "Barcelona",
+    "3-3",
+    "4-3",
     true
-   ],
-   [
-    "1000015285",
-    "ligat",
-    "2026-27",
-    "Hapoel Petah Tikva",
-    "Maccabi Netanya",
-    "0-3",
-    "0-0",
-    false
    ],
    [
     "5161868",
@@ -424,13 +424,13 @@
     true
    ],
    [
-    "4737578",
+    "5205736",
     "ucl",
-    "2024-25",
-    "Inter",
-    "Barcelona",
-    "3-3",
-    "4-3",
+    "2025-26",
+    "Sporting CP",
+    "Bodø/Glimt",
+    "3-0",
+    "5-0",
     true
    ]
   ]
@@ -443,8 +443,8 @@
   "status": "known finding",
   "rows": 74,
   "known": 74,
-  "finding": "Past seasons keep one row for a player who moved, sometimes under the old club: Cole Palmer's 22 goals for Chelsea in 2023-24 are listed under Manchester City, where he played 19 minutes. gold.player_seasons counts from the line-ups and splits the season by club.",
-  "seconds": 0.002,
+  "finding": "Past seasons keep one row for a player who moved, sometimes under the old club: Cole Palmer's 22 goals for Chelsea in 2023-24 are listed under Manchester City, after 19 minutes there. gold.player_seasons counts from the line-ups and splits the season by club.",
+  "seconds": 0.001,
   "columns": [
    "competition",
    "season",
@@ -458,53 +458,53 @@
   "sample": [
    [
     "epl",
-    "2023-24",
-    "Cole Palmer",
-    "Manchester City",
-    19,
-    "Chelsea",
-    2775,
-    22
-   ],
-   [
-    "laliga",
-    "2023-24",
-    "Samu Aghehowa",
-    "Granada",
-    80,
-    "Deportivo Alavés",
-    2020,
-    9
+    "2022-23",
+    "Albert Sambi Lokonga",
+    "Arsenal",
+    214,
+    "Crystal Palace",
+    568,
+    0
    ],
    [
     "epl",
-    "2025-26",
-    "Eberechi Eze",
-    "Crystal Palace",
-    83,
+    "2022-23",
+    "Cedric Soares",
     "Arsenal",
-    1917,
-    7
+    34,
+    "Fulham",
+    223,
+    0
    ],
    [
-    "laliga",
-    "2025-26",
-    "Karl Etta Eyong",
-    "Villarreal",
-    265,
-    "Levante",
-    1547,
-    7
+    "epl",
+    "2022-23",
+    "Daniel James",
+    "Leeds United",
+    213,
+    "Fulham",
+    703,
+    2
    ],
    [
-    "laliga",
-    "2023-24",
-    "Portu",
-    "Getafe",
-    129,
-    "Girona",
-    1320,
-    7
+    "epl",
+    "2022-23",
+    "Jack Stephens",
+    "Southampton",
+    53,
+    "AFC Bournemouth",
+    1249,
+    0
+   ],
+   [
+    "epl",
+    "2022-23",
+    "Leander Dendoncker",
+    "Wolverhampton Wanderers",
+    231,
+    "Aston Villa",
+    774,
+    0
    ]
   ]
  },
@@ -517,7 +517,7 @@
   "rows": 3,
   "known": 3,
   "finding": "Three ties, the 2026 final among them. The fixture list has no penalty score for them, the match files do, so the warehouse reads it from there.",
-  "seconds": 0.028,
+  "seconds": 0.03,
   "columns": [
    "match_id",
    "season",
@@ -558,7 +558,7 @@
   "rows": 1,
   "known": 1,
   "finding": "Real Sociedad v Espanyol, August 2026: the summary says 18 home shots, the list has 17. One shot is missing from the list and the reason is not known yet.",
-  "seconds": 0.018,
+  "seconds": 0.013,
   "columns": [
    "match_id",
    "competition",
@@ -589,7 +589,7 @@
   "rows": 1552,
   "known": 1552,
   "finding": "1,552 La Liga files say \"Group Stage\", a default left by the program that wrote them. The stage is read from the fixture list instead.",
-  "seconds": 0.002,
+  "seconds": 0.003,
   "columns": [
    "match_id",
    "competition",
@@ -598,27 +598,27 @@
   ],
   "sample": [
    [
-    "5868088",
+    "3917938",
     "laliga",
-    "2026-27",
+    "2022-23",
     "Group Stage"
    ],
    [
-    "5868165",
+    "3917939",
     "laliga",
-    "2026-27",
+    "2022-23",
     "Group Stage"
    ],
    [
-    "5868166",
+    "3917940",
     "laliga",
-    "2026-27",
+    "2022-23",
     "Group Stage"
    ],
    [
-    "5868174",
+    "3917941",
     "laliga",
-    "2026-27",
+    "2022-23",
     "Group Stage"
    ],
    [
@@ -638,7 +638,7 @@
   "rows": 2,
   "known": 2,
   "finding": "440 of 442 rows are equal. The other two are the Premier League of 2023-24, where the published table leaves out the points taken from Everton (8) and Nottingham Forest (4). The warehouse takes them off.",
-  "seconds": 0.002,
+  "seconds": 0.003,
   "columns": [
    "competition",
    "season",
@@ -678,7 +678,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.023,
+  "seconds": 0.025,
   "columns": [],
   "sample": []
  },
@@ -691,7 +691,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.002,
+  "seconds": 0.003,
   "columns": [],
   "sample": []
  },
@@ -704,7 +704,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.016,
+  "seconds": 0.014,
   "columns": [],
   "sample": []
  },
@@ -717,7 +717,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.001,
+  "seconds": 0.002,
   "columns": [],
   "sample": []
  },
@@ -742,8 +742,8 @@
   "status": "known finding",
   "rows": 2,
   "known": 2,
-  "finding": "Two of 17 competition seasons fall outside. Ligat HaAl 2026-27 scored 279 from 335 xG: its events come from another source and the model never saw it. The Premier League 2026-27 scored 435 from 485.",
-  "seconds": 0.006,
+  "finding": "Two of 17 competition seasons fall outside. Ligat HaAl 2026-27 scored 279 from 335 xG: its events come from another source, and the xG model was trained on La Liga, the Premier League and the World Cup. The Premier League 2026-27 scored 435 from 485.",
+  "seconds": 0.005,
   "columns": [
    "competition",
    "season",
@@ -754,20 +754,20 @@
   ],
   "sample": [
    [
-    "ligat",
-    "2026-27",
-    2975,
-    279,
-    335.1,
-    -3.73
-   ],
-   [
     "epl",
     "2026-27",
     4446,
     435,
     485.0,
     -2.74
+   ],
+   [
+    "ligat",
+    "2026-27",
+    2975,
+    279,
+    335.1,
+    -3.73
    ]
   ]
  },
