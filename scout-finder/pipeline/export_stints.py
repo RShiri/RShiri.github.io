@@ -26,7 +26,10 @@ def stints(season_rows):
     df["player_id"] = df["player_id"].str.extract(r"^(fotmob:\d+)")[0]
     totals = [c for c in fotmob.SUM_COLS.values() if c in df]
     cols = [c for c in USAGE if c in df] + totals
-    return df[cols].sort_values(["player_id", "season", "league"]).reset_index(drop=True)
+    out = df[cols].sort_values(["player_id", "season", "league"]).reset_index(drop=True)
+    if "team_id" in out:                 # an id is not a measurement: "%.4g" would write 161728 as 1.617e+05
+        out["team_id"] = out["team_id"].astype("Int64")
+    return out
 
 
 def main() -> None:
