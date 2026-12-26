@@ -49,7 +49,7 @@ if(!/^[acd]$/.test(v))v="c";
 var S=window.SITE_STYLES={A:"style-a.css?v=7",D:"style-d.css?v=3",write:function(k){document.write('<link rel="stylesheet" id="style'+k+'" href="'+S[k]+'">')}};
 document.documentElement.setAttribute("data-style",v);
 if(v!=="c"){document.getElementById("styleC").disabled=true;S.write("A");document.querySelector('meta[name="theme-color"]').content=v==="d"?"#11140f":"#0c0d10"}})();</script>
-<link rel="stylesheet" id="styleShared" href="sampler.css?v=4" data-rs-fonts />
+<link rel="stylesheet" id="styleShared" href="sampler.css?v=5" data-rs-fonts />
 <script>if(document.documentElement.getAttribute("data-style")==="d")SITE_STYLES.write("D");</script>
 <script src="assets/brand/brand.js" defer></script>
 <script src="main.js?v=27" defer></script>
