@@ -4,11 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Scout Finder · Ram Shiri</title>
-<meta name="description" content="Pick any of 3,880 players across 12 leagues: positional percentiles, the most similar players anywhere, and a scouting note written only from the numbers." />
+<meta name="description" content="Describe the player you need in plain words and get a ranked shortlist with reasons, or pick any of 3,880 players in 12 leagues and find who plays like him. Tested on whether a player finds himself a season later." />
 <meta name="author" content="Ram Shiri" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="/assets/brand/brand.css" />
-<script src="/assets/brand/brand.js"></script>
+<link rel="stylesheet" href="../assets/brand/brand.css" />
+<script src="../assets/brand/brand.js"></script>
+<link rel="preload" href="data/page/2025-26/index.json" as="fetch" crossorigin />
 <style>
 /* Scout Finder. Colours and type come from the brand kit's --rs-* tokens, so the
    page follows the C (HUD) and A (Matchday) looks without its own theme file. */
@@ -37,8 +38,7 @@ h2 { margin: 0 0 12px; font: 700 20px/1.1 var(--rs-display); letter-spacing: .08
 
 /* search */
 .search { position: relative; margin: 22px 0 18px; }
-.search input { width: 100%; padding: 14px 16px; background: var(--rs-bg-soft); border: 1px solid var(--rs-line-strong); color: var(--rs-ink); font-size: 17px; outline: none; }
-.search input:focus { border-color: var(--rs-accent); }
+.search input { width: 100%; padding: 14px 16px; background: var(--rs-bg-soft); border: 1px solid var(--rs-line-strong); color: var(--rs-ink); font-size: 17px; }
 .hits { position: absolute; inset-inline: 0; top: 100%; z-index: 20; max-height: 360px; overflow: auto; margin: 0; padding: 0; list-style: none; background: var(--rs-panel-2); border: 1px solid var(--rs-line-strong); border-top: 0; }
 .hits li { display: flex; gap: 10px; align-items: baseline; padding: 9px 14px; cursor: pointer; }
 .hits li[aria-selected="true"], .hits li:hover { background: var(--rs-accent-soft); }
@@ -101,7 +101,7 @@ section.block { margin: 28px 0; }
 .filters select { min-width: 150px; padding: 8px 10px; background: var(--rs-bg-soft); border: 1px solid var(--rs-line-strong); color: var(--rs-ink); text-transform: none; letter-spacing: 0; font: 14px var(--rs-text); }
 footer { padding: 26px 0 50px; border-top: 1px solid var(--rs-line); font-size: 13px; color: var(--rs-muted); }
 footer p { max-width: 860px; }
-#loading { padding: 40px 0; }
+#loading { margin: 0; padding: 14px 0; }
 [hidden] { display: none !important; }
 /* ---- v2: head-to-head, filters, archetypes, seasons ---- */
 .hero-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
@@ -115,11 +115,12 @@ html:is([data-site-style="a"], [data-site-style="d"]) .btn { transform: skewX(-1
 .h2h-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
 .h2h-head .side { min-width: 0; }
 .h2h-head .side.b { text-align: end; }
-.h2h-head .nm { font: 700 22px/1.1 var(--rs-display); color: var(--rs-ink); }
+.h2h-head .nm { overflow-wrap: anywhere; font: 700 22px/1.1 var(--rs-display); color: var(--rs-ink); }
 .h2h-head .vs { display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 96px; }
 .h2h-head .vs span { font: 700 12px/1 var(--rs-display); color: var(--rs-muted); letter-spacing: .2em; padding-inline-start: .2em; }
 .h2h-head .vs b { font: 700 26px/1 var(--rs-display); color: var(--rs-accent); letter-spacing: 0; }
-.h2h-head .vs small { font: 600 10px/1 var(--rs-display); color: var(--rs-muted); letter-spacing: .12em; text-transform: uppercase; }
+.h2h-head .vs b.s2 { font-size: 18px; margin-top: 4px; color: var(--rs-ink); }
+.h2h-head .vs small { font: 600 11px/1 var(--rs-display); color: var(--rs-muted); letter-spacing: .12em; text-transform: uppercase; }
 .h2h-pick { position: relative; margin-bottom: 14px; max-width: 420px; }
 .h2h-pick input { width: 100%; }
 .h2h-row { display: grid; grid-template-columns: 70px 1fr minmax(110px, 170px) 1fr 70px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--rs-line); }
@@ -138,7 +139,7 @@ html[data-site-style="a"] .h2h-row .t.b i { background: #f5f7fa; }
 /* v3: overall score, player map, best value, shortlist */
 .who .ovr { margin-inline-start: auto; text-align: center; }
 .who .ovr b { display: block; font: 700 40px/1 var(--rs-display); color: var(--rs-accent); }
-.who .ovr span { font: 600 10px/1 var(--rs-display); letter-spacing: .14em; text-transform: uppercase; color: var(--rs-muted); }
+.who .ovr span { font: 600 11px/1 var(--rs-display); letter-spacing: .14em; text-transform: uppercase; color: var(--rs-muted); }
 .btn.on { border-color: var(--rs-accent); color: var(--rs-accent-ink); background: var(--rs-accent); }
 .scatter { position: relative; }
 .scatter svg { width: 100%; height: auto; display: block; }
@@ -186,10 +187,10 @@ a.pc { text-decoration: none; } a.pc .n { text-decoration: underline; text-under
 .ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--rs-panel); }
 .ring b, .ring span { position: relative; }
 .ring b { font: 700 34px/1 var(--rs-display); color: var(--rs-ink); }
-.ring span { font: 600 9px/1 var(--rs-display); letter-spacing: .14em; text-transform: uppercase; color: var(--rs-muted); }
+.ring span { font: 600 10px/1 var(--rs-display); letter-spacing: .1em; text-transform: uppercase; color: var(--rs-muted); }
 .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); margin: 0 0 16px; padding: 1px 0 0 1px; }
 .facts div { background: var(--rs-bg-soft); border: 1px solid var(--rs-line); margin: -1px 0 0 -1px; padding: 9px 11px; min-width: 0; }
-.facts dt { font: 600 10px/1 var(--rs-display); letter-spacing: .14em; text-transform: uppercase; color: var(--rs-muted); }
+.facts dt { font: 600 11px/1 var(--rs-display); letter-spacing: .14em; text-transform: uppercase; color: var(--rs-muted); }
 .facts dd { margin: 5px 0 0; font: 700 17px/1.1 var(--rs-display); color: var(--rs-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .h2h-head .side { display: flex; align-items: center; gap: 12px; }
 .h2h-head .side.b { flex-direction: row-reverse; }
@@ -224,13 +225,74 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
 .tour p { margin: 0 0 8px; line-height: 1.5; font-size: 14px; }
 .tour .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 .tour button { padding: 8px 12px; border: 1px solid var(--rs-line-strong); background: transparent; color: var(--rs-ink); cursor: pointer; font: 600 12px/1 var(--rs-display); letter-spacing: .08em; }
-.tour button.go { background: var(--rs-accent); border-color: var(--rs-accent); color: #000; }
+.tour button.go { background: var(--rs-accent); border-color: var(--rs-accent); color: var(--rs-accent-ink); }
 .tour-hl { outline: 2px solid var(--rs-accent); outline-offset: 6px; transition: outline-color .3s; }
 @media (prefers-reduced-motion: reduce) { .tour-hl { transition: none; } }
 
 .fit-risk { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--rs-line, rgba(255,255,255,.14)); line-height: 1.5; }
 .fit-risk .big { font-family: var(--rs-display, inherit); font-size: 26px; font-weight: 700; color: var(--rs-ink, inherit); margin-inline-end: 6px; }
 .fit-risk p { margin: 6px 0 0; }
+
+/* v5: ask for a shortlist, learned look-alikes, keyboard focus, phone sizes */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#card:focus { outline: none; }
+:is(a, button, input, select, summary, [tabindex="0"]):focus-visible { outline: 2px solid var(--rs-accent); outline-offset: 2px; }
+.search input:focus-visible, .ask input:focus-visible { outline-offset: 0; border-color: var(--rs-accent); }
+.fieldlab { display: block; margin: 0 0 6px; font: 600 13px/1.3 var(--rs-text); color: var(--rs-body); }
+.ask { margin: 0 0 28px; padding: 20px; background: var(--rs-panel); border: 1px solid var(--rs-line-strong); }
+.ask h2 { margin-bottom: 6px; }
+.ask > p { margin: 0 0 14px; max-width: 78ch; }
+.ask form { display: flex; gap: 10px; align-items: stretch; }
+.ask form input { flex: 1; min-width: 0; padding: 13px 14px; background: var(--rs-bg); border: 1px solid var(--rs-line-strong); color: var(--rs-ink); font: 16px/1.3 var(--rs-text); }
+.btn.go { background: var(--rs-accent); border-color: var(--rs-accent); color: var(--rs-accent-ink); padding-inline: 18px; }
+.btn.go:hover, .btn.go:focus-visible { color: var(--rs-accent-ink); filter: brightness(1.08); }
+.ask-ex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.ask-ex button { padding: 8px 12px; background: transparent; border: 1px solid var(--rs-line); color: var(--rs-body); cursor: pointer; font: 14px/1.35 var(--rs-text); text-align: start; }
+.ask-ex button:hover { border-color: var(--rs-accent); color: var(--rs-ink); }
+#askOut { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rs-line); }
+.qchips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.qchips > .lab { color: var(--rs-muted); font-size: 14px; margin-inline-end: 2px; }
+.qchip { max-width: 100%; display: inline-flex; align-items: center; min-height: 38px; border: 1px solid var(--rs-accent); background: var(--rs-accent-soft); color: var(--rs-ink); font: 14px/1.2 var(--rs-text); }
+.qchip > span, .qchip > label { padding: 0 4px 0 11px; display: inline-flex; align-items: center; gap: 6px; }
+.qchip small { color: var(--rs-body); font-size: 12px; }
+.qchip input { width: 76px; padding: 5px 6px; background: var(--rs-bg); border: 1px solid var(--rs-line-strong); color: var(--rs-ink); font: 14px/1.2 var(--rs-text); }
+.qchip button { align-self: stretch; min-width: 34px; background: transparent; border: 0; color: var(--rs-body); cursor: pointer; font: 18px/1 var(--rs-text); }
+.qchip button:hover { color: var(--rs-ink); background: var(--rs-accent-soft); }
+.qchips select { min-height: 38px; padding: 6px 10px; background: var(--rs-bg-soft); border: 1px dashed var(--rs-line-strong); color: var(--rs-ink); font: 14px var(--rs-text); }
+.ask-miss { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.ask-miss li { margin: 4px 0; color: var(--rs-body); }
+.ask-miss b { color: var(--rs-ink); font-weight: 600; }
+#askSum { margin: 14px 0 0; color: var(--rs-ink); max-width: 90ch; }
+.ask-rows { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rs-line); }
+.ask-rows li { display: grid; grid-template-columns: 26px 40px minmax(0, 1.1fr) minmax(0, 1.6fr) 62px; gap: 4px 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--rs-line); }
+.ask-rows .rk { color: var(--rs-muted); font-variant-numeric: tabular-nums; text-align: end; }
+.ask-rows .av { --s: 40px; }
+.ask-rows .nm { font-weight: 600; color: var(--rs-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.ask-rows .sub { display: block; color: var(--rs-body); font-size: 13px; }
+.ask-rows .why { font-size: 14px; color: var(--rs-body); }
+.ask-rows .why b { color: var(--rs-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ask-rows .thin { display: block; margin-top: 3px; font-size: 13px; color: var(--rs-body); }
+.ask-rows .thin b { color: var(--lo); }
+.ask-rows .sc { text-align: end; font: 700 24px/1 var(--rs-display); color: var(--rs-accent); }
+.toggle.big { display: flex; width: fit-content; max-width: 100%; }
+.toggle.big button { min-height: 38px; }
+.shared { font-size: 13px; min-width: 210px; }
+td .btn { white-space: nowrap; }
+.season-note { margin: 14px 0 0; padding: 10px 12px; max-width: 760px; border: 1px solid var(--rs-line-strong); color: var(--rs-ink); font-size: 14px; }
+.idrow h2 { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .ask { padding: 16px; }
+  .ask-rows li { grid-template-columns: 22px 40px minmax(0, 1fr) auto; align-items: start; }
+  .ask-rows .why { grid-column: 3 / -1; } .ask-rows .sc { grid-column: 4; grid-row: 1; }
+}
+@media (max-width: 640px) {
+  .filters label { flex: 1 1 130px; } .filters select { min-width: 0; width: 100%; }
+  .filters select, .season select, .h2h-pick input, .qchip input, .qchips select { font-size: 16px; }
+  .btn, .toggle button { min-height: 40px; }
+  .ask form { flex-direction: column; }
+  .scatter text { font-size: 13px; }
+}
+@media (max-width: 480px) { .idrow { flex-wrap: wrap; } .idrow .idtext { order: 3; flex-basis: 100%; } .idrow .ring { margin-inline-start: auto; } }
 </style>
 </head>
 <body>
@@ -243,21 +305,41 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
       <label class="season" id="seasonBox" hidden><span data-t="season">Season</span><select id="season"></select></label>
     </div>
     <div class="stats" id="stats"></div>
+    <p class="season-note" id="seasonNote" hidden></p>
     <button class="tour-btn" id="tourBtn" type="button">&#9654; 2-minute demo</button>
   </div>
 </header>
 
 <main class="wrap">
   <div class="search">
-    <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits" />
-    <ul class="hits" id="hits" role="listbox" hidden></ul>
+    <label class="fieldlab" for="q" data-t="searchLabel">Search a player or a club</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hits" />
+    <ul class="hits" id="hits" role="listbox" aria-label="Players found" hidden></ul>
   </div>
 
-  <p id="loading" class="muted" data-t="loading">Loading players…</p>
+  <section class="ask" id="ask" aria-labelledby="askTitle" dir="ltr">
+    <h2 id="askTitle">Ask for a shortlist</h2>
+    <p>Describe the player you need. Fixed rules in your browser read the sentence, not an AI model. You see how it was read, you can change it, and any word it could not use is listed.</p>
+    <form id="askForm">
+      <label class="sr" for="askQ">Describe the player you need</label>
+      <input id="askQ" type="text" maxlength="300" autocomplete="off" enterkeyhint="search" placeholder="A winger under 23 in Portugal who dribbles, under 10m" />
+      <button class="btn go" type="submit">Find players</button>
+    </form>
+    <div class="ask-ex" id="askEx" role="group" aria-label="Example questions"></div>
+    <div id="askOut" hidden>
+      <div class="qchips" id="askChips" role="group" aria-label="How the question was read"></div>
+      <ul class="ask-miss" id="askMiss"></ul>
+      <p id="askSum" role="status"></p>
+      <ol class="ask-rows" id="askRows"></ol>
+      <div class="actions"><button class="btn" type="button" id="askMore" hidden>Show more</button><button class="btn" type="button" id="askLink">Copy link to this shortlist</button><button class="btn" type="button" id="askClear">Clear</button></div>
+    </div>
+  </section>
+
+  <p id="loading" class="muted" role="status" data-t="loading">Loading players…</p>
 
   <div id="app" hidden>
     <div class="profile">
-      <div class="panel" id="card"></div>
+      <div class="panel" id="card" tabindex="-1"></div>
       <div>
         <div class="panel radar" id="radar"></div>
         <div class="panel note" id="note"></div>
@@ -268,8 +350,9 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
       <h2 data-t="h2hTitle">Head to head</h2>
       <p class="muted small" data-t="h2hLead"></p>
       <div class="h2h-pick">
-        <input id="q2" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits2" />
-        <ul class="hits" id="hits2" role="listbox" hidden></ul>
+        <label class="fieldlab" for="q2" data-t="compareLabel">Compare with</label>
+        <input id="q2" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hits2" />
+        <ul class="hits" id="hits2" role="listbox" aria-label="Players found" hidden></ul>
       </div>
       <div class="panel" id="h2h"></div>
     </section>
@@ -279,9 +362,9 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
       <p class="muted small">How well this player suits a club's style, and whether he would improve its current starters. Club style comes from every event of the club's matches in <a href="../RSoccer/">RSoccer</a> (La Liga and Premier League); the score runs from 1 to 10 by where he ranks among every player at his position for that club (10 = the best fit of them all).</p>
       <div class="filters"><label><span>Club</span><select id="fitClub"></select></label></div>
       <div class="panel" id="fit"></div>
-      <h3 class="fit-h" id="fitListTitle"></h3>
+      <h3 class="fit-h" id="fitListTitle">Best fits</h3>
       <div class="filters" id="fitFilters"></div>
-      <div class="panel tablewrap" id="fitList"></div>
+      <div class="panel tablewrap" id="fitList" role="region" aria-label="Best fits for the club" tabindex="0"></div>
     </section>
 
     <section class="block">
@@ -298,9 +381,12 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
     <section class="block">
       <h2 data-t="simTitle">Most similar players</h2>
       <p class="muted small" data-t="simLead"></p>
-      <p class="muted small" id="simCheck" hidden></p>
+      <div class="toggle big" id="simMode" role="group" aria-label="How to compare players" hidden>
+        <button type="button" data-sim="learned">Learned</button><button type="button" data-sim="same">Same numbers</button>
+      </div>
+      <p class="small" id="simCheck" style="max-width:90ch" hidden></p>
       <div class="filters" id="simFilters"></div>
-      <div class="panel tablewrap" id="similar"></div>
+      <div class="panel tablewrap" id="similar" role="region" aria-label="Most similar players" tabindex="0"></div>
     </section>
 
     <section class="block">
@@ -312,7 +398,7 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
         <label><span data-t="sortBy">Sort by</span><select id="fMetric"></select></label>
       </div>
       <div class="filters" id="findFilters"></div>
-      <div class="panel tablewrap" id="finder"></div>
+      <div class="panel tablewrap" id="finder" role="region" aria-label="Players found" tabindex="0"></div>
     </section>
 
     <section class="block" id="valueBlock" hidden>
@@ -323,13 +409,13 @@ th { position: sticky; top: 0; background: var(--rs-panel); z-index: 1; }
         <label><span data-t="league">League</span><select id="vLeague"></select></label>
         <label><span data-t="maxAge">Max age</span><select id="vAge"></select></label>
       </div>
-      <div class="panel tablewrap" id="value"></div>
+      <div class="panel tablewrap" id="value" role="region" aria-label="Best value players" tabindex="0"></div>
     </section>
 
     <section class="block" id="slBlock" hidden>
       <h2 data-t="slTitle">Shortlist</h2>
       <p class="muted small" data-t="slLead"></p>
-      <div class="panel tablewrap" id="shortlist"></div>
+      <div class="panel tablewrap" id="shortlist" role="region" aria-label="Your shortlist" tabindex="0"></div>
     </section>
   </div>
 </main>
@@ -349,7 +435,9 @@ window.RS_ABOUT = {
       { h: "Data", p: "Per-match player stats from FotMob for every finished league match, summed to the season. Twelve leagues: the big five, Portugal, the Netherlands, Belgium, the Championship, Brazil, Argentina and Israel. Only players with 900+ league minutes are ranked (fewer early in a season)." },
       { h: "Positions", p: "A player's position is the lineup slot he started in most. FotMob's slots cannot tell a holding midfielder from a box-to-box one, so central midfield is one group unless the data marks a separate defensive-midfield group by its stats." },
       { h: "League strength", p: "Each league's strength is the mean ClubElo rating of its clubs. Attacking volume (xG, shots, chances created and so on) is scaled by exp(β × Elo gap / 100) against the Premier League, so 0.5 xG per 90 in Belgium is not read as 0.5 in England. The switch on each profile shows the unadjusted ranking within the player's own league." },
-      { h: "Similar players", p: "Cosine similarity of z-scored, league-adjusted per-90 rates within the same position. z-scoring compares a player's shape (more tackles than usual, fewer shots than usual), not raw volume. A metric a league does not publish counts as average. Each stat is pulled toward average by n / (n + k), n = 90s played, with k fitted per stat from how stable it is season to season, so a noisy stat from a few hundred minutes counts for less. Check: a player's own other season lands in his top 8 about 31% of the time, against about 2% by chance." },
+      { h: "Ask for a shortlist", p: "A fixed set of rules, written by hand and running in your browser, turns a sentence into filters: position, age, market value, league, nationality, minutes, traits, or \"like\" a player. No AI service is involved, so the same words always give the same list. Each trait is a few of the position's metrics, and players are ranked by the mean of those percentiles; with \"like\", by how close they are to that player. Words the data cannot answer (pace, preferred foot, height, contracts) are listed instead of guessed. Thin evidence marks a player with under 1,350 minutes, one season in the data, or a league that does not publish a stat used in the ranking." },
+      { h: "Similar players: learned", p: "The default look-alike search. It reads 45 season statistics per 90 (17 for goalkeepers) and learns, from 1,814 players seen in both 2024-25 and 2025-26, which ones stay with a player and which are mostly noise: linear discriminant analysis with one class per player, scored as the odds that two profiles belong to the same person. Club, league, age, value and minutes share are not inputs. Match is on a human scale: 60 means closer than 60% of players are to their own next season. The test, scored once on 2025-26 to 2026-27, is on the back-test page." },
+      { h: "Similar players: same numbers", p: "The first version, kept as a switch: cosine similarity of the position's 8 to 10 profile metrics, z-scored, league-adjusted and pulled toward average when few minutes stand behind them. Every metric counts the same, so it is easy to read next to the bars, and it finds the same player a season later about half as often." },
       { h: "Overall score and profile", p: "Overall is the average of a player's percentiles on his position's metrics, ranked again 0-100 within the position. The profile label (creator, anchor, poacher and so on) is the family of metrics where his average percentile is highest. Open \"What the numbers mean\" under any player for every metric's definition." },
       { h: "Squad fit", p: "For a La Liga or Premier League club: six style traits (possession, press, aerial, crossing, territory, transition) from RSoccer's event data, each a z-score against the club's league. Style match = the player's mean percentile on the stats behind each trait, weighted by how strongly the club shows it. Need = his overall score against the minutes-weighted overall of the club's current starters at his position. Fit = half each, ranked 1 to 10 among every player at that position. Back-tested on 182 real moves into La Liga and Premier League clubs (2024-25 to 2025-26): 54% of the top half by fit became regulars, 36% of the bottom half. Most of that comes from need, not style, and it does not yet add to the transfer-odds model, so read it as a first filter." },
       { h: "Transfer odds", p: "Next to the fit, the chance that the player becomes a regular at that club (half its minutes or more after he arrives). It is the logistic model from the back-test, trained on 1,469 real transfers from 2024-25 to 2025-26: minutes share at his club, age, market value, rating, overall score, minutes, position and the step up or down in league strength. It ranks moves only a little better than minutes alone (AUC 0.63 against 0.61), so it is a warning light, not a verdict. The current season's numbers stand in for the season before the move, so mid-season they are partial." },
@@ -373,6 +461,7 @@ window.RS_ABOUT = {
   }
 };
 </script>
+<script src="ask.js"></script>
 <script>
 (function () {
   "use strict";
@@ -479,13 +568,14 @@ window.RS_ABOUT = {
     kicker: ["Scouting tool", "כלי סקאוטינג"],
     lead: ["Pick a player. See how they rank against every player in the same position, find the most similar profiles in twelve leagues, and read a scouting note written only from the numbers.",
            "בוחרים שחקן. רואים איך הוא מדורג מול כל השחקנים באותה עמדה, מוצאים את הפרופילים הכי דומים לו ב־12 ליגות, וקוראים דוח סקאוטינג שנכתב רק מתוך המספרים."],
-    loading: ["Loading players…", "טוען שחקנים…"], season: ["Season", "עונה"],
-    placeholder: ["Search a player or club, e.g. Yamal, Pedri, Maccabi", "חיפוש שחקן או קבוצה, למשל Yamal, Pedri, Maccabi"],
-    placeholder2: ["Compare with… (type a name)", "השוואה מול… (הקלד שם)"],
+    loading: ["Loading players…", "טוען שחקנים…"], loadingProfile: ["Loading the profile…", "טוען שחקנים…"],
+    searchLabel: ["Search a player or a club", "חיפוש שחקן או קבוצה"], compareLabel: ["Compare with", "השוואה מול"], open: ["Compare", "השוואה"], shared: ["What they share", "פרופיל"], match: ["Match", "דמיון"], season: ["Season", "עונה"],
+    placeholder: ["For example Yamal, Pedri or Maccabi", "חיפוש שחקן או קבוצה, למשל Yamal, Pedri, Maccabi"],
+    placeholder2: ["Type a name", "השוואה מול… (הקלד שם)"],
     players: ["players", "שחקנים"], leagues: ["leagues", "ליגות"], positions: ["position groups", "קבוצות עמדה"],
     h2hTitle: ["Head to head", "ראש בראש"],
     simTitle: ["Most similar players", "השחקנים הכי דומים"],
-    simLead: ["Same position, any of the twelve leagues. Narrow it down to find a replacement within an age or budget limit. Click a row to put that player in the head to head.",
+    simLead: ["Same position, any of the twelve leagues. Narrow it down to find a replacement within an age or budget limit. Pick a name to open that player, or compare him in the head to head.",
               "אותה עמדה, בכל אחת מ־12 הליגות. אפשר לצמצם לפי גיל או תקציב כדי למצוא מחליף. לחיצה על שורה מכניסה את השחקן להשוואה ראש בראש."],
     findTitle: ["Find players", "חיפוש שחקנים"], pos: ["Position", "עמדה"], league: ["League", "ליגה"], sortBy: ["Sort by", "מיון לפי"],
     allLeagues: ["All twelve leagues", "כל 12 הליגות"], any: ["Any", "הכול"],
@@ -512,7 +602,7 @@ window.RS_ABOUT = {
     slTitle: ["Shortlist", "רשימת מעקב"], slLead: ["Players you starred. Saved in this browser only.", "שחקנים שסימנת בכוכב. נשמר רק בדפדפן הזה."],
     star: ["☆ Shortlist", "☆ לרשימת המעקב"], starred: ["★ On shortlist", "★ ברשימת המעקב"], remove: ["Remove", "הסרה"],
     exportCsv: ["Download CSV", "הורדת CSV"],
-    h2hLead: ["Pick a second player to compare metric by metric: the per-90 value on the outside, the percentile inside. The similarity score is how alike the two profiles are in shape (100% = identical).",
+    h2hLead: ["Pick a second player to compare metric by metric: the per-90 value on the outside, the percentile inside. Two scores say how alike they are: the learned match, and the shape of these metrics (100% = same shape).",
               "בוחרים שחקן שני ומשווים מדד מול מדד: הערך ל־90 דקות בחוץ, האחוזון בפנים. ציון הדמיון אומר כמה שני הפרופילים דומים בצורה (100% = זהים)."],
     findLead: ["Rank every player in a position by the overall score or by one metric. Pctl is the percentile in that position across the twelve leagues.",
                "מדרגים את כל השחקנים בעמדה לפי הציון הכולל או לפי מדד אחד. אחוזון הוא המיקום בעמדה מול כל 12 הליגות."],
@@ -532,7 +622,12 @@ window.RS_ABOUT = {
   var has = { age: false, value: false, contract: false };
   var $ = function (id) { return document.getElementById(id); };
   var L = function () { return lang === "he" ? 1 : 0; };
-  var t = function (k) { return T[k][L()]; };
+  // 2024-25 has eleven leagues (no Israel), so "twelve" follows the season on show.
+  var t = function (k) {
+    var x = T[k][L()], n = D ? D.meta.leagues.length : 12;
+    return n === 12 ? x : x.replace(/twelve/g, n === 11 ? "eleven" : String(n)).replace(/\b12\b/g, n);
+  };
+  var nLeagues = function () { var n = D.meta.leagues.length; return n === 12 ? "twelve" : n === 11 ? "eleven" : String(n); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var fold = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ø/g, "o").replace(/ß/g, "ss").replace(/ł/g, "l").toLowerCase(); };
   var lg = function (code) { return LEAGUE[code] ? LEAGUE[code][L()] : code; };
@@ -579,7 +674,8 @@ window.RS_ABOUT = {
     var id = LEAGUE_FOTMOB[code];
     return id ? '<img class="lglogo" src="https://images.fotmob.com/image_resources/logo/leaguelogo/' + id + '.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : "";
   }
-  var playerCell = function (p) { return '<span class="pc">' + avatar(p, "sm") + '<span class="n">' + esc(p.name) + "</span></span>"; };
+  // A real link, so every table works from the keyboard and opens in a new tab.
+  var playerCell = function (p) { return '<a class="pc" href="#' + encodeURIComponent(p.id) + '" data-go="' + esc(p.id) + '">' + avatar(p, "sm") + '<span class="n">' + esc(p.name) + "</span></a>"; };
   var teamCell = function (p) { return '<span class="tc">' + crest(p) + esc(p.team) + "</span>"; };
   var metricsOf = function (g) { return D.meta.groups[g] ? D.meta.groups[g].metrics : []; };
   function band(p) { return p == null ? "" : p >= 80 ? "hi" : p <= 20 ? "lo" : ""; }
@@ -591,59 +687,108 @@ window.RS_ABOUT = {
   function listJoin(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (lang === "he" ? " ו" : " and ") + a[a.length - 1]; }
 
   /* ------------------------------------------------------------ data */
+  // Two steps (pipeline/page_data.py): a small index of the season first, so search works at once,
+  // then one file per position when that position is opened.
+  function getJson(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
   function load(s) {
     if (cache[s]) return Promise.resolve(cache[s]);
-    return fetch("data/universe_" + s + ".json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) {
-        d.byId = {};
-        d.players.forEach(function (p) { d.byId[p.id] = p; p._key = fold(p.name + " " + p.team); });
-        cache[s] = d; return d;
+    return getJson("data/page/" + s + "/index.json").then(function (x) {
+      var d = { season: s, meta: x.meta, byId: {}, byGroup: {}, ready: {}, pending: {}, vectors: {} };
+      x.groups.forEach(function (g) { d.byGroup[g] = []; });
+      d.players = x.id.map(function (id, i) {
+        var tm = x.teams[x.team[i]], g = x.groups[x.group[i]];
+        var p = { id: "fotmob:" + id, name: x.name[i], team: tm[0], team_id: tm[1], country: x.countries[x.country[i]], league: x.meta.leagues[x.league[i]],
+          group: g, age: x.age[i], value_eur: x.value[i], minutes: x.minutes[i], score: x.score[i], seasons: x.seasons[i] };
+        p._overall = p.score == null ? null : Math.round(p.score);
+        p._key = fold(p.name + " " + p.team);
+        d.byId[p.id] = p; d.byGroup[g].push(p);
+        return p;
       });
+      cache[s] = d; return d;
+    });
+  }
+  function loadGroup(d, g) {
+    if (d.ready[g]) return Promise.resolve();
+    if (!d.pending[g]) d.pending[g] = getJson("data/page/" + d.season + "/" + g + ".json").then(function (f) {
+      var ps = d.byGroup[g], ms = d.meta.groups[g].metrics;
+      if (f.n !== ps.length || "fotmob:" + f.first !== ps[0].id || "fotmob:" + f.last !== ps[ps.length - 1].id) throw new Error("the data files do not match");
+      var row = function (cols, i) { var o = {}; ms.forEach(function (m) { o[m] = cols[m][i]; }); return o; };
+      ps.forEach(function (p, i) {
+        p.matches = f.matches[i]; p.starts = f.starts[i]; p.rating = f.rating[i]; p.team_share = f.team_share[i];
+        p.positions = f.positions[i]; p.extras = f.extras[i]; p.vec = f.vec && f.vec[i];
+        p.totals = {}; Object.keys(f.totals).forEach(function (k) { p.totals[k] = f.totals[k][i]; });
+        p.per90 = row(f.per90, i); p.pct = row(f.pct, i); p.pct_league = row(f.pct_league, i);
+        p.strengths = ms.filter(function (m) { return p.pct[m] != null && p.pct[m] >= 80; });
+        p.weaknesses = ms.filter(function (m) { return p.pct[m] != null && p.pct[m] <= 20; });
+        p._full = ms.every(function (m) { return p.pct[m] != null; });
+      });
+      buildVectors(d, g);
+      d.ready[g] = true;
+    }).catch(function (e) { delete d.pending[g]; throw e; });
+    return d.pending[g];
+  }
+  // Run fn once these positions are loaded: at once when they are, else after a loading line in box.
+  function need(groups, fn, box) {
+    var d = D, todo = groups.filter(function (g, i) { return d.meta.groups[g] && !d.ready[g] && groups.indexOf(g) === i; });
+    if (!todo.length) { fn(); return Promise.resolve(); }
+    if (box) $(box).innerHTML = '<p class="empty" role="status">' + t("loading") + "</p>";
+    return Promise.all(todo.map(function (g) { return loadGroup(d, g); })).then(function () { if (D === d) fn(); }, function (e) {
+      if (D !== d || !box) throw e;
+      $(box).innerHTML = '<p class="empty">Could not load these players (' + esc(e.message) + '). <button type="button" class="btn">Try again</button></p>';
+      $(box).querySelector("button").addEventListener("click", function () { need(groups, fn, box); });
+    });
   }
   function use(d) {
-    D = d; players = d.players; byId = d.byId; vectors = {};
+    D = d; players = d.players; byId = d.byId; vectors = d.vectors; fitCache = {};
     has.age = players.some(function (p) { return p.age != null; });
     has.value = players.some(function (p) { return p.value_eur != null; });
     has.contract = players.some(function (p) { return p.contract_end; });
-    // Overall = mean percentile over the position's profile: one number to sort and compare by.
-    players.forEach(function (p) {
-      var xs = metricsOf(p.group).map(function (m) { return p.pct[m]; }).filter(function (x) { return x != null; });
-      // The pipeline's own "score" wins when the data carries it.
-      p._full = xs.length === metricsOf(p.group).length;
-      p._overall = p.score != null ? Math.round(p.score) : xs.length ? Math.round(xs.reduce(function (a, b) { return a + b; }, 0) / xs.length) : null;
-    });
-    buildVectors();
   }
   // The pipeline's similarity, recomputed here so the list can be filtered (age, budget,
   // league) and still rank every candidate: z-scored league-adjusted per-90s, cosine.
-  function buildVectors() {
-    var adjusted = D.meta.adjusted || ADJUSTED;
-    Object.keys(D.meta.groups).forEach(function (g) {
-      var ms = metricsOf(g), ps = players.filter(function (p) { return p.group === g; });
-      var val = function (p, m) {
-        var v = p.per90[m]; if (v == null) return null;
-        return adjusted.indexOf(m) >= 0 ? v * (D.meta.league_factor[p.league] || 1) : v;
-      };
-      var stats = ms.map(function (m) {
-        var xs = ps.map(function (p) { return val(p, m); }).filter(function (x) { return x != null; });
-        var mu = xs.reduce(function (a, b) { return a + b; }, 0) / (xs.length || 1);
-        var sd = Math.sqrt(xs.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / (xs.length || 1)) || 1;
-        return [mu, sd];
-      });
-      // Minutes shrinkage (pipeline/similarity.py): each metric's z-score times n / (n + k),
-      // n = 90s played, so a noisy metric from a few hundred minutes counts for less.
-      var k = (D.meta.shrink || {})[g] || {};
-      ps.forEach(function (p) {
-        var n90 = p.minutes / 90;
-        var v = ms.map(function (m, i) {
-          var x = val(p, m); if (x == null) return 0;
-          var z = (x - stats[i][0]) / stats[i][1];
-          return k[m] ? z * n90 / (n90 + k[m]) : z;
-        });
-        var n = Math.sqrt(v.reduce(function (a, b) { return a + b * b; }, 0)) || 1e-9;
-        vectors[p.id] = v.map(function (x) { return x / n; });
-      });
+  function buildVectors(d, g) {
+    var adjusted = d.meta.adjusted || ADJUSTED, ms = d.meta.groups[g].metrics, ps = d.byGroup[g];
+    var val = function (p, m) {
+      var v = p.per90[m]; if (v == null) return null;
+      return adjusted.indexOf(m) >= 0 ? v * (d.meta.league_factor[p.league] || 1) : v;
+    };
+    var stats = ms.map(function (m) {
+      var xs = ps.map(function (p) { return val(p, m); }).filter(function (x) { return x != null; });
+      var mu = xs.reduce(function (a, b) { return a + b; }, 0) / (xs.length || 1);
+      var sd = Math.sqrt(xs.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / (xs.length || 1)) || 1;
+      return [mu, sd];
     });
+    // Minutes shrinkage (pipeline/similarity.py): each metric's z-score times n / (n + k),
+    // n = 90s played, so a noisy metric from a few hundred minutes counts for less.
+    var k = (d.meta.shrink || {})[g] || {};
+    ps.forEach(function (p) {
+      var n90 = p.minutes / 90;
+      var v = ms.map(function (m, i) {
+        var x = val(p, m); if (x == null) return 0;
+        var z = (x - stats[i][0]) / stats[i][1];
+        return k[m] ? z * n90 / (n90 + k[m]) : z;
+      });
+      var n = Math.sqrt(v.reduce(function (a, b) { return a + b * b; }, 0)) || 1e-9;
+      d.vectors[p.id] = v.map(function (x) { return x / n; });
+    });
+  }
+  // Learned look-alikes (pipeline/embedding.py): the log-odds that two profiles are the same person,
+  // from the short vectors in the position files. learnedMatch puts it on a readable scale: the share
+  // of players who are less close than this to their own next season.
+  var simMode = "learned";
+  try { if (localStorage.getItem("sf-sim") === "same") simMode = "same"; } catch (e) {}
+  var hasLearned = function (g) { return !!(D.meta.look_alikes && D.byGroup[g] && D.byGroup[g][0].vec); };
+  var learnedOn = function (g) { return simMode === "learned" && hasLearned(g); };
+  function learnedScore(a, b) {
+    var w = D.meta.look_alikes.groups[a.group], k = D.meta.look_alikes.scale, s = 0;
+    for (var i = 0; i < w.c.length; i++) { var x = a.vec[i] / k, y = b.vec[i] / k; s += w.c[i] * x * y - w.q[i] * (x * x + y * y); }
+    return s;
+  }
+  function learnedMatch(raw, g) {
+    var q = D.meta.look_alikes.groups[g].self_quantiles, n = q.length - 1;
+    if (raw <= q[0]) return 0;
+    for (var i = 1; i <= n; i++) if (raw < q[i]) return Math.round(100 * (i - 1 + (raw - q[i - 1]) / ((q[i] - q[i - 1]) || 1)) / n);
+    return 100;
   }
   function simScore(a, b) {
     var va = vectors[a.id], vb = vectors[b.id], s = 0;
@@ -719,29 +864,32 @@ window.RS_ABOUT = {
     function show() {
       var q = input.value;
       hits = search(q, groupHint && groupHint()); idx = hits.length ? 0 : -1;
-      if (q.trim().length < 2) { list.hidden = true; input.setAttribute("aria-expanded", "false"); return; }
+      if (!D || q.trim().length < 2) { close(); return; }
       list.innerHTML = hits.length ? hits.map(function (p, i) {
-        return '<li role="option" data-id="' + esc(p.id) + '" aria-selected="' + (i === 0) + '">' + avatar(p, "sm") + '<span class="who2"><span class="n">' + esc(p.name) +
+        return '<li role="option" id="' + list.id + "-" + i + '" data-id="' + esc(p.id) + '" aria-selected="' + (i === 0) + '">' + avatar(p, "sm") + '<span class="who2"><span class="n">' + esc(p.name) +
           '</span><span class="muted small">' + esc(p.team) + " · " + esc(lg(p.league)) + '</span></span><span class="chip g">' + p.group + "</span></li>";
-      }).join("") : '<li class="muted">' + t("noHits") + "</li>";
-      list.hidden = false; input.setAttribute("aria-expanded", "true");
+      }).join("") : '<li class="muted" role="option" aria-disabled="true" aria-selected="false">' + t("noHits") + "</li>";
+      list.hidden = false; input.setAttribute("aria-expanded", "true"); mark();
     }
+    function mark() { if (idx >= 0) input.setAttribute("aria-activedescendant", list.id + "-" + idx); else input.removeAttribute("aria-activedescendant"); }
     function move(d) {
       if (!hits.length) return;
       idx = (idx + d + hits.length) % hits.length;
       [].forEach.call(list.children, function (li, i) { li.setAttribute("aria-selected", i === idx); });
-      list.children[idx].scrollIntoView({ block: "nearest" });
+      if (list.children[idx].scrollIntoView) list.children[idx].scrollIntoView({ block: "nearest" });
+      mark();
     }
-    function pick(id) { list.hidden = true; input.value = ""; input.setAttribute("aria-expanded", "false"); onPick(id); }
+    function close() { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
+    function pick(id) { close(); input.value = ""; idx = -1; onPick(id); }
     input.addEventListener("input", show);
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
-      else if (e.key === "Enter" && idx >= 0) { e.preventDefault(); pick(hits[idx].id); }
-      else if (e.key === "Escape") list.hidden = true;
+      else if (e.key === "Enter" && idx >= 0 && !list.hidden) { e.preventDefault(); pick(hits[idx].id); }
+      else if (e.key === "Escape") close();
     });
     list.addEventListener("mousedown", function (e) { var li = e.target.closest("li[data-id]"); if (li) { e.preventDefault(); pick(li.getAttribute("data-id")); } });
-    document.addEventListener("click", function (e) { if (e.target !== input && !list.contains(e.target)) list.hidden = true; });
+    document.addEventListener("click", function (e) { if (e.target !== input && !list.contains(e.target)) close(); });
   }
 
   /* ------------------------------------------------------------ routing */
@@ -756,19 +904,35 @@ window.RS_ABOUT = {
     var parts = h.split("~").map(function (x) { return decodeURIComponent(x); });
     return { a: parts[0], b: parts[1], season: s };
   }
+  var openSeq = 0;
   function open(id, cmpId, scroll) {
-    var p = byId[id]; if (!p) return;
-    current = p;
-    compare = (cmpId && byId[cmpId] && byId[cmpId] !== p) ? byId[cmpId] : topSimilar(p, {}, 1)[0] || null;
-    if (compare && compare.p) compare = compare.p;
-    setHash();
-    $("fGroup").value = p.group; fillMetrics(); renderFinder();
-    renderProfile();
-    if (scroll !== false) window.scrollTo({ top: $("app").offsetTop - 20, behavior: "smooth" });
+    var p = byId[id], q = cmpId && byId[cmpId], seq = ++openSeq; if (!p) return Promise.resolve();
+    if (!D.ready[p.group]) { $("loading").hidden = false; $("loading").textContent = t("loadingProfile"); }
+    return need(q ? [p.group, q.group] : [p.group], function () {
+      if (seq !== openSeq) return;                 // a later click won
+      $("loading").hidden = true;
+      current = p;
+      compare = q && q !== p ? q : (topSimilar(p, {}, 1)[0] || {}).p || null;
+      setHash(); $("app").hidden = false;
+      if (toolsFor !== season) renderTools();
+      $("fGroup").value = p.group; fillMetrics(); renderFinder();
+      renderProfile(); quietPrev();
+      if (scroll !== false) { scrollToEl($("app")); $("card").focus({ preventScroll: true }); }
+    }).catch(loadFailed);
+  }
+  function scrollToEl(el) {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: reduce ? "auto" : "smooth" });
   }
   function setCompare(id) {
     var q = byId[id]; if (!q || q === current) return;
-    compare = q; setHash(); renderRadar(); renderH2H(); renderSimilar();
+    need([q.group], function () { compare = q; setHash(); renderRadar(); renderH2H(); renderSimilar(); }).catch(loadFailed);
+  }
+  // The previous season feeds the note's "compared with" line: fetched after the profile is up.
+  function quietPrev() {
+    var s = season, p = current, prev = seasons[seasons.indexOf(s) + 1];
+    if (!prev) return;
+    load(prev).then(function (d) { var o = d.byId[p.id]; if (o && o.group === p.group) return loadGroup(d, p.group).then(function () { if (season === s && current === p) renderNote(); }); }).catch(function () {});
   }
 
   /* ------------------------------------------------------------ profile */
@@ -824,8 +988,8 @@ window.RS_ABOUT = {
       "<h2>" + esc(p.name) + '</h2><div class="club"><span class="tc">' + crest(p) + esc(p.team) + '</span><span class="tc">' + leagueLogo(p.league) + esc(lg(p.league)) + "</span></div></div>" +
       '<div class="ring" style="--v:' + (ov || 0) + '" title="' + esc(t("overallLong")) + '"><b>' + (ov == null ? "–" : ov) + "</b><span>" + t("overall") + "</span></div></div>" +
       factsFor(p) + seasonLine(p) +
-      '<div class="toggle" role="group"><button data-mode="all" aria-pressed="' + (mode === "all") + '">' + t("vsAll") +
-      '</button><button data-mode="league" aria-pressed="' + (mode === "league") + '">' + t("vsLeague") + "</button></div>" +
+      '<div class="toggle" role="group" aria-label="Percentiles against"><button type="button" data-mode="all" aria-pressed="' + (mode === "all") + '">' + t("vsAll") +
+      '</button><button type="button" data-mode="league" aria-pressed="' + (mode === "league") + '">' + t("vsLeague") + "</button></div>" +
       '<div class="bars">' + metrics.map(function (m) {
         var v = p.per90[m], q = pct[m];
         return '<div class="bar" title="' + esc(mDef(m)) + '"><div class="lab">' + esc(mName(m)) + "<small>" + (v == null ? t("noData") : fmt(m, v) + (unit(m) ? "" : " " + t("per90")) + xgTag(m, p)) +
@@ -834,11 +998,11 @@ window.RS_ABOUT = {
       }).join("") + "</div>" +
       '<p class="muted small" style="margin:14px 0 0">' + (mode === "all"
         ? (lang === "he" ? "אחוזון מול כל ה" + grp(p.group, true) + " ב־12 הליגות (" + n + "). נפח התקפי מוכפל במקדם חוזק הליגה: ×" + factor.toFixed(2) + "."
-                         : "Percentile among all " + n + " " + grp(p.group, true) + " in the twelve leagues. Attacking volume is scaled by league strength: ×" + factor.toFixed(2) + ".")
+                         : "Percentile among all " + n + " " + grp(p.group, true) + " in the " + nLeagues() + " leagues. Attacking volume is scaled by league strength: ×" + factor.toFixed(2) + ".")
         : (lang === "he" ? "אחוזון מול ה" + grp(p.group, true) + " ב" + lg(p.league) + " בלבד, בלי התאמה."
                          : "Percentile among " + grp(p.group, true) + " in the " + lg(p.league) + " only, unadjusted.")) + "</p>" +
       explainPanel(p, metrics) +
-      '<div class="actions"><button class="btn' + (starredNow ? " on" : "") + '" data-act="star">' + t(starredNow ? "starred" : "star") + '</button><button class="btn" data-act="png">' + t("download") + '</button><button class="btn" data-act="link">' + t("copyLink") + "</button></div>";
+      '<div class="actions"><button type="button" class="btn' + (starredNow ? " on" : "") + '" data-act="star">' + t(starredNow ? "starred" : "star") + '</button><button type="button" class="btn" data-act="png">' + t("download") + '</button><button type="button" class="btn" data-act="link">' + t("copyLink") + "</button></div>";
     renderRadar(); renderNote(); renderH2H(); renderFit(); renderSimilarFilters(); renderSimilar(); renderScatter();
   }
 
@@ -854,23 +1018,31 @@ window.RS_ABOUT = {
   function radarSvg(p, q, opts) {
     opts = opts || {};
     var metrics = metricsOf(p.group), n = metrics.length, W = opts.w || 560, H = opts.h || 400, cx = opts.cx || 280, cy = opts.cy || 200, R = opts.r || 140;
+    // On a phone the drawing shrinks to about half, so the labels are drawn larger, on two lines.
+    function label(m, x, y, anchor) {
+      var txt = mShort(m), cut_ = -1;
+      if (opts.wrap && txt.length > 11) for (var i = 0; i < txt.length; i++) if (txt.charAt(i) === " " && (cut_ < 0 || Math.abs(i - txt.length / 2) < Math.abs(cut_ - txt.length / 2))) cut_ = i;
+      if (cut_ < 0) return '<text' + x + ' y="' + y.toFixed(1) + '"' + anchor + ">" + esc(txt) + "</text>";
+      return '<text' + x + ' y="' + (y - opts.fs / 2).toFixed(1) + '"' + anchor + "><tspan" + x + ">" + esc(txt.slice(0, cut_)) + "</tspan><tspan" + x + ' dy="' + opts.fs + '">' + esc(txt.slice(cut_ + 1)) + "</tspan></text>";
+    }
     function pt(i, r) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
     function poly(x) { return metrics.map(function (m, i) { var v = x.pct[m]; return pt(i, R * (v == null ? 0 : v) / 100).map(function (z) { return z.toFixed(1); }).join(","); }).join(" "); }
     var c = opts.colors || {};
-    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (opts.vb || "0 0 " + W + " " + H) + '" role="img" aria-label="' + esc(p.name) + '">';
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (opts.vb || "0 0 " + W + " " + H) + '" role="img" aria-label="Radar of ' + esc(p.name) + (q && q.group === p.group ? " against " + esc(q.name) : "") + ', the same percentiles as the bars">';
     [25, 50, 75, 100].forEach(function (r) { s += '<polygon class="ring" fill="none" stroke="' + (c.line || "") + '" points="' + metrics.map(function (m, i) { return pt(i, R * r / 100).join(","); }).join(" ") + '"/>'; });
     metrics.forEach(function (m, i) {
       var e = pt(i, R), l = pt(i, R + 20), anchor = Math.abs(l[0] - cx) < 8 ? "middle" : l[0] > cx ? "start" : "end";
       s += '<line class="ax" stroke="' + (c.line || "") + '" x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '"/>';
-      s += '<text fill="' + (c.muted || "") + '" font-size="' + (opts.fs || 11) + '" font-family="sans-serif" x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(mShort(m)) + "</text>";
+      s += label(m, ' x="' + l[0].toFixed(1) + '"', l[1] + 4, ' text-anchor="' + anchor + '" ' + (c.muted ? 'fill="' + c.muted + '" font-size="' + (opts.fs || 11) + '" font-family="sans-serif"' : opts.fs ? 'style="font-size:' + opts.fs + 'px"' : ""));
     });
     if (q && q.group === p.group) s += '<polygon class="vs" ' + (c.vs ? 'fill="none" stroke-dasharray="6 4" stroke-width="2" stroke="' + c.vs + '"' : "") + ' points="' + poly(q) + '"/>';
     s += '<polygon class="me" ' + (c.accent ? 'fill="' + c.accentSoft + '" stroke-width="2.5" stroke="' + c.accent + '"' : "") + ' points="' + poly(p) + '"/></svg>';
     return s;
   }
+  function narrow() { return window.innerWidth <= 640; }
   function renderRadar() {
     var p = current, q = compare && compare.group === p.group ? compare : null;
-    $("radar").innerHTML = radarSvg(p, q, { vb: "-70 0 560 400", w: 420, cx: 210 }) +
+    $("radar").innerHTML = radarSvg(p, q, narrow() ? { vb: "-60 -10 540 420", cx: 210, r: 125, fs: 17, wrap: true } : { vb: "-70 0 560 400", w: 420, cx: 210 }) +
       '<div class="legend"><span>' + esc(p.name) + "</span>" + (q ? '<span class="vs">' + esc(q.name) + "</span>" : "") + "</div>" +
       '<p class="muted small" style="text-align:center;margin:6px 0 0">' + t("radarNote") + "</p>";
   }
@@ -890,7 +1062,7 @@ window.RS_ABOUT = {
       ? who + ", " + grp(p.group) + " ב" + esc(p.team) + " (" + lg(p.league) + "), " + p.minutes.toLocaleString() + " דקות ב־" + p.matches + " הופעות בעונת " + season + "."
       : who + ", " + grp(p.group).toLowerCase() + " at " + esc(p.team) + " (" + lg(p.league) + "), " + p.minutes.toLocaleString() + " minutes in " + p.matches + " appearances in " + season + ".");
     if (arch !== "balanced") out.push(he ? "הפרופיל הסטטיסטי: <b>" + archName(arch) + "</b>." : "Statistical profile: <b>" + archName(arch) + "</b>.");
-    if (strong.length) out.push((he ? "בולט מול כל ה" + grp(p.group, true) + " ב־12 הליגות ב: " : "Stands out against all " + grp(p.group, true) + " in the twelve leagues for ") + listJoin(strong.slice(0, 3).map(line)) + ".");
+    if (strong.length) out.push((he ? "בולט מול כל ה" + grp(p.group, true) + " ב־12 הליגות ב: " : "Stands out against all " + grp(p.group, true) + " in the " + nLeagues() + " leagues for ") + listJoin(strong.slice(0, 3).map(line)) + ".");
     else if (top.length) out.push((he ? "אין מדד באחוזון 80 ומעלה. הצד החזק ביותר: " : "No metric reaches the 80th percentile. Best area: ") + line(top[0]) + ".");
     if (weak.length) out.push((he ? "מתחת לרמה ב: " : "Below par for ") + listJoin(weak.slice(0, 3).map(line)) + ".");
     var gap = metrics.filter(function (m) { return p.pct[m] != null && p.pct_league[m] != null && p.pct_league[m] - p.pct[m] >= 25; });
@@ -899,7 +1071,7 @@ window.RS_ABOUT = {
       : "Within the " + lg(p.league) + " the ranking is higher on " + listJoin(gap.slice(0, 2).map(function (m) { return mShort(m).toLowerCase() + " (" + p.pct_league[m] + " vs " + p.pct[m] + ")"; })) + ": the numbers were built in a weaker league.");
     // Last season, when the data has it: metrics that moved 15+ percentile points.
     var prevS = seasons[seasons.indexOf(season) + 1], prev = prevS && cache[prevS] && cache[prevS].byId[p.id];
-    if (prev && prev.group === p.group) {
+    if (prev && prev.pct && prev.group === p.group) {
       var moved = metrics.filter(function (m) { return p.pct[m] != null && prev.pct[m] != null && Math.abs(p.pct[m] - prev.pct[m]) >= 15; })
         .sort(function (a, b) { return Math.abs(p.pct[b] - prev.pct[b]) - Math.abs(p.pct[a] - prev.pct[a]); }).slice(0, 3);
       if (moved.length) out.push((he ? "לעומת " + prevS + ": " : "Compared with " + prevS + ": ") + listJoin(moved.map(function (m) {
@@ -942,7 +1114,8 @@ window.RS_ABOUT = {
         '<div class="t a"><i style="width:' + (pa || 0) + '%"></i></div><div class="m">' + esc(mShort(m)) + "</div>" +
         '<div class="t b"><i style="width:' + (pb || 0) + '%"></i></div><div class="v b' + (wb ? " win" : "") + '"><span class="muted small">' + (pb == null ? "" : pb) + "</span> " + fmt(m, vb) + "</div></div>";
     }).join("");
-    var sc = same ? "<b>" + Math.round(simScore(a, b) * 100) + "%</b><small>" + t("sim") + "</small>" : "";
+    var sc = !same ? "" : (hasLearned(a.group) ? "<b>" + learnedMatch(learnedScore(a, b), a.group) + '</b><small title="Closer than this share of players are to their own next season">Learned match</small>' : "") +
+      '<b class="s2">' + Math.round(simScore(a, b) * 100) + "%</b><small>Same shape</small>";
     $("h2h").innerHTML = '<div class="h2h-head">' + side(a, "a") + '<div class="vs"><span>VS</span>' + sc + "</div>" + side(b, "b") + "</div>" + rows +
       (same ? "" : '<p class="muted small" style="margin:12px 0 0">' + t("otherGroup") + "</p>");
   }
@@ -1084,9 +1257,9 @@ window.RS_ABOUT = {
     var fl = readFilters($("fitFilters"));
     var top = pool.filter(function (x) { return passes(x.p, fl); }).slice(-10).reverse();
     $("fitListTitle").textContent = "Best fits for " + want + " · " + grp(p.group, true);
-    $("fitList").innerHTML = "<table><thead><tr><th class=\"num\">Fit</th><th>" + t("player") + "</th><th>" + t("team") + "</th><th>" + t("league") + "</th>" +
-      (has.age ? '<th class="num">' + t("age") + "</th>" : "") + (has.value ? '<th class="num">' + t("value") + "</th>" : "") +
-      '<th class="num">' + t("minutes") + '</th><th class="num">Overall</th>' + (TM ? '<th class="num" title="Chance he becomes a regular at ' + esc(want) + ' (back-test model)">Regular</th>' : "") + '</tr></thead><tbody>' + top.map(function (x) {
+    $("fitList").innerHTML = "<table><thead><tr><th scope=col class=\"num\">Fit</th><th scope=col>" + t("player") + "</th><th scope=col>" + t("team") + "</th><th scope=col>" + t("league") + "</th>" +
+      (has.age ? '<th scope=col class="num">' + t("age") + "</th>" : "") + (has.value ? '<th scope=col class="num">' + t("value") + "</th>" : "") +
+      '<th scope=col class="num">' + t("minutes") + '</th><th scope=col class="num">Overall</th>' + (TM ? '<th scope=col class="num" title="Chance he becomes a regular at ' + esc(want) + ' (back-test model)">Regular</th>' : "") + '</tr></thead><tbody>' + top.map(function (x) {
         var q = x.p, od = TM ? regularOdds(q, want) : null;
         return '<tr data-id="' + esc(q.id) + '"><td class="num score">' + fitScore(x.r, pool) + "</td><td>" + playerCell(q) + "</td><td>" + teamCell(q) + "</td><td>" + esc(lg(q.league)) + "</td>" +
           (has.age ? '<td class="num">' + (q.age == null ? "–" : q.age) + "</td>" : "") + (has.value ? '<td class="num">' + money(q.value_eur) + "</td>" : "") +
@@ -1098,24 +1271,48 @@ window.RS_ABOUT = {
   function topSimilar(p, f, n) {
     if (!vectors[p.id]) return [];
     var out = [];
-    players.forEach(function (q) { if (q !== p && q.group === p.group && vectors[q.id] && passes(q, f)) out.push({ p: q, score: simScore(p, q) }); });
+    var fn = learnedOn(p.group) ? learnedScore : simScore;
+    D.byGroup[p.group].forEach(function (q) { if (q !== p && passes(q, f)) out.push({ p: q, score: fn(p, q) }); });
     out.sort(function (x, y) { return y.score - x.score; });
     return out.slice(0, n);
   }
   function renderSimilarFilters() { keepSelects($("simFilters"), filterControls("s", true)); }
+  // The profile metrics on which both are clearly high, or both clearly low.
+  // "Dispossessed" is ranked the other way round (fewer is better), so say what the percentile means.
+  function low(m) { return m === "dispossessed" ? "keeping the ball" : mShort(m).toLowerCase().replace(/\bxg\b/g, "xG").replace(/\bxa\b/g, "xA"); }
+  function sharedTraits(p, q) {
+    var pick = function (hi) {
+      return metricsOf(p.group).map(function (m) { var a = p.pct[m], b = q.pct[m]; return a == null || b == null ? null : { m: m, v: hi ? Math.min(a, b) : 100 - Math.max(a, b) }; })
+        .filter(function (x) { return x && x.v >= 70; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 2).map(function (x) { return low(x.m); });
+    };
+    var hi = pick(true), lo = pick(false);
+    return [hi.length ? "Both high: " + hi.join(", ") : "", lo.length ? "both low: " + lo.join(", ") : ""].filter(Boolean).join("; ") || "No shared extreme";
+  }
+  function renderSimMode() {
+    var g = current.group, on = hasLearned(g), la = D.meta.look_alikes, hr = D.meta.hit_rate, p0 = function (x) { return Math.round(x * 100) + "%"; };
+    $("simMode").hidden = !on;
+    $("simMode").querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-sim") === (learnedOn(g) ? "learned" : "same"))); });
+    var x = la && la.test, txt = "";
+    if (learnedOn(g)) txt = "Reads " + (g === "GK" ? 17 : 45) + " statistics and trusts most the ones that stay with a player from season to season. A match of 60 means closer than 60% of players are to their own next season; a low number at the top means nobody plays quite like him." +
+      (x ? " Tested once on " + x.query + " to " + x.target + ": a player's own next season was in his top 8 for " + p0(x.all_learned) + " of " + x.n.toLocaleString("en-US") + " players, against " + p0(x.all_current) + " with \u201csame numbers\u201d. For the " + x.moved_n + " who changed club it was " + p0(x.moved_learned) + " against " + p0(x.moved_current) + "." : "");
+    else txt = "Compares only the " + metricsOf(g).length + " metrics in the bars above, each counting the same. 100% means the same shape." +
+      (x ? " It finds a player's own next season in his top 8 for " + p0(x.all_current) + " of players; the learned version does for " + p0(x.all_learned) + "." :
+       hr ? " A player's own other season is in his top 8 for " + p0(hr.shrunk) + " of players." : "");
+    $("simCheck").hidden = false;
+    $("simCheck").innerHTML = esc(txt) + ' <a href="backtest.html#look-alikes">How it was tested</a>';
+  }
   function renderSimilar() {
-    var p = current, keys = metricsOf(p.group).slice(0, 3), list = topSimilar(p, readFilters($("simFilters")), 10);
-    var cols = (has.age ? '<th class="num">' + t("age") + "</th>" : "") + (has.value ? '<th class="num">' + t("value") + "</th>" : "");
-    $("similar").innerHTML = list.length ? "<table><thead><tr><th class=\"num\">" + t("sim") + "</th><th>" + t("player") + "</th><th>" + t("team") + "</th><th>" + t("league") +
-      "</th>" + cols + '<th class="num">' + t("minutes") + "</th>" + keys.map(function (m) { return '<th class="num">' + esc(mShort(m)) + "</th>"; }).join("") +
-      "</tr></thead><tbody>" + list.map(function (s) {
+    renderSimMode();
+    var p = current, learned = learnedOn(p.group), list = topSimilar(p, readFilters($("simFilters")), 10);
+    var cols = (has.age ? '<th scope=col class="num">' + t("age") + "</th>" : "") + (has.value ? '<th scope=col class="num">' + t("value") + "</th>" : "");
+    $("similar").innerHTML = list.length ? '<table><thead><tr><th scope=col class="num">' + t(learned ? "match" : "sim") + '</th><th scope=col>' + t("player") + '</th><th scope=col>' + t("team") + '</th><th scope=col>' + t("league") +
+      "</th>" + cols + '<th scope=col class="num">' + t("minutes") + '</th><th scope=col>' + t("shared") + '</th><th scope=col><span class="sr">' + t("open") + "</span></th></tr></thead><tbody>" + list.map(function (s) {
         var q = s.p;
-        return '<tr data-id="' + esc(q.id) + '" class="' + (compare === q ? "on" : "") + '"><td class="num score">' + Math.round(s.score * 100) +
-          '%</td><td><a href="#' + encodeURIComponent(q.id) + '" class="pc" data-open="' + esc(q.id) + '">' + avatar(q, "sm") + '<span class="n">' + esc(q.name) + "</span></a></td><td>" + teamCell(q) +
-          '</td><td><span class="chip">' + esc(lg(q.league)) + "</span></td>" +
+        return '<tr data-id="' + esc(q.id) + '" class="' + (compare === q ? "on" : "") + '"><td class="num score">' + (learned ? learnedMatch(s.score, p.group) || "<span title=\"Under 1\">&lt;1</span>" : Math.round(s.score * 100) + "%") +
+          "</td><td>" + playerCell(q) + "</td><td>" + teamCell(q) + '</td><td><span class="chip">' + esc(lg(q.league)) + "</span></td>" +
           (has.age ? '<td class="num">' + (q.age == null ? "–" : q.age) + "</td>" : "") + (has.value ? '<td class="num">' + money(q.value_eur) + "</td>" : "") +
-          '<td class="num">' + q.minutes.toLocaleString() + "</td>" +
-          keys.map(function (m) { return '<td class="num">' + (q.pct[m] == null ? "–" : q.pct[m]) + "</td>"; }).join("") + "</tr>";
+          '<td class="num">' + q.minutes.toLocaleString() + '</td><td class="shared">' + esc(sharedTraits(p, q)) +
+          '</td><td><button type="button" class="btn" data-cmp="' + esc(q.id) + '" aria-label="Compare with ' + esc(q.name) + '">' + t("open") + "</button></td></tr>";
       }).join("") + "</tbody></table>" : '<p class="empty">' + t("noRows") + "</p>";
   }
 
@@ -1125,7 +1322,7 @@ window.RS_ABOUT = {
     var g = $("fGroup").value, l = $("fLeague").value;
     $("fGroup").innerHTML = groups.map(function (x) { return '<option value="' + x + '">' + grp(x) + "</option>"; }).join("");
     $("fLeague").innerHTML = '<option value="">' + t("allLeagues") + "</option>" + leagueOptions();
-    $("fGroup").value = groups.indexOf(g) >= 0 ? g : "W"; $("fLeague").value = l;
+    $("fGroup").value = groups.indexOf(g) >= 0 ? g : current ? current.group : groups[0]; $("fLeague").value = l;
     keepSelects($("findFilters"), filterControls("f", false));
   }
   function fillMetrics() {
@@ -1133,7 +1330,9 @@ window.RS_ABOUT = {
     $("fMetric").innerHTML = '<option value="_overall">' + esc(t("overallLong")) + "</option>" + ms.map(function (m) { return '<option value="' + m + '">' + esc(mName(m)) + "</option>"; }).join("");
     $("fMetric").value = keep === "_overall" || ms.indexOf(keep) >= 0 ? keep : "_overall";
   }
-  function renderFinder() {
+  function renderFinder() { need([$("fGroup").value], drawFinder, "finder"); }
+  function drawFinder() {
+    if (!D.ready[$("fGroup").value]) return;
     var g = $("fGroup").value, m = $("fMetric").value, f = readFilters($("findFilters"));
     f.league = $("fLeague").value;
     var ms = metricsOf(g);
@@ -1141,10 +1340,10 @@ window.RS_ABOUT = {
     var rows = players.filter(function (p) { return p.group === g && pc(p) != null && passes(p, f); })
       .sort(function (a, b) { return pc(b) - pc(a) || b.minutes - a.minutes; }).slice(0, 25);
     var other = ms.filter(function (x) { return x !== m; }).slice(0, 3);
-    var cols = (has.age ? '<th class="num">' + t("age") + "</th>" : "") + (has.value ? '<th class="num">' + t("value") + "</th>" : "");
-    $("finder").innerHTML = rows.length ? "<table><thead><tr><th class=\"num\">#</th><th>" + t("player") + "</th><th>" + t("team") + "</th><th>" + t("league") +
-      "</th><th>" + t("profile") + "</th>" + cols + '<th class="num">' + t("minutes") + '</th><th class="num">' + (ov ? t("overall") : esc(mShort(m)) + " " + t("per90")) + '</th><th class="num">' + t("pctile") + "</th>" +
-      other.map(function (x) { return '<th class="num">' + esc(mShort(x)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    var cols = (has.age ? '<th scope=col class="num">' + t("age") + "</th>" : "") + (has.value ? '<th scope=col class="num">' + t("value") + "</th>" : "");
+    $("finder").innerHTML = rows.length ? "<table><thead><tr><th scope=col class=\"num\">#</th><th scope=col>" + t("player") + "</th><th scope=col>" + t("team") + "</th><th scope=col>" + t("league") +
+      "</th><th scope=col>" + t("profile") + "</th>" + cols + '<th scope=col class="num">' + t("minutes") + '</th><th scope=col class="num">' + (ov ? t("overall") : esc(mShort(m)) + " " + t("per90")) + '</th><th scope=col class="num">' + t("pctile") + "</th>" +
+      other.map(function (x) { return '<th scope=col class="num">' + esc(mShort(x)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       rows.map(function (p, i) {
         return '<tr data-open="' + esc(p.id) + '" class="' + (current === p ? "on" : "") + '"><td class="num muted">' + (i + 1) + '</td><td>' + playerCell(p) + "</td><td>" + teamCell(p) +
           '</td><td><span class="chip">' + esc(lg(p.league)) + '</span></td><td class="small">' + archName(archetype(p)) + "</td>" +
@@ -1172,7 +1371,7 @@ window.RS_ABOUT = {
     var g = current.group, mx = $("mX").value, my = $("mY").value, l = $("mLeague").value;
     var pts = players.filter(function (p) { return p.group === g && (!l || p.league === l || p === current || p === compare) && adjVal(p, mx) != null && adjVal(p, my) != null; });
     if (!pts.length) { $("scatter").innerHTML = '<p class="empty">' + t("noRows") + "</p>"; return; }
-    var W = 760, H = 420, P = { l: 56, r: 16, t: 14, b: 44 };
+    var small = narrow(), W = small ? 400 : 760, H = small ? 360 : 420, P = { l: small ? 46 : 56, r: 16, t: 14, b: 44 };
     var ext = function (m) { var xs = pts.map(function (p) { return adjVal(p, m); }); var lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs); return hi > lo ? [lo, hi] : [lo - 1, hi + 1]; };
     var ex = ext(mx), ey = ext(my);
     var sx = function (v) { return P.l + (v - ex[0]) / (ex[1] - ex[0]) * (W - P.l - P.r); };
@@ -1191,7 +1390,7 @@ window.RS_ABOUT = {
       s += '<circle class="dot' + (shortlist.indexOf(p.id) >= 0 ? " sl" : "") + '" data-id="' + esc(p.id) + '" cx="' + sx(adjVal(p, mx)).toFixed(1) + '" cy="' + sy(adjVal(p, my)).toFixed(1) + '" r="3.5"/>';
     });
     special.forEach(function (p) {
-      var cx = sx(adjVal(p, mx)), cy = sy(adjVal(p, my)), right = cx > W - 180;
+      var cx = sx(adjVal(p, mx)), cy = sy(adjVal(p, my)), right = cx > W - (small ? 130 : 180);
       s += '<circle class="dot ' + (p === current ? "me" : "vs") + '" data-id="' + esc(p.id) + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7"/>' +
         '<text class="lab" x="' + (right ? cx - 10 : cx + 10).toFixed(1) + '" y="' + (cy - 8).toFixed(1) + '" text-anchor="' + (right ? "end" : "start") + '">' + esc(p.name) + "</text>";
     });
@@ -1214,19 +1413,22 @@ window.RS_ABOUT = {
   function fillValueControls() {
     var groups = GROUP_ORDER.filter(function (g) { return D.meta.groups[g]; }), g = $("vGroup").value, l = $("vLeague").value, a = $("vAge").value;
     $("vGroup").innerHTML = groups.map(function (x) { return '<option value="' + x + '">' + grp(x) + "</option>"; }).join("");
-    $("vGroup").value = groups.indexOf(g) >= 0 ? g : (current ? current.group : "W");
+    $("vGroup").value = groups.indexOf(g) >= 0 ? g : (current ? current.group : groups[0]);
     $("vLeague").innerHTML = '<option value="">' + t("allLeagues") + "</option>" + leagueOptions(); $("vLeague").value = l;
     $("vAge").innerHTML = '<option value="">' + t("any") + "</option>" + AGE_OPTS.map(function (x) { return '<option value="' + x + '">≤ ' + x + "</option>"; }).join(""); $("vAge").value = a;
   }
   function renderValue() {
     $("valueBlock").hidden = !has.value;
-    if (!has.value) return;
+    if (has.value) need([$("vGroup").value], drawValue, "value");
+  }
+  function drawValue() {
+    if (!D.ready[$("vGroup").value]) return;
     var fit = valueFit($("vGroup").value), l = $("vLeague").value, age = $("vAge").value;
     var rows = fit.ps.filter(function (p) { return (!l || p.league === l) && (!age || (p.age != null && p.age <= +age)); })
       .map(function (p) { return { p: p, e: fit.pred(p), gap: p._overall - fit.pred(p) }; })
       .sort(function (x, y) { return y.gap - x.gap; }).slice(0, 20);
-    $("value").innerHTML = rows.length ? '<table><thead><tr><th class="num">#</th><th>' + t("player") + "</th><th>" + t("team") + "</th><th>" + t("league") + "</th><th>" + t("profile") +
-      '</th><th class="num">' + t("age") + '</th><th class="num">' + t("value") + '</th><th class="num">' + t("overall") + '</th><th class="num">' + t("expected") + '</th><th class="num">' + t("gap") + "</th></tr></thead><tbody>" +
+    $("value").innerHTML = rows.length ? '<table><thead><tr><th scope=col class="num">#</th><th scope=col>' + t("player") + "</th><th scope=col>" + t("team") + "</th><th scope=col>" + t("league") + "</th><th scope=col>" + t("profile") +
+      '</th><th scope=col class="num">' + t("age") + '</th><th scope=col class="num">' + t("value") + '</th><th scope=col class="num">' + t("overall") + '</th><th scope=col class="num">' + t("expected") + '</th><th scope=col class="num">' + t("gap") + "</th></tr></thead><tbody>" +
       rows.map(function (r, i) {
         var p = r.p;
         return '<tr data-open="' + esc(p.id) + '"><td class="num muted">' + (i + 1) + '</td><td>' + playerCell(p) + "</td><td>" + teamCell(p) +
@@ -1249,13 +1451,18 @@ window.RS_ABOUT = {
     var ps = shortlist.map(function (id) { return byId[id]; }).filter(Boolean);
     $("slBlock").hidden = !ps.length;
     if (!ps.length) { $("shortlist").innerHTML = ""; return; }
-    $("shortlist").innerHTML = "<table><thead><tr><th>" + t("player") + "</th><th>" + t("team") + "</th><th>" + t("league") + "</th><th>" + t("pos") + "</th><th>" + t("profile") +
-      "</th>" + (has.age ? '<th class="num">' + t("age") + "</th>" : "") + (has.value ? '<th class="num">' + t("value") + "</th>" : "") + '<th class="num">' + t("overall") + "</th><th></th></tr></thead><tbody>" +
+    need(ps.map(function (p) { return p.group; }), drawShortlist, "shortlist");
+  }
+  function drawShortlist() {
+    var ps = shortlist.map(function (id) { return byId[id]; }).filter(Boolean);
+    if (!ps.length || ps.some(function (p) { return !D.ready[p.group]; })) return;
+    $("shortlist").innerHTML = "<table><thead><tr><th scope=col>" + t("player") + "</th><th scope=col>" + t("team") + "</th><th scope=col>" + t("league") + "</th><th scope=col>" + t("pos") + "</th><th scope=col>" + t("profile") +
+      "</th>" + (has.age ? '<th scope=col class="num">' + t("age") + "</th>" : "") + (has.value ? '<th scope=col class="num">' + t("value") + "</th>" : "") + '<th scope=col class="num">' + t("overall") + "</th><th scope=col></th></tr></thead><tbody>" +
       ps.map(function (p) {
         return '<tr data-open="' + esc(p.id) + '"><td>' + playerCell(p) + "</td><td>" + teamCell(p) + '</td><td><span class="chip">' + esc(lg(p.league)) + "</span></td><td>" + grp(p.group) +
           '</td><td class="small">' + archName(archetype(p)) + "</td>" + (has.age ? '<td class="num">' + (p.age == null ? "–" : p.age) + "</td>" : "") + (has.value ? '<td class="num">' + money(p.value_eur) + "</td>" : "") +
-          '<td class="num score">' + (p._overall == null ? "–" : p._overall) + '</td><td><button class="btn" data-unstar="' + esc(p.id) + '">' + t("remove") + "</button></td></tr>";
-      }).join("") + '</tbody></table><div class="actions" style="padding:0 8px 8px"><button class="btn" data-act="csv">' + t("exportCsv") + "</button></div>";
+          '<td class="num score">' + (p._overall == null ? "–" : p._overall) + '</td><td><button type="button" class="btn" data-unstar="' + esc(p.id) + '">' + t("remove") + "</button></td></tr>";
+      }).join("") + '</tbody></table><div class="actions" style="padding:0 8px 8px"><button type="button" class="btn" data-act="csv">' + t("exportCsv") + "</button></div>";
   }
   function shortlistCsv() {
     var head = ["name", "team", "league", "position", "profile", "age", "value_eur", "overall", "minutes"];
@@ -1330,15 +1537,11 @@ window.RS_ABOUT = {
     var beta = D.meta.beta_fit, used = beta && beta.used !== false, b = used ? beta.beta : (beta && beta["default"]) || 0.06;
     var ram = D.meta.xg_source ? Object.keys(D.meta.xg_source).filter(function (k) { return D.meta.xg_source[k] === "ram"; }).map(lg) : [];
     $("backtest-link").dir = dir;
-    var hr = D.meta.hit_rate;
-    if (hr && hr.shrunk != null) {
-      var pc = function (x) { return (x * 100).toFixed(1) + "%"; };
-      $("simCheck").hidden = false;
-      $("simCheck").textContent = "How well does this find style? Searching " + hr.query + " players against " + hr.target +
-        ", the player's own other season is in the top " + hr.top_n + " for " + pc(hr.shrunk) + " of " + hr.n.toLocaleString("en-US") +
-        " players (random: " + pc(hr.random) + "). Weighting each stat by how many minutes stand behind it raised that from " + pc(hr.plain) + ".";
-    }
-    $("backtest-link").innerHTML = '<p><a href="backtest.html">' + (lang === "he" ? "בדיקה מול העברות אמיתיות" : "Back-test against real transfers") + "</a></p>";
+    $("backtest-link").innerHTML = '<p><a href="backtest.html">' + (lang === "he" ? "בדיקה מול העברות אמיתיות" : "How all of this was tested: transfers, squad fit and look-alikes") + "</a></p>";
+    // A season still being played ranks people on a few hundred minutes: say so at the top.
+    var mins = players.map(function (p) { return p.minutes; }).sort(function (a, b) { return a - b; }), med = mins[mins.length >> 1];
+    $("seasonNote").hidden = med >= 900;
+    if (med < 900) $("seasonNote").textContent = season + " is still being played: the middle player here has " + med.toLocaleString("en-US") + " league minutes. Read these percentiles as early signs.";
     $("method").innerHTML = lang === "he"
       ? "<p>הנתונים: סטטיסטיקה לכל שחקן בכל משחק מ־FotMob, מסוכמת לעונה ומחושבת ל־90 דקות. נכללים רק שחקנים עם לפחות 900 דקות בליגה (פחות בתחילת עונה). עמדה נקבעת לפי המשבצת שבה השחקן פתח הכי הרבה.</p>" +
         "<p>חוזק ליגה: ממוצע דירוג ClubElo של הקבוצות בכל ליגה. מדדי נפח התקפי מוכפלים ב־exp(" + b + " × הפרש Elo / 100) מול הפרמייר ליג. " +
@@ -1351,7 +1554,7 @@ window.RS_ABOUT = {
         "<p>League strength is the mean ClubElo rating of each league's clubs. Attacking volume is scaled by exp(" + b + " × Elo gap / 100) against the Premier League; " +
         (used ? "β was fitted on " + beta.n + " players who changed leagues" + (beta.ci ? " (range " + beta.ci[0] + "–" + beta.ci[1] + ")" : "") + "."
               : "it is a first heuristic." + (beta ? " A first fit on " + beta.n + " players who changed leagues gives β≈" + beta.beta + (beta.ci ? " (" + beta.ci[0] + "–" + beta.ci[1] + ")" : "") + ", a bigger gap between leagues; it takes over once 100+ moves back it." : "")) +
-        " Similar players are the cosine similarity of z-scored per-90 rates within the same position. The profile label (creator, anchor and so on) is the metric family with the highest mean percentile.</p>" +
+        " Similar players come from a learned comparison of 45 statistics within the same position, or, with the switch on \"same numbers\", from the cosine similarity of the profile metrics. The profile label (creator, anchor and so on) is the metric family with the highest mean percentile.</p>" +
         (ram.length ? "<p>xG in the " + listJoin(ram) + " comes from Ram's own xG model; elsewhere from FotMob.</p>" : "") +
         '<p>Code: <a href="https://github.com/RShiri/RShiri.github.io/tree/main/scout-finder">scout-finder/pipeline</a>.</p>';
     if (seasons.length > 1) {
@@ -1359,23 +1562,29 @@ window.RS_ABOUT = {
       $("season").innerHTML = seasons.map(function (s) { return '<option value="' + s + '">' + s + "</option>"; }).join("");
       $("season").value = season;
     }
-    fillFilters(); fillMetrics(); renderFinder(); fillValueControls(); renderValue(); renderShortlist();
-    if (current) renderProfile();
+    if (!current || !D.ready[current.group]) return;      // the season's index is up, the first profile is not
+    renderTools(); renderProfile();
   }
+  var toolsFor = null;                             // the season the lists below the profile were drawn for
+  function renderTools() { toolsFor = season; fillFilters(); fillMetrics(); renderFinder(); fillValueControls(); renderValue(); renderShortlist(); }
 
+  var seasonSeq = 0;
   function switchSeason(s, wantA, wantB) {
-    $("loading").hidden = false;
+    var seq = ++seasonSeq;
+    $("loading").hidden = false; $("loading").textContent = t("loading");
     return load(s).then(function (d) {
-      season = s; use(d); $("loading").hidden = true; $("app").hidden = false;
+      if (seq !== seasonSeq) return;
+      season = s; use(d);
       var a = byId[wantA] || (current && byId[current.id]) || byId["fotmob:1467236"] || players[0];
-      renderStatic(); open(a.id, wantB, false);
-      // The previous season feeds the note's "compared with" line; fetch it quietly.
-      var prev = seasons[seasons.indexOf(s) + 1];
-      if (prev && !cache[prev]) load(prev).then(function () { if (season === s) renderNote(); }).catch(function () {});
+      current = compare = null; toolsFor = null;
+      renderStatic(); $("loading").textContent = t("loadingProfile");
+      askReady();                                  // the shortlist question does not wait for a profile
+      return open(a.id, wantB, false);
     });
   }
 
   function wire() {
+    askWire();
     combobox($("q"), $("hits"), function (id) { open(id); });
     combobox($("q2"), $("hits2"), setCompare, function () { return current && current.group; });
     $("card").addEventListener("click", function (e) {
@@ -1386,17 +1595,26 @@ window.RS_ABOUT = {
       else if (act.getAttribute("data-act") === "png") downloadCard();
       else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { act.textContent = t("copied"); }).catch(function () {});
     });
+    // Player links everywhere: open in place, unless the reader asked for a new tab.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[data-go]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); open(a.getAttribute("data-go"));
+    });
     $("similar").addEventListener("click", function (e) {
-      var a = e.target.closest("[data-open]");
-      if (a) { e.preventDefault(); open(a.getAttribute("data-open")); return; }
-      var tr = e.target.closest("tr[data-id]");
-      if (tr) { setCompare(tr.getAttribute("data-id")); $("h2hBlock").scrollIntoView({ behavior: "smooth", block: "start" }); }
+      if (e.target.closest("a[data-go]")) return;
+      var tr = e.target.closest("[data-cmp], tr[data-id]");
+      if (tr) { setCompare(tr.getAttribute("data-cmp") || tr.getAttribute("data-id")); scrollToEl($("h2hBlock")); }
+    });
+    $("simMode").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-sim]"); if (!b) return;
+      simMode = b.getAttribute("data-sim"); try { localStorage.setItem("sf-sim", simMode); } catch (x) {}
+      renderSimilar(); renderNote(); if (askQuery && askQuery.like) askShow();
     });
     $("simFilters").addEventListener("change", renderSimilar);
     $("fitClub").addEventListener("change", function () { try { localStorage.setItem("sf-fit-club", $("fitClub").value); } catch (e) {} renderFit(); });
     $("fitFilters").addEventListener("change", renderFit);
-    $("fitList").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr) open(tr.getAttribute("data-id"), null, true); });
-    $("finder").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-open]"); if (tr) open(tr.getAttribute("data-open")); });
+    $("fitList").addEventListener("click", function (e) { if (e.target.closest("a[data-go]")) return; var tr = e.target.closest("tr[data-id]"); if (tr) open(tr.getAttribute("data-id"), null, true); });
+    $("finder").addEventListener("click", function (e) { if (e.target.closest("a[data-go]")) return; var tr = e.target.closest("tr[data-open]"); if (tr) open(tr.getAttribute("data-open")); });
     $("fGroup").addEventListener("change", function () { fillMetrics(); renderFinder(); });
     $("fLeague").addEventListener("change", renderFinder);
     $("fMetric").addEventListener("change", renderFinder);
@@ -1412,22 +1630,200 @@ window.RS_ABOUT = {
       tip.style.left = Math.min(e.clientX - box.left + 12, box.width - 220) + "px"; tip.style.top = (e.clientY - box.top + 12) + "px"; tip.hidden = false;
     });
     ["vGroup", "vLeague", "vAge"].forEach(function (id) { $(id).addEventListener("change", renderValue); });
-    $("value").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-open]"); if (tr) open(tr.getAttribute("data-open")); });
+    $("value").addEventListener("click", function (e) { if (e.target.closest("a[data-go]")) return; var tr = e.target.closest("tr[data-open]"); if (tr) open(tr.getAttribute("data-open")); });
     $("shortlist").addEventListener("click", function (e) {
       var u = e.target.closest("[data-unstar]");
       if (u) { toggleStar(u.getAttribute("data-unstar")); if (current) renderProfile(); return; }
       if (e.target.closest("[data-act=csv]")) { shortlistCsv(); return; }
+      if (e.target.closest("a[data-go]")) return;
       var tr = e.target.closest("tr[data-open]"); if (tr) open(tr.getAttribute("data-open"));
     });
-    $("season").addEventListener("change", function () { switchSeason($("season").value, current && current.id); });
+    if (window.matchMedia) { var narrowMq = window.matchMedia("(max-width: 640px)"); if (narrowMq.addEventListener) narrowMq.addEventListener("change", function () { if (current && D.ready[current.group]) { renderRadar(); renderScatter(); } }); }
+    $("season").addEventListener("change", function () { switchSeason($("season").value, current && current.id).catch(loadFailed); });
     window.addEventListener("hashchange", function () {
       var h = parseHash();
-      if (h.season && h.season !== season && seasons.indexOf(h.season) >= 0) { switchSeason(h.season, h.a, h.b); return; }
+      if (h.season && h.season !== season && seasons.indexOf(h.season) >= 0) { switchSeason(h.season, h.a, h.b).catch(loadFailed); return; }
       if (byId[h.a] && (byId[h.a] !== current || (h.b && byId[h.b] !== compare))) open(h.a, h.b, false);
     });
     window.addEventListener("sitelangchange", function (e) { lang = e.detail === "he" ? "he" : "en"; renderStatic(); tourLabel(); if (tourAt >= 0) tourShow(tourAt); });
   }
 
+
+  /* ------------------------------------------------------------ ask for a shortlist */
+  // The sentence is read by ask.js; this is the box, the chips and the list around it. The address
+  // keeps ?ask=<the question in words>, so a shortlist can be sent as a link.
+  var ASK_EXAMPLES = [
+    "Left winger under 23 in Portugal or the Netherlands, under 10m, who dribbles and creates chances, 1500+ minutes",
+    "Ball-playing centre-back, 24 or younger, outside the big five, under €15m",
+    "Like Pedri, but younger, under €30m",
+    "Striker in the Championship or Belgium who is strong in the air and gets into the box"
+  ];
+  var askQuery = null, askLimit = 10, askWant = null, askSeq = 0;
+  // Every word must be a whole word of the name or the club; one word alone may be a beginning.
+  function askPlayer(text) {
+    var w = fold(text).split(/[^a-z0-9']+/).filter(Boolean); if (!w.length) return null;
+    var best = null, key = null;
+    players.forEach(function (p) {
+      var name = fold(p.name).split(/[^a-z0-9']+/), all = p._words || (p._words = p._key.split(/[^a-z0-9']+/));
+      var whole = w.every(function (x) { return all.indexOf(x) >= 0; }) && w.some(function (x) { return name.indexOf(x) >= 0; });
+      var start = !whole && w.length === 1 && w[0].length >= 4 && name.some(function (x) { return x.indexOf(w[0]) === 0; });
+      if (!whole && !start) return;
+      var k = [name.join(" ") === w.join(" ") ? 2 : whole ? 1 : 0, p.minutes];
+      if (!best || k[0] > key[0] || (k[0] === key[0] && k[1] > key[1])) { best = p; key = k; }
+    });
+    if (!best) return null;
+    var twin = players.some(function (p) { return p !== best && p.name === best.name; });
+    return { id: best.id, name: twin ? best.name + " " + best.team : best.name, group: best.group, age: best.age, value_eur: best.value_eur };
+  }
+  function askUrl(text) {
+    try {
+      var u = new URL(location.href); if (text) u.searchParams.set("ask", text); else u.searchParams.delete("ask");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function askRun(text, scroll) {
+    if (!D) { askWant = text; return; }
+    askQuery = SFAsk.parse(text, { findPlayer: askPlayer }); askLimit = 10;
+    askUrl(text.trim()); askShow(scroll);
+  }
+  function askReady() {
+    if (askWant != null) { var w = askWant; askWant = null; askRun(w, true); }
+    else if (askQuery) askRun($("askQ").value);     // the season changed under an open shortlist
+  }
+  // A chip was changed: the box and the address get the same question written out again.
+  function askEdit() {
+    askQuery.notes = []; askQuery.unknown = [];
+    var text = SFAsk.toText(askQuery); $("askQ").value = text; askLimit = 10; askUrl(text); askShow();
+  }
+  var askAny = function (q) { return q.like || q.groups.length || q.traits.length || q.leagues.length || q.countries.length || ["ageMin", "ageMax", "valueMin", "valueMax", "minutesMin", "minutesMax"].some(function (k) { return q[k] != null; }); };
+  function askChips(q) {
+    var x = function (rm, name) { return '<button type="button" data-rm="' + rm + '" aria-label="Remove ' + esc(name) + '">×</button></span>'; };
+    var tag = function (kind, v, name, extra) { return '<span class="qchip"><span>' + esc(name) + (extra ? " <small>" + esc(extra) + "</small>" : "") + "</span>" + x(kind + ":" + v, name); };
+    var numb = function (k, name, v, unit, step) { return '<span class="qchip"><label>' + name + ' <input type="number" inputmode="decimal" min="0" step="' + step + '" value="' + v + '" data-num="' + k + '">' + (unit ? "<small>" + unit + "</small>" : "") + "</label>" + x(k, name); };
+    var h = "";
+    if (q.like) h += tag("like", "", "Like " + q.like.name, grp(q.like.group).toLowerCase());
+    else q.groups.forEach(function (g) { h += tag("groups", g, grp(g)); });
+    if (q.ageMin != null) h += numb("ageMin", "Age from", q.ageMin, "", 1);
+    if (q.ageMax != null) h += numb("ageMax", "Age up to", q.ageMax, "", 1);
+    if (q.valueMin != null) h += numb("valueMin", "Value from €", q.valueMin / 1e6, "m", 0.5);
+    if (q.valueMax != null) h += numb("valueMax", "Value up to €", q.valueMax / 1e6, "m", 0.5);
+    if (q.minutesMin != null) h += numb("minutesMin", "Minutes from", q.minutesMin, "", 100);
+    if (q.minutesMax != null) h += numb("minutesMax", "Minutes under", q.minutesMax, "", 100);
+    q.leagues.forEach(function (c) { h += tag("leagues", c, lg(c)); });
+    q.countries.forEach(function (c) { h += tag("countries", c, "From " + SFAsk.countryTitle(c)); });
+    q.traits.forEach(function (k) {
+      var ms = SFAsk.TRAITS[k].metrics.filter(function (m) { return (q.groups.length ? q.groups : GROUP_ORDER).some(function (g) { return SFAsk.traitMetrics(k, metricsOf(g)).indexOf(m) >= 0; }); });
+      h += tag("traits", k, SFAsk.TRAITS[k].label, ms.map(mShort).join(", ").toLowerCase().replace(/\bxg\b/g, "xG").replace(/\bxa\b/g, "xA"));
+    });
+    var opt = function (v, n) { return '<option value="' + v + '">' + esc(n) + "</option>"; };
+    var left = function (all, have) { return all.filter(function (v) { return have.indexOf(v) < 0; }); };
+    h += '<select id="askAdd" aria-label="Add to the question"><option value="">Add…</option>' +
+      (q.like ? "" : '<optgroup label="Position">' + left(GROUP_ORDER, q.groups).map(function (g) { return opt("groups:" + g, grp(g)); }).join("") + "</optgroup>") +
+      '<optgroup label="Limit">' + [["ageMax", "Age up to"], ["ageMin", "Age from"], ["valueMax", "Value up to"], ["valueMin", "Value from"], ["minutesMin", "Minutes from"]].filter(function (k) { return q[k[0]] == null; }).map(function (k) { return opt(k[0], k[1]); }).join("") + "</optgroup>" +
+      '<optgroup label="Trait">' + left(Object.keys(SFAsk.TRAITS).filter(function (k) { return !SFAsk.TRAITS[k].as; }), q.traits).map(function (k) { return opt("traits:" + k, SFAsk.TRAITS[k].label); }).join("") + "</optgroup>" +
+      '<optgroup label="League">' + left(D.meta.leagues, q.leagues).map(function (c) { return opt("leagues:" + c, lg(c)); }).join("") + "</optgroup></select>";
+    return h;
+  }
+  var ord = function (n) { return n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"); };
+  function askWhy(row, q) {
+    var p = row.p, bits = [];
+    var say = function (m) { return esc(mShort(m)) + " <b>" + fmt(m, p.per90[m]) + "</b>" + (unit(m) ? "" : " per 90") + " (" + ord(p.pct[m]) + ")"; };
+    if (q.like) bits.push("closer to " + esc(q.like.name) + " than <b>" + Math.floor(row.close) + "%</b> of " + esc(grp(p.group, true)));
+    row.parts.forEach(function (t_) { t_.metrics.slice(0, row.parts.length > 2 ? 1 : 2).forEach(function (m) { bits.push(say(m)); }); });
+    if (q.like && !row.parts.length) { var sh = sharedTraits(byId[q.like.id], p); if (!/^No shared/.test(sh)) bits.push(esc(sh.charAt(0).toLowerCase() + sh.slice(1))); }
+    if (!q.like && !row.parts.length) metricsOf(p.group).filter(function (m) { return p.pct[m] != null; }).sort(function (a, b) { return p.pct[b] - p.pct[a]; }).slice(0, 2).forEach(function (m) { bits.push(say(m)); });
+    var txt = bits.join(", "); return txt.charAt(0).toUpperCase() + txt.slice(1) + ".";
+  }
+  function askShow(scroll) {
+    var q = askQuery, seq = ++askSeq; $("askOut").hidden = false;
+    $("askChips").innerHTML = '<span class="lab">Read as</span>' + askChips(q);
+    $("askMiss").innerHTML = q.unknown.map(function (u) { return "<li>" + (u.why ? "Could not use: <b>" : "Not understood: <b>") + esc(u.text) + "</b>" + (u.why ? " (" + esc(u.why) + ")" : "") + "</li>"; }).join("") +
+      q.notes.map(function (n) { return "<li>Note: " + esc(n) + "</li>"; }).join("");
+    $("askRows").innerHTML = ""; $("askMore").hidden = true;
+    if (scroll) scrollToEl($("ask"));
+    if (!askAny(q)) { $("askSum").textContent = "Nothing in that could be used as a filter. Try a position, an age, a price, a league, or what the player does well."; return; }
+    var gs = q.groups.length ? q.groups : D.groupsAll || (D.groupsAll = Object.keys(D.meta.groups));
+    $("askSum").textContent = t("loading");
+    need(gs, function () { if (seq === askSeq) askList(q); }).catch(function (e) { if (seq === askSeq) $("askSum").textContent = "Could not load these players (" + e.message + "). Press Find players to try again."; });
+  }
+  function askList(q) {
+    var opts = { metricsOf: metricsOf };
+    if (q.like) {
+      var me = byId[q.like.id], fn = learnedOn(me.group) ? learnedScore : simScore;
+      var all = D.byGroup[me.group].filter(function (p) { return p !== me; }).map(function (p) { return { id: p.id, s: fn(me, p) }; }).sort(function (a, b) { return a.s - b.s; }), at = {};
+      all.forEach(function (x, i) { at[x.id] = 100 * i / Math.max(1, all.length); });      // the share of the position further away than he is
+      opts.closeness = function (p) { return at[p.id]; };
+    }
+    var res = SFAsk.rank(q, players, opts), n = res.rows.length, sum;
+    var traits = res.used.map(function (k) { return SFAsk.TRAITS[k].label.toLowerCase(); });
+    if (!n) sum = "No player fits all of that." + askRelax(q);
+    else {
+      sum = (n === 1 ? "1 player fits. " : n.toLocaleString("en-US") + " players fit. ") + (q.like
+        ? "Ranked by how close they are to " + q.like.name + (learnedOn(q.like.group) ? " (learned look-alikes)" : " (same numbers)") + (traits.length ? ", averaged with the percentile for " + listJoin(traits) : "") + "."
+        : traits.length ? "Ranked by the average percentile for " + listJoin(traits) + "." : "Ranked by overall score" + (q.traits.length ? "." : ", because no trait was asked for.")) +
+        (q.like && !traits.length ? "" : " Percentiles are against the same position in all " + D.meta.leagues.length + " leagues, adjusted for league strength.");
+    }
+    var names = function (ks) { var x = listJoin(ks.map(function (k) { return SFAsk.TRAITS[k].label.toLowerCase(); })); return x.charAt(0).toUpperCase() + x.slice(1); };
+    if (res.ignored.length) sum += " " + names(res.ignored) + (res.ignored.length > 1 ? " are" : " is") + " not measured for " + (q.groups.length ? listJoin(q.groups.map(function (g) { return grp(g, true); })) : "any position") + " here, so it did not count.";
+    if (res.leftGroups.length) sum += " Left out: " + listJoin(res.leftGroups.map(function (g) { return grp(g, true); })) + ", who are not measured on every trait asked for.";
+    if (res.left) sum += " Also left out: " + res.left + (res.left === 1 ? " player" : " players") + " with no data for one of the traits.";
+    $("askSum").textContent = sum;
+    $("askRows").innerHTML = res.rows.slice(0, askLimit).map(function (r, i) {
+      var p = r.p;
+      return '<li><span class="rk">' + (i + 1) + "</span>" + avatar(p, "") + '<div><a class="nm" href="#' + encodeURIComponent(p.id) + '" data-go="' + esc(p.id) + '">' + esc(p.name) + '</a><span class="sub">' + esc(p.team) + ", " + esc(lg(p.league)) +
+        (q.groups.length === 1 ? "" : ", " + esc(grp(p.group).toLowerCase())) + '</span><span class="sub">' + (p.age == null ? "" : "Age " + p.age + ", ") + (p.value_eur == null ? "" : money(p.value_eur) + ", ") + p.minutes.toLocaleString("en-US") + " min</span></div>" +
+        '<div class="why">' + askWhy(r, q) + (r.thin.length ? '<span class="thin"><b>Thin evidence:</b> ' + esc(listJoin(r.thin)) + ".</span>" : "") + '</div><span class="sc" title="Score out of 100">' + (q.like && !r.parts.length ? Math.floor(r.score) : Math.round(r.score)) + '<span class="sr"> out of 100</span></span></li>';
+    }).join("");
+    $("askMore").hidden = n <= askLimit;
+  }
+  // Nothing fits: which single limit stands in the way?
+  function askRelax(q) {
+    var out = [];
+    [["the age limit", { ageMin: null, ageMax: null }], ["the price limit", { valueMin: null, valueMax: null }], ["the minutes limit", { minutesMin: null, minutesMax: null }],
+      ["the league filter", { leagues: [] }], ["the nationality filter", { countries: [] }]].forEach(function (x) {
+      var c = {}; Object.keys(q).forEach(function (k) { c[k] = x[1].hasOwnProperty(k) ? x[1][k] : q[k]; });
+      if (!Object.keys(x[1]).some(function (k) { return Array.isArray(q[k]) ? q[k].length : q[k] != null; })) return;
+      var n = SFAsk.rank(c, players, { metricsOf: metricsOf, closeness: function () { return 0; } }).rows.length;
+      if (n) out.push("without " + x[0] + ", " + n);
+    });
+    return out.length ? " Players who would fit: " + out.join("; ") + "." : " Try removing two of the limits.";
+  }
+  function askWire() {
+    $("askEx").innerHTML = '<span class="muted small">Try</span>' + ASK_EXAMPLES.map(function (x, i) { return '<button type="button" data-ex="' + i + '">' + esc(x) + "</button>"; }).join("");
+    $("askEx").addEventListener("click", function (e) { var b = e.target.closest("[data-ex]"); if (!b) return; $("askQ").value = ASK_EXAMPLES[+b.getAttribute("data-ex")]; askRun($("askQ").value); });
+    $("askForm").addEventListener("submit", function (e) { e.preventDefault(); if ($("askQ").value.trim()) askRun($("askQ").value); });
+    $("askChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-rm]"); if (!b) return;
+      var k = b.getAttribute("data-rm").split(":");
+      if (k[0] === "like") { askQuery.like = null; } else if (k.length > 1) askQuery[k[0]] = askQuery[k[0]].filter(function (v) { return v !== k[1]; }); else askQuery[k[0]] = null;
+      if (!askAny(askQuery)) { askClear(); return; }
+      askEdit(); $("askAdd").focus();
+    });
+    $("askChips").addEventListener("change", function (e) {
+      var el = e.target, k = el.getAttribute("data-num"), v;
+      if (k) {
+        v = parseFloat(el.value); if (!(v >= 0)) v = null;
+        askQuery[k] = v == null ? null : /^value/.test(k) ? Math.round(v * 1e6) : Math.round(v);
+        if (!askAny(askQuery)) { askClear(); return; }
+        askEdit(); var again = $("askChips").querySelector('[data-num="' + k + '"]'); if (again) again.focus();
+        return;
+      }
+      if (el.id !== "askAdd" || !el.value) return;
+      k = el.value.split(":");
+      if (k.length > 1) askQuery[k[0]] = askQuery[k[0]].concat(k[1]);
+      else askQuery[k[0]] = { ageMax: 23, ageMin: 20, valueMax: 1e7, valueMin: 1e6, minutesMin: 1500 }[k[0]];
+      askEdit();
+      var f = k.length > 1 ? $("askAdd") : $("askChips").querySelector('[data-num="' + k[0] + '"]'); if (f) f.focus();
+    });
+    $("askMore").addEventListener("click", function () { askLimit += 20; askList(askQuery); });
+    $("askClear").addEventListener("click", askClear);
+    $("askLink").addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href.replace(/#.*$/, "")).then(function () { $("askLink").textContent = t("copied"); setTimeout(function () { $("askLink").textContent = "Copy link to this shortlist"; }, 2500); }).catch(function () {});
+    });
+    var m = null; try { m = new URLSearchParams(location.search).get("ask"); } catch (e) {}
+    if (m) { $("askQ").value = m.slice(0, 300); askWant = $("askQ").value; }
+  }
+  function askClear() { askQuery = null; askSeq++; $("askOut").hidden = true; $("askQ").value = ""; askUrl(""); $("askQ").focus(); }
 
   /* ------------------------------------------------------------ guided demo */
   // A club's question walked through the real tools: need -> shortlist -> profile -> fit and odds
@@ -1490,19 +1886,23 @@ window.RS_ABOUT = {
   ];
   function tourShow(i) {
     if (!players.length) return;
+    need([TOUR.group].concat(current ? [current.group] : []), function () { if (current) tourDraw(i); });
+  }
+  function tourDraw(i) {
     tourAt = i;
     var box = $("tour");
     if (!box) { box = document.createElement("div"); box.id = "tour"; box.className = "tour"; box.setAttribute("role", "dialog"); box.setAttribute("aria-live", "polite"); document.body.appendChild(box); }
+    box.setAttribute("aria-label", "Guided demo");
     box.dir = lang === "he" ? "rtl" : "ltr";
     var txt = TOUR_STEPS[i](), last = i === TOUR_STEPS.length - 1, he = lang === "he";
     box.innerHTML = '<div class="step">' + (he ? "הדגמה" : "Demo") + " · " + (i + 1) + "/" + TOUR_STEPS.length + " · " + esc(txt[0]) + "</div><h3>" + esc(txt[1]) + "</h3><p>" + txt[2] + "</p>" +
       '<div class="row">' + (i ? '<button type="button" data-tour="back">' + (he ? "הקודם" : "Back") + "</button>" : "") +
       '<button type="button" data-tour="end">' + (last ? (he ? "סגירה" : "Close") : (he ? "יציאה" : "Exit")) + "</button>" +
       (last ? "" : '<button type="button" class="go" data-tour="next">' + (he ? "הבא" : "Next") + "</button>") + "</div>";
-    var go = box.querySelector(".go"); if (go) go.focus();
+    var go = box.querySelector(".go") || box.querySelector("[data-tour=end]"); if (go) go.focus();
   }
   function tourLabel() { $("tourBtn").innerHTML = "&#9654; " + (lang === "he" ? "הדגמה של 2 דקות" : "2-minute demo"); }
-  function tourEnd() { tourAt = -1; focusOn(null); var b = $("tour"); if (b) b.remove(); }
+  function tourEnd() { tourAt = -1; focusOn(null); var b = $("tour"); if (b) { b.remove(); $("tourBtn").focus({ preventScroll: true }); } }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-tour]"); if (!b) return;
     var a = b.getAttribute("data-tour");
@@ -1523,7 +1923,8 @@ window.RS_ABOUT = {
     var h = parseHash();
     if (h.season && seasons.indexOf(h.season) >= 0) season = h.season;
     return switchSeason(season, h.a, h.b).then(function () { if (/[?&]demo(=|&|$)/.test(location.search)) tourShow(0); });
-  }).catch(function (err) { $("loading").textContent = "Could not load the data (" + err.message + ")"; });
+  }).catch(loadFailed);
+  function loadFailed(err) { $("loading").hidden = false; $("loading").textContent = "Could not load the data (" + err.message + "). Reload the page to try again."; }
 })();
 </script>
 </body>

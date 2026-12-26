@@ -1,0 +1,1610 @@
+{
+ "question": "Each player seen in two seasons searches the next season's players of his position. Where does he find himself?",
+ "chosen": {
+  "method": "plda",
+  "dims": 20,
+  "ridge": 0.3,
+  "pool": 100
+ },
+ "chosen_by": "cross-validated MRR over all players; the fewest dimensions within one standard error of the best",
+ "validation": {
+  "query": "2024-25",
+  "target": "2025-26",
+  "folds": 5,
+  "in_both_seasons": 2272,
+  "same_position": 1814,
+  "all": {
+   "n": 1814,
+   "methods": {
+    "learned": {
+     "hit1": 0.322,
+     "hit8": 0.649,
+     "mrr": 0.44
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.273,
+     "hit8": 0.572,
+     "mrr": 0.384
+    },
+    "current": {
+     "hit1": 0.087,
+     "hit8": 0.307,
+     "mrr": 0.172
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.03,
+     "mrr": 0.023
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.016,
+    "mrr": 0.013
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.301,
+      0.344
+     ],
+     "hit8": [
+      0.626,
+      0.671
+     ],
+     "mrr": [
+      0.421,
+      0.459
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.254,
+      0.293
+     ],
+     "hit8": [
+      0.549,
+      0.594
+     ],
+     "mrr": [
+      0.366,
+      0.403
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.073,
+      0.1
+     ],
+     "hit8": [
+      0.286,
+      0.328
+     ],
+     "mrr": [
+      0.158,
+      0.185
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.023,
+      0.039
+     ],
+     "mrr": [
+      0.02,
+      0.026
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.214,
+      0.257
+     ],
+     "hit8": [
+      0.317,
+      0.366
+     ],
+     "mrr": [
+      0.25,
+      0.286
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      0.032,
+      0.066
+     ],
+     "hit8": [
+      0.058,
+      0.096
+     ],
+     "mrr": [
+      0.043,
+      0.068
+     ]
+    }
+   }
+  },
+  "stayed": {
+   "n": 1323,
+   "methods": {
+    "learned": {
+     "hit1": 0.364,
+     "hit8": 0.694,
+     "mrr": 0.483
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.318,
+     "hit8": 0.631,
+     "mrr": 0.432
+    },
+    "current": {
+     "hit1": 0.1,
+     "hit8": 0.341,
+     "mrr": 0.194
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.034,
+     "mrr": 0.026
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.016,
+    "mrr": 0.014
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.339,
+      0.391
+     ],
+     "hit8": [
+      0.67,
+      0.719
+     ],
+     "mrr": [
+      0.461,
+      0.506
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.294,
+      0.344
+     ],
+     "hit8": [
+      0.606,
+      0.658
+     ],
+     "mrr": [
+      0.411,
+      0.455
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.084,
+      0.116
+     ],
+     "hit8": [
+      0.314,
+      0.365
+     ],
+     "mrr": [
+      0.178,
+      0.21
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.024,
+      0.044
+     ],
+     "mrr": [
+      0.022,
+      0.029
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.24,
+      0.292
+     ],
+     "hit8": [
+      0.325,
+      0.382
+     ],
+     "mrr": [
+      0.27,
+      0.311
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      0.026,
+      0.067
+     ],
+     "hit8": [
+      0.04,
+      0.085
+     ],
+     "mrr": [
+      0.036,
+      0.066
+     ]
+    }
+   }
+  },
+  "changed_club": {
+   "n": 491,
+   "methods": {
+    "learned": {
+     "hit1": 0.21,
+     "hit8": 0.527,
+     "mrr": 0.324
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.151,
+     "hit8": 0.411,
+     "mrr": 0.254
+    },
+    "current": {
+     "hit1": 0.051,
+     "hit8": 0.214,
+     "mrr": 0.113
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.02,
+     "mrr": 0.016
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.016,
+    "mrr": 0.013
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.171,
+      0.246
+     ],
+     "hit8": [
+      0.483,
+      0.572
+     ],
+     "mrr": [
+      0.291,
+      0.358
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.12,
+      0.183
+     ],
+     "hit8": [
+      0.367,
+      0.454
+     ],
+     "mrr": [
+      0.224,
+      0.284
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.033,
+      0.071
+     ],
+     "hit8": [
+      0.177,
+      0.246
+     ],
+     "mrr": [
+      0.094,
+      0.133
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.008,
+      0.035
+     ],
+     "mrr": [
+      0.013,
+      0.02
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.124,
+      0.198
+     ],
+     "hit8": [
+      0.267,
+      0.36
+     ],
+     "mrr": [
+      0.179,
+      0.243
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      0.026,
+      0.094
+     ],
+     "hit8": [
+      0.079,
+      0.155
+     ],
+     "mrr": [
+      0.045,
+      0.095
+     ]
+    }
+   }
+  },
+  "changed_league": {
+   "n": 231,
+   "methods": {
+    "learned": {
+     "hit1": 0.143,
+     "hit8": 0.437,
+     "mrr": 0.245
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.087,
+     "hit8": 0.351,
+     "mrr": 0.194
+    },
+    "current": {
+     "hit1": 0.039,
+     "hit8": 0.156,
+     "mrr": 0.085
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.013,
+     "mrr": 0.013
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.015,
+    "mrr": 0.013
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.1,
+      0.186
+     ],
+     "hit8": [
+      0.377,
+      0.502
+     ],
+     "mrr": [
+      0.204,
+      0.285
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.052,
+      0.121
+     ],
+     "hit8": [
+      0.29,
+      0.411
+     ],
+     "mrr": [
+      0.158,
+      0.231
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.017,
+      0.065
+     ],
+     "hit8": [
+      0.108,
+      0.203
+     ],
+     "mrr": [
+      0.061,
+      0.113
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.0,
+      0.03
+     ],
+     "mrr": [
+      0.01,
+      0.017
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.061,
+      0.147
+     ],
+     "hit8": [
+      0.216,
+      0.346
+     ],
+     "mrr": [
+      0.122,
+      0.198
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      0.013,
+      0.104
+     ],
+     "hit8": [
+      0.039,
+      0.139
+     ],
+     "mrr": [
+      0.018,
+      0.084
+     ]
+    }
+   }
+  },
+  "hit8_by_position": {
+   "GK": {
+    "n": 176,
+    "learned": 0.341,
+    "same_stats_not_learned": 0.392,
+    "current": 0.312,
+    "naive": 0.023
+   },
+   "CB": {
+    "n": 439,
+    "learned": 0.519,
+    "same_stats_not_learned": 0.472,
+    "current": 0.246,
+    "naive": 0.021
+   },
+   "FB": {
+    "n": 314,
+    "learned": 0.717,
+    "same_stats_not_learned": 0.637,
+    "current": 0.264,
+    "naive": 0.019
+   },
+   "DM": {
+    "n": 183,
+    "learned": 0.765,
+    "same_stats_not_learned": 0.661,
+    "current": 0.426,
+    "naive": 0.044
+   },
+   "CM": {
+    "n": 169,
+    "learned": 0.769,
+    "same_stats_not_learned": 0.645,
+    "current": 0.444,
+    "naive": 0.047
+   },
+   "AM": {
+    "n": 58,
+    "learned": 0.879,
+    "same_stats_not_learned": 0.81,
+    "current": 0.5,
+    "naive": 0.052
+   },
+   "W": {
+    "n": 248,
+    "learned": 0.766,
+    "same_stats_not_learned": 0.653,
+    "current": 0.298,
+    "naive": 0.048
+   },
+   "FW": {
+    "n": 227,
+    "learned": 0.674,
+    "same_stats_not_learned": 0.537,
+    "current": 0.238,
+    "naive": 0.022
+   }
+  },
+  "hit8_by_minutes_next_season": {
+   "900-1799": {
+    "n": 682,
+    "learned": 0.629,
+    "same_stats_not_learned": 0.523,
+    "current": 0.245,
+    "naive": 0.029
+   },
+   "1800+": {
+    "n": 1132,
+    "learned": 0.661,
+    "same_stats_not_learned": 0.601,
+    "current": 0.344,
+    "naive": 0.031
+   }
+  }
+ },
+ "grid": [
+  {
+   "method": "plda",
+   "dims": 30,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.3252,
+   "hit8": 0.6472,
+   "mrr": 0.4417,
+   "hit8_changed_club": 0.5255
+  },
+  {
+   "method": "plda",
+   "dims": 20,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.3225,
+   "hit8": 0.6488,
+   "mrr": 0.44,
+   "hit8_changed_club": 0.5275
+  },
+  {
+   "method": "plda",
+   "dims": 30,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.3153,
+   "hit8": 0.6301,
+   "mrr": 0.435,
+   "hit8_changed_club": 0.499
+  },
+  {
+   "method": "plda",
+   "dims": 30,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.3159,
+   "hit8": 0.6196,
+   "mrr": 0.4315,
+   "hit8_changed_club": 0.501
+  },
+  {
+   "method": "plda",
+   "dims": 30,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.3148,
+   "hit8": 0.6389,
+   "mrr": 0.4311,
+   "hit8_changed_club": 0.5173
+  },
+  {
+   "method": "plda",
+   "dims": 20,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.3137,
+   "hit8": 0.6202,
+   "mrr": 0.4306,
+   "hit8_changed_club": 0.501
+  },
+  {
+   "method": "plda",
+   "dims": 20,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.3142,
+   "hit8": 0.6378,
+   "mrr": 0.4304,
+   "hit8_changed_club": 0.5153
+  },
+  {
+   "method": "plda",
+   "dims": 20,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.3104,
+   "hit8": 0.6257,
+   "mrr": 0.4301,
+   "hit8_changed_club": 0.501
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 30,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.3181,
+   "hit8": 0.6136,
+   "mrr": 0.4285,
+   "hit8_changed_club": 0.4542
+  },
+  {
+   "method": "plda",
+   "dims": 20,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.3109,
+   "hit8": 0.6268,
+   "mrr": 0.4267,
+   "hit8_changed_club": 0.5071
+  },
+  {
+   "method": "plda",
+   "dims": 30,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.3104,
+   "hit8": 0.6273,
+   "mrr": 0.4267,
+   "hit8_changed_club": 0.5071
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 30,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.3159,
+   "hit8": 0.6136,
+   "mrr": 0.4263,
+   "hit8_changed_club": 0.4582
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 30,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.3153,
+   "hit8": 0.608,
+   "mrr": 0.426,
+   "hit8_changed_club": 0.4501
+  },
+  {
+   "method": "plda",
+   "dims": 15,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.3087,
+   "hit8": 0.6235,
+   "mrr": 0.4248,
+   "hit8_changed_club": 0.501
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 20,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.3115,
+   "hit8": 0.6119,
+   "mrr": 0.4243,
+   "hit8_changed_club": 0.4786
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 20,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.3065,
+   "hit8": 0.6119,
+   "mrr": 0.4203,
+   "hit8_changed_club": 0.4766
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 30,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.3082,
+   "hit8": 0.6075,
+   "mrr": 0.4198,
+   "hit8_changed_club": 0.4501
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 30,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.3087,
+   "hit8": 0.6053,
+   "mrr": 0.4194,
+   "hit8_changed_club": 0.4521
+  },
+  {
+   "method": "plda",
+   "dims": 15,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.3026,
+   "hit8": 0.6251,
+   "mrr": 0.4191,
+   "hit8_changed_club": 0.4949
+  },
+  {
+   "method": "plda",
+   "dims": 15,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.3026,
+   "hit8": 0.6069,
+   "mrr": 0.4189,
+   "hit8_changed_club": 0.4949
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 20,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.3049,
+   "hit8": 0.6092,
+   "mrr": 0.4186,
+   "hit8_changed_club": 0.4684
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 20,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.3032,
+   "hit8": 0.6009,
+   "mrr": 0.4177,
+   "hit8_changed_club": 0.4684
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 20,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.306,
+   "hit8": 0.6075,
+   "mrr": 0.4158,
+   "hit8_changed_club": 0.4542
+  },
+  {
+   "method": "plda",
+   "dims": 15,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.2982,
+   "hit8": 0.6103,
+   "mrr": 0.4133,
+   "hit8_changed_club": 0.4868
+  },
+  {
+   "method": "plda",
+   "dims": 15,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.2949,
+   "hit8": 0.6169,
+   "mrr": 0.4132,
+   "hit8_changed_club": 0.499
+  },
+  {
+   "method": "plda",
+   "dims": 30,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2944,
+   "hit8": 0.6014,
+   "mrr": 0.4125,
+   "hit8_changed_club": 0.4786
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 15,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.2977,
+   "hit8": 0.6042,
+   "mrr": 0.4113,
+   "hit8_changed_club": 0.4684
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 15,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.2878,
+   "hit8": 0.6053,
+   "mrr": 0.407,
+   "hit8_changed_club": 0.4745
+  },
+  {
+   "method": "plda",
+   "dims": 20,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2878,
+   "hit8": 0.6025,
+   "mrr": 0.4069,
+   "hit8_changed_club": 0.4766
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 15,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.2911,
+   "hit8": 0.6025,
+   "mrr": 0.4063,
+   "hit8_changed_club": 0.4745
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 30,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2938,
+   "hit8": 0.5915,
+   "mrr": 0.4044,
+   "hit8_changed_club": 0.4358
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 15,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.2872,
+   "hit8": 0.5976,
+   "mrr": 0.4032,
+   "hit8_changed_club": 0.4745
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 15,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.2795,
+   "hit8": 0.5965,
+   "mrr": 0.3986,
+   "hit8_changed_club": 0.4725
+  },
+  {
+   "method": "plda",
+   "dims": 15,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2756,
+   "hit8": 0.5854,
+   "mrr": 0.3929,
+   "hit8_changed_club": 0.4766
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 20,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2762,
+   "hit8": 0.586,
+   "mrr": 0.3923,
+   "hit8_changed_club": 0.4379
+  },
+  {
+   "method": "cosine",
+   "hit1": 0.2729,
+   "hit8": 0.5717,
+   "mrr": 0.3839,
+   "hit8_changed_club": 0.4114
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 15,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2646,
+   "hit8": 0.5755,
+   "mrr": 0.3815,
+   "hit8_changed_club": 0.4644
+  },
+  {
+   "method": "plda",
+   "dims": 10,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.2591,
+   "hit8": 0.5706,
+   "mrr": 0.3734,
+   "hit8_changed_club": 0.4521
+  },
+  {
+   "method": "plda",
+   "dims": 10,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.2508,
+   "hit8": 0.5695,
+   "mrr": 0.3694,
+   "hit8_changed_club": 0.4521
+  },
+  {
+   "method": "plda",
+   "dims": 10,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.2525,
+   "hit8": 0.5678,
+   "mrr": 0.3688,
+   "hit8_changed_club": 0.444
+  },
+  {
+   "method": "plda",
+   "dims": 10,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.253,
+   "hit8": 0.5612,
+   "mrr": 0.3676,
+   "hit8_changed_club": 0.442
+  },
+  {
+   "method": "plda",
+   "dims": 10,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.2525,
+   "hit8": 0.5573,
+   "mrr": 0.3652,
+   "hit8_changed_club": 0.4399
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 10,
+   "ridge": 0.3,
+   "pool": 100,
+   "hit1": 0.2481,
+   "hit8": 0.548,
+   "mrr": 0.3608,
+   "hit8_changed_club": 0.4216
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 10,
+   "ridge": 0.5,
+   "pool": 100,
+   "hit1": 0.2475,
+   "hit8": 0.548,
+   "mrr": 0.3603,
+   "hit8_changed_club": 0.4114
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 10,
+   "ridge": 0.5,
+   "pool": 0,
+   "hit1": 0.2448,
+   "hit8": 0.543,
+   "mrr": 0.3568,
+   "hit8_changed_club": 0.4073
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 10,
+   "ridge": 0.3,
+   "pool": 0,
+   "hit1": 0.2337,
+   "hit8": 0.5402,
+   "mrr": 0.3507,
+   "hit8_changed_club": 0.4033
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 10,
+   "ridge": 0.1,
+   "pool": 100,
+   "hit1": 0.2315,
+   "hit8": 0.5463,
+   "mrr": 0.3477,
+   "hit8_changed_club": 0.4155
+  },
+  {
+   "method": "plda",
+   "dims": 10,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2216,
+   "hit8": 0.5336,
+   "mrr": 0.341,
+   "hit8_changed_club": 0.4114
+  },
+  {
+   "method": "lda_cosine",
+   "dims": 10,
+   "ridge": 0.1,
+   "pool": 0,
+   "hit1": 0.2144,
+   "hit8": 0.5248,
+   "mrr": 0.3273,
+   "hit8_changed_club": 0.389
+  }
+ ],
+ "test": {
+  "query": "2025-26",
+  "target": "2026-27",
+  "in_both_seasons": 2158,
+  "same_position": 1737,
+  "target_median_minutes": 535,
+  "all": {
+   "n": 1737,
+   "methods": {
+    "learned": {
+     "hit1": 0.182,
+     "hit8": 0.449,
+     "mrr": 0.287
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.174,
+     "hit8": 0.442,
+     "mrr": 0.277
+    },
+    "current": {
+     "hit1": 0.061,
+     "hit8": 0.24,
+     "mrr": 0.13
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.035,
+     "mrr": 0.024
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.018,
+    "mrr": 0.015
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.164,
+      0.2
+     ],
+     "hit8": [
+      0.427,
+      0.473
+     ],
+     "mrr": [
+      0.27,
+      0.304
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.156,
+      0.192
+     ],
+     "hit8": [
+      0.419,
+      0.465
+     ],
+     "mrr": [
+      0.26,
+      0.294
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.05,
+      0.072
+     ],
+     "hit8": [
+      0.22,
+      0.261
+     ],
+     "mrr": [
+      0.118,
+      0.141
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.027,
+      0.044
+     ],
+     "mrr": [
+      0.021,
+      0.026
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.103,
+      0.14
+     ],
+     "hit8": [
+      0.185,
+      0.232
+     ],
+     "mrr": [
+      0.141,
+      0.174
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      -0.007,
+      0.024
+     ],
+     "hit8": [
+      -0.012,
+      0.024
+     ],
+     "mrr": [
+      -0.001,
+      0.021
+     ]
+    }
+   }
+  },
+  "stayed": {
+   "n": 1341,
+   "methods": {
+    "learned": {
+     "hit1": 0.2,
+     "hit8": 0.485,
+     "mrr": 0.309
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.195,
+     "hit8": 0.471,
+     "mrr": 0.303
+    },
+    "current": {
+     "hit1": 0.069,
+     "hit8": 0.261,
+     "mrr": 0.142
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.035,
+     "mrr": 0.024
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.018,
+    "mrr": 0.015
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.178,
+      0.221
+     ],
+     "hit8": [
+      0.458,
+      0.512
+     ],
+     "mrr": [
+      0.289,
+      0.33
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.174,
+      0.218
+     ],
+     "hit8": [
+      0.444,
+      0.497
+     ],
+     "mrr": [
+      0.283,
+      0.323
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.057,
+      0.084
+     ],
+     "hit8": [
+      0.238,
+      0.285
+     ],
+     "mrr": [
+      0.128,
+      0.156
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.025,
+      0.045
+     ],
+     "mrr": [
+      0.021,
+      0.028
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.108,
+      0.151
+     ],
+     "hit8": [
+      0.198,
+      0.251
+     ],
+     "mrr": [
+      0.148,
+      0.186
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      -0.015,
+      0.025
+     ],
+     "hit8": [
+      -0.006,
+      0.034
+     ],
+     "mrr": [
+      -0.007,
+      0.02
+     ]
+    }
+   }
+  },
+  "changed_club": {
+   "n": 396,
+   "methods": {
+    "learned": {
+     "hit1": 0.121,
+     "hit8": 0.326,
+     "mrr": 0.21
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.101,
+     "hit8": 0.346,
+     "mrr": 0.187
+    },
+    "current": {
+     "hit1": 0.033,
+     "hit8": 0.169,
+     "mrr": 0.087
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.035,
+     "mrr": 0.02
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.018,
+    "mrr": 0.015
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.091,
+      0.154
+     ],
+     "hit8": [
+      0.278,
+      0.374
+     ],
+     "mrr": [
+      0.18,
+      0.243
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.071,
+      0.131
+     ],
+     "hit8": [
+      0.303,
+      0.394
+     ],
+     "mrr": [
+      0.159,
+      0.217
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.015,
+      0.051
+     ],
+     "hit8": [
+      0.134,
+      0.205
+     ],
+     "mrr": [
+      0.067,
+      0.107
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.02,
+      0.053
+     ],
+     "mrr": [
+      0.016,
+      0.025
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.056,
+      0.121
+     ],
+     "hit8": [
+      0.109,
+      0.207
+     ],
+     "mrr": [
+      0.094,
+      0.153
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      -0.005,
+      0.045
+     ],
+     "hit8": [
+      -0.053,
+      0.015
+     ],
+     "mrr": [
+      0.005,
+      0.042
+     ]
+    }
+   }
+  },
+  "changed_league": {
+   "n": 207,
+   "methods": {
+    "learned": {
+     "hit1": 0.043,
+     "hit8": 0.213,
+     "mrr": 0.113
+    },
+    "same_stats_not_learned": {
+     "hit1": 0.024,
+     "hit8": 0.242,
+     "mrr": 0.103
+    },
+    "current": {
+     "hit1": 0.01,
+     "hit8": 0.111,
+     "mrr": 0.054
+    },
+    "naive": {
+     "hit1": 0.0,
+     "hit8": 0.034,
+     "mrr": 0.021
+    }
+   },
+   "random": {
+    "hit1": 0.002,
+    "hit8": 0.018,
+    "mrr": 0.015
+   },
+   "ci95": {
+    "learned": {
+     "hit1": [
+      0.019,
+      0.072
+     ],
+     "hit8": [
+      0.159,
+      0.266
+     ],
+     "mrr": [
+      0.084,
+      0.144
+     ]
+    },
+    "same_stats_not_learned": {
+     "hit1": [
+      0.005,
+      0.048
+     ],
+     "hit8": [
+      0.184,
+      0.3
+     ],
+     "mrr": [
+      0.077,
+      0.13
+     ]
+    },
+    "current": {
+     "hit1": [
+      0.0,
+      0.024
+     ],
+     "hit8": [
+      0.068,
+      0.155
+     ],
+     "mrr": [
+      0.037,
+      0.074
+     ]
+    },
+    "naive": {
+     "hit1": [
+      0.0,
+      0.0
+     ],
+     "hit8": [
+      0.01,
+      0.058
+     ],
+     "mrr": [
+      0.015,
+      0.03
+     ]
+    },
+    "learned_minus_current": {
+     "hit1": [
+      0.005,
+      0.063
+     ],
+     "hit8": [
+      0.043,
+      0.159
+     ],
+     "mrr": [
+      0.032,
+      0.085
+     ]
+    },
+    "learned_minus_same_stats_not_learned": {
+     "hit1": [
+      0.005,
+      0.039
+     ],
+     "hit8": [
+      -0.082,
+      0.019
+     ],
+     "mrr": [
+      -0.008,
+      0.028
+     ]
+    }
+   }
+  },
+  "hit8_by_position": {
+   "GK": {
+    "n": 178,
+    "learned": 0.315,
+    "same_stats_not_learned": 0.315,
+    "current": 0.309,
+    "naive": 0.039
+   },
+   "CB": {
+    "n": 443,
+    "learned": 0.343,
+    "same_stats_not_learned": 0.339,
+    "current": 0.205,
+    "naive": 0.02
+   },
+   "FB": {
+    "n": 318,
+    "learned": 0.45,
+    "same_stats_not_learned": 0.459,
+    "current": 0.23,
+    "naive": 0.028
+   },
+   "DM": {
+    "n": 149,
+    "learned": 0.624,
+    "same_stats_not_learned": 0.57,
+    "current": 0.356,
+    "naive": 0.034
+   },
+   "CM": {
+    "n": 133,
+    "learned": 0.602,
+    "same_stats_not_learned": 0.571,
+    "current": 0.346,
+    "naive": 0.06
+   },
+   "AM": {
+    "n": 80,
+    "learned": 0.613,
+    "same_stats_not_learned": 0.537,
+    "current": 0.25,
+    "naive": 0.05
+   },
+   "W": {
+    "n": 242,
+    "learned": 0.488,
+    "same_stats_not_learned": 0.488,
+    "current": 0.174,
+    "naive": 0.033
+   },
+   "FW": {
+    "n": 194,
+    "learned": 0.459,
+    "same_stats_not_learned": 0.485,
+    "current": 0.191,
+    "naive": 0.057
+   }
+  },
+  "hit8_by_minutes_next_season": {
+   "under 450": {
+    "n": 605,
+    "learned": 0.291,
+    "same_stats_not_learned": 0.34,
+    "current": 0.169,
+    "naive": 0.038
+   },
+   "450-899": {
+    "n": 726,
+    "learned": 0.428,
+    "same_stats_not_learned": 0.412,
+    "current": 0.233,
+    "naive": 0.029
+   },
+   "900-1799": {
+    "n": 257,
+    "learned": 0.685,
+    "same_stats_not_learned": 0.591,
+    "current": 0.315,
+    "naive": 0.054
+   },
+   "1800+": {
+    "n": 149,
+    "learned": 0.785,
+    "same_stats_not_learned": 0.745,
+    "current": 0.436,
+    "naive": 0.02
+   }
+  }
+ },
+ "club_echo": {
+  "season": "2025-26",
+  "top_n": 8,
+  "learned": 0.013,
+  "current": 0.011,
+  "random": 0.003
+ }
+}
