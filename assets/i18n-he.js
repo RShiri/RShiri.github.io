@@ -85,6 +85,12 @@ window.RS_I18N = {
   "Grid, finishing order and laps completed are the official race results. The lines in between are an estimate, not lap-by-lap timing data.": "מקום הזינוק, סדר הסיום ומספר ההקפות הם התוצאות הרשמיות. הקווים שביניהם הם הערכה, לא נתוני תזמון של כל הקפה.",
 
   "How I built it": "איך בניתי את זה",
+  "Football data warehouse": "מחסן נתוני כדורגל",
+  "RSoccer's files turned into tables you can question in SQL: 4,374 matches": "הקבצים של RSoccer כטבלאות שאפשר לשאול ב־SQL: 4,374 משחקים",
+  "A site needs files that load fast; an analyst needs tables that join. Questions that cross seasons and competitions were slow to answer from one file per match.": "אתר צריך קבצים שנטענים מהר, ואנליסט צריך טבלאות שמתחברות. שאלות שחוצות עונות ומפעלים היו איטיות כשיש קובץ לכל משחק.",
+  "The match, shot, pass and line-up files that RSoccer publishes for its competitions.": "קובצי המשחקים, הבעיטות, המסירות וההרכבים ש־RSoccer מפרסם למפעלים שלו.",
+  "Three layers in SQL: the records as they came, cleaned tables with one name per club and player, and tables shaped for the questions. A second run skips what did not change.": "שלוש שכבות ב־SQL: הרשומות כמו שהגיעו, טבלאות נקיות עם שם אחד לכל מועדון ושחקן, וטבלאות שבנויות לשאלות. הרצה שנייה מדלגת על מה שלא השתנה.",
+  "One place to ask football questions in SQL, guarded by 28 data checks. The page shows the tables and the queries.": "מקום אחד לשאול שאלות כדורגל ב־SQL, עם 28 בדיקות נתונים. העמוד מראה את הטבלאות ואת השאילתות.",
   "Problem": "הבעיה",
   "Data": "הנתונים",
   "Method": "השיטה",
@@ -168,8 +174,8 @@ window.RS_I18N = {
 Object.assign(window.RS_I18N, {
   "Live analysis": "ניתוח חי",
   "Online · open to analyst, data ops and data engineering roles": "זמין · פתוח לתפקידי אנליסט, Data Ops והנדסת נתונים",
-  "I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model tested on a season it never saw, and live analytics for four competitions. Data and football is what I build even when nobody asks.":
-    "אני רם שירי, סטודנט שנה שלישית להנדסת נתונים באוניברסיטת בן־גוריון. אני בונה כלים לגיוס שחקנים בכדורגל על דאטה שאני אוסף ומודלים שאני מאמן: מנוע סקאוטינג ב־12 ליגות, מודל xG שנבדק על עונה שלא ראה, ואנליטיקה חיה לארבעה מפעלים. דאטה וכדורגל זה מה שאני בונה גם כשאף אחד לא מבקש.",
+  "I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model checked against the goals of a new season, and live analytics for seven competitions. Data and football are what I build even when nobody asks.":
+    "אני רם שירי, סטודנט שנה שלישית להנדסת נתונים באוניברסיטת בן־גוריון. אני בונה כלים לגיוס שחקנים בכדורגל על דאטה שאני אוסף ומודלים שאני מאמן: מנוע סקאוטינג ב־12 ליגות, מודל xG שנבדק מול השערים של עונה חדשה, ואנליטיקה חיה לשבעה מפעלים. דאטה וכדורגל זה מה שאני בונה גם כשאף אחד לא מבקש.",
   "Players scouted": "שחקנים בסקאוטינג",
   "Matches analysed": "משחקים מנותחים",
   "Recruitment": "גיוס שחקנים",
@@ -189,8 +195,8 @@ Object.assign(window.RS_I18N, {
   "An AI agent that designs LEGO models, checked by my own geometry engine.": "סוכן AI שמתכנן דגמי לגו, ומנוע גאומטריה שכתבתי בודק אותו.",
   "An AI agent that designs LEGO models, checked by my own geometry engine. Live demo with real recorded builds.": "סוכן AI שמתכנן דגמי לגו, ומנוע גאומטריה שכתבתי בודק אותו. דמו חי עם בניות אמיתיות שהוקלטו.",
   "Python · Claude API · NumPy": "Python · Claude API · NumPy",
-  "The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.":
-    "המודל שמאחורי כל מספר xG כאן: 77,627 בעיטות אמיתיות ו־2.4 מיליון מסירות, מוסבר שלב אחר שלב עם מחשבון חי, ונבדק על כמעט 15,000 בעיטות מעונה שלא ראה.",
+  "The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked against real goals on 14,955 shots from the new season.":
+    "המודל שמאחורי כל מספר xG כאן: 77,627 בעיטות אמיתיות ו־2.4 מיליון מסירות, מוסבר שלב אחר שלב עם מחשבון חי, ונבדק מול שערים אמיתיים ב־14,955 בעיטות מהעונה החדשה.",
   "Scikit-learn · LightGBM · Calibration": "Scikit-learn · LightGBM · כיול",
   "Player comparison · Scout Finder · 2025/26": "השוואת שחקנים · Scout Finder · 2025/26",
   "Open in Scout Finder": "לפתוח ב־Scout Finder",
@@ -216,8 +222,8 @@ Object.assign(window.RS_I18N, {
   "Tables, match centres, team pages with playing style, a 36-club comparison, player profiles with percentiles and a Poisson season projection, for all four competitions, updated without me touching it.":
     "טבלאות, מרכזי משחק, עמודי קבוצה עם סגנון משחק, השוואה של 36 מועדונים, פרופילי שחקנים עם אחוזונים ותחזית עונה בשיטת פואסון, לכל ארבעת המפעלים, מתעדכן בלי שאגע בו.",
   "Scikit-learn, LightGBM": "Scikit-learn, LightGBM",
-  "Every xG and xA number on this site and in RSoccer. On 14,955 shots from 2026-27, a season it never saw, it predicted 1,618 goals; 1,590 were scored.":
-    "כל מספר xG ו־xA באתר הזה וב־RSoccer. על 14,955 בעיטות מ־2026-27, עונה שלא ראה, הוא חזה 1,618 שערים; נכבשו 1,590.",
+  "Every xG and xA number on this site and in RSoccer. Checked on 14,955 shots from the 2026-27 season, all but 752 of them new to it: it predicted 1,618 goals and 1,590 were scored.":
+    "כל מספר xG ו־xA באתר הזה וב־RSoccer. הוא נבדק על 14,955 בעיטות מעונת 2026-27, שרק 752 מהן כבר היו באימון: הוא חזה 1,618 שערים ונכבשו 1,590.",
   "AI agent that designs LEGO models": "סוכן AI שמתכנן דגמי לגו",
   "Python, Claude API, NumPy": "Python, Claude API, NumPy",
   "Language models can describe a LEGO model, but they cannot be trusted to design one that actually holds together.":
