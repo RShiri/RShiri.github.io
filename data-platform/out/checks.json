@@ -1,0 +1,787 @@
+[
+ {
+  "check": "both_files_same_shots",
+  "title": "The season file and the match files hold the same shots",
+  "kind": "reconcile",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.03,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "both_sides_shoot",
+  "title": "Both sides have at least one shot",
+  "kind": "business rule",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 1,
+  "known": 1,
+  "finding": "Barcelona 4-0 Real Sociedad, March 2025: 33 shots to 0. The other counts of the match agree (0 shots, 1 touch in the box), so this is a real match and not missing data.",
+  "seconds": 0.004,
+  "columns": [
+   "match_id",
+   "competition",
+   "season",
+   "team",
+   "opponent",
+   "shots",
+   "shots_against"
+  ],
+  "sample": [
+   [
+    "4507005",
+    "laliga",
+    "2024-25",
+    "Real Sociedad",
+    "Barcelona",
+    0,
+    33
+   ]
+  ]
+ },
+ {
+  "check": "club_names_almost_equal",
+  "title": "No two clubs have nearly the same name",
+  "kind": "entity",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.007,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "eleven_starters",
+  "title": "Eleven players start for each side",
+  "kind": "business rule",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.004,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "events_find_their_player",
+  "title": "Every shot, goal and pass finds its player in the line-up",
+  "kind": "foreign key",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.001,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "goals_are_shots_or_own_goals",
+  "title": "The goal list equals goals among the shots plus own goals",
+  "kind": "reconcile",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.006,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "match_file_date",
+  "title": "A match file has the date of its kick-off",
+  "kind": "reconcile",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 65,
+  "known": 65,
+  "finding": "Premier League 2025-26, matchdays 25 to 37: all ten files of a matchday carry the same date, the one planned for the round. Moved matches are up to 53 days off. The warehouse takes the date from the kick-off time instead.",
+  "seconds": 0.002,
+  "columns": [
+   "match_id",
+   "competition",
+   "season",
+   "matchday",
+   "file_date",
+   "match_date",
+   "days_off"
+  ],
+  "sample": [
+   [
+    "4813681",
+    "epl",
+    "2025-26",
+    31,
+    "2026-03-21",
+    "2026-05-13",
+    53
+   ],
+   [
+    "4813684",
+    "epl",
+    "2025-26",
+    31,
+    "2026-03-21",
+    "2026-02-18",
+    -31
+   ],
+   [
+    "4813707",
+    "epl",
+    "2025-26",
+    34,
+    "2026-04-25",
+    "2026-04-21",
+    -4
+   ],
+   [
+    "4813705",
+    "epl",
+    "2025-26",
+    34,
+    "2026-04-25",
+    "2026-04-22",
+    -3
+   ],
+   [
+    "4813708",
+    "epl",
+    "2025-26",
+    34,
+    "2026-04-25",
+    "2026-04-22",
+    -3
+   ]
+  ]
+ },
+ {
+  "check": "match_teams_exist",
+  "title": "Both clubs of a match are in the club table",
+  "kind": "foreign key",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.003,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "minutes_make_sense",
+  "title": "Minutes, ratings and pressing are in range",
+  "kind": "range",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.004,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "on_the_pitch",
+  "title": "Shots and passes are inside the pitch",
+  "kind": "range",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.001,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "photo_is_one_player",
+  "title": "A photo id belongs to one player",
+  "kind": "entity",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 3,
+  "known": 3,
+  "finding": "Three pairs share a photo, such as Andrey Santos and Danilo Santos, because photos were matched by name. That is why a photo id is the last step when a line-up name is matched to a player.",
+  "seconds": 0.006,
+  "columns": [
+   "photo_id",
+   "players"
+  ],
+  "sample": [
+   [
+    "477615",
+    [
+     "Benito Ramirez",
+     "Sandro Ramirez"
+    ]
+   ],
+   [
+    "160844",
+    [
+     "Samu Costa",
+     "Jaume Costa"
+    ]
+   ],
+   [
+    "1372921",
+    [
+     "Danilo Santos",
+     "Andrey Santos"
+    ]
+   ]
+  ]
+ },
+ {
+  "check": "played_matches_have_events",
+  "title": "Every played match has its events",
+  "kind": "completeness",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 251,
+  "known": 251,
+  "finding": "The Champions League seasons 2022-23 and 2023-24 were collected as results only (250 matches). The other one is the awarded match. They count for tables and are left out of everything built on shots.",
+  "seconds": 0.001,
+  "columns": [
+   "competition",
+   "season",
+   "match_id",
+   "score"
+  ],
+  "sample": [
+   [
+    "ucl",
+    "2022-23",
+    "of-2022-23-050",
+    "1-1"
+   ],
+   [
+    "ucl",
+    "2022-23",
+    "of-2022-23-062",
+    "1-4"
+   ],
+   [
+    "ucl",
+    "2023-24",
+    "of-2023-24-008",
+    "1-3"
+   ],
+   [
+    "ucl",
+    "2023-24",
+    "of-2023-24-050",
+    "1-0"
+   ],
+   [
+    "ucl",
+    "2023-24",
+    "of-2023-24-025",
+    "3-2"
+   ]
+  ]
+ },
+ {
+  "check": "players_resolved",
+  "title": "Every line-up name finds a player id",
+  "kind": "entity",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 4,
+  "known": 4,
+  "finding": "Four players in 14 line-ups of 134,979 have no match in the season totals. They keep an id made from their name.",
+  "seconds": 0.002,
+  "columns": [
+   "player_id",
+   "source_name",
+   "competition",
+   "season",
+   "line_ups"
+  ],
+  "sample": [
+   [
+    "ws:name:javi morcillo",
+    "Javi Morcillo",
+    "laliga",
+    "2026-27",
+    1
+   ],
+   [
+    "ws:name:kaiki bruno",
+    "Kaiki Bruno",
+    "ucl",
+    "2026-27",
+    1
+   ],
+   [
+    "ws:name:adria altimira",
+    "Adria Altimira",
+    "laliga",
+    "2026-27",
+    2
+   ],
+   [
+    "ws:name:abdul fatawu issahaku",
+    "Abdul Fatawu Issahaku",
+    "epl",
+    "2026-27",
+    10
+   ]
+  ]
+ },
+ {
+  "check": "required_fields",
+  "title": "Matches and shots have every field they need",
+  "kind": "not null",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.001,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "results_are_in",
+  "title": "No match is more than three days late for a result",
+  "kind": "freshness",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.002,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "score_equals_goals",
+  "title": "The score equals the goals counted",
+  "kind": "reconcile",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 5,
+  "known": 5,
+  "finding": "Four Champions League ties that went to extra time keep the score after 90 minutes: Inter 4-3 Barcelona is stored as 3-3. The fifth, Hapoel Petah Tikva 0-3 Maccabi Netanya, has a result and no events at all, so it is flagged as awarded.",
+  "seconds": 0.011,
+  "columns": [
+   "match_id",
+   "competition",
+   "season",
+   "home",
+   "away",
+   "stored",
+   "counted",
+   "extra_time"
+  ],
+  "sample": [
+   [
+    "4723905",
+    "ucl",
+    "2024-25",
+    "PSV Eindhoven",
+    "Juventus",
+    "2-1",
+    "3-1",
+    true
+   ],
+   [
+    "5205736",
+    "ucl",
+    "2025-26",
+    "Sporting CP",
+    "Bodø/Glimt",
+    "3-0",
+    "5-0",
+    true
+   ],
+   [
+    "1000015285",
+    "ligat",
+    "2026-27",
+    "Hapoel Petah Tikva",
+    "Maccabi Netanya",
+    "0-3",
+    "0-0",
+    false
+   ],
+   [
+    "5161868",
+    "ucl",
+    "2025-26",
+    "Juventus",
+    "Galatasaray",
+    "3-0",
+    "3-2",
+    true
+   ],
+   [
+    "4737578",
+    "ucl",
+    "2024-25",
+    "Inter",
+    "Barcelona",
+    "3-3",
+    "4-3",
+    true
+   ]
+  ]
+ },
+ {
+  "check": "season_totals_at_right_club",
+  "title": "A season total sits at the club the player played for most",
+  "kind": "reconcile",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 74,
+  "known": 74,
+  "finding": "Past seasons keep one row for a player who moved, sometimes under the old club: Cole Palmer's 22 goals for Chelsea in 2023-24 are listed under Manchester City, where he played 19 minutes. gold.player_seasons counts from the line-ups and splits the season by club.",
+  "seconds": 0.002,
+  "columns": [
+   "competition",
+   "season",
+   "player_name",
+   "listed_club",
+   "minutes_there",
+   "main_club",
+   "minutes_at_main",
+   "published_goals"
+  ],
+  "sample": [
+   [
+    "epl",
+    "2023-24",
+    "Cole Palmer",
+    "Manchester City",
+    19,
+    "Chelsea",
+    2775,
+    22
+   ],
+   [
+    "laliga",
+    "2023-24",
+    "Samu Aghehowa",
+    "Granada",
+    80,
+    "Deportivo Alavés",
+    2020,
+    9
+   ],
+   [
+    "epl",
+    "2025-26",
+    "Eberechi Eze",
+    "Crystal Palace",
+    83,
+    "Arsenal",
+    1917,
+    7
+   ],
+   [
+    "laliga",
+    "2025-26",
+    "Karl Etta Eyong",
+    "Villarreal",
+    265,
+    "Levante",
+    1547,
+    7
+   ],
+   [
+    "laliga",
+    "2023-24",
+    "Portu",
+    "Getafe",
+    129,
+    "Girona",
+    1320,
+    7
+   ]
+  ]
+ },
+ {
+  "check": "shootout_winner_known",
+  "title": "A tie decided on penalties says so in the fixture list",
+  "kind": "completeness",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 3,
+  "known": 3,
+  "finding": "Three ties, the 2026 final among them. The fixture list has no penalty score for them, the match files do, so the warehouse reads it from there.",
+  "seconds": 0.028,
+  "columns": [
+   "match_id",
+   "season",
+   "home",
+   "away",
+   "penalties"
+  ],
+  "sample": [
+   [
+    "4737558",
+    "2024-25",
+    "Atlético Madrid",
+    "Real Madrid",
+    "2-4"
+   ],
+   [
+    "4737562",
+    "2024-25",
+    "Liverpool",
+    "Paris Saint-Germain",
+    "1-4"
+   ],
+   [
+    "5205834",
+    "2025-26",
+    "Paris Saint-Germain",
+    "Arsenal",
+    "4-3"
+   ]
+  ]
+ },
+ {
+  "check": "shot_counts_match",
+  "title": "The published shot count equals the shots listed",
+  "kind": "reconcile",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 1,
+  "known": 1,
+  "finding": "Real Sociedad v Espanyol, August 2026: the summary says 18 home shots, the list has 17. One shot is missing from the list and the reason is not known yet.",
+  "seconds": 0.018,
+  "columns": [
+   "match_id",
+   "competition",
+   "season",
+   "published_home_shots",
+   "published_away_shots",
+   "home_listed",
+   "away_listed"
+  ],
+  "sample": [
+   [
+    "5868039",
+    "laliga",
+    "2026-27",
+    18,
+    11,
+    17,
+    11
+   ]
+  ]
+ },
+ {
+  "check": "stage_label",
+  "title": "League matches are not called a group stage",
+  "kind": "business rule",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 1552,
+  "known": 1552,
+  "finding": "1,552 La Liga files say \"Group Stage\", a default left by the program that wrote them. The stage is read from the fixture list instead.",
+  "seconds": 0.002,
+  "columns": [
+   "match_id",
+   "competition",
+   "season",
+   "file_stage"
+  ],
+  "sample": [
+   [
+    "5868088",
+    "laliga",
+    "2026-27",
+    "Group Stage"
+   ],
+   [
+    "5868165",
+    "laliga",
+    "2026-27",
+    "Group Stage"
+   ],
+   [
+    "5868166",
+    "laliga",
+    "2026-27",
+    "Group Stage"
+   ],
+   [
+    "5868174",
+    "laliga",
+    "2026-27",
+    "Group Stage"
+   ],
+   [
+    "3917942",
+    "laliga",
+    "2022-23",
+    "Group Stage"
+   ]
+  ]
+ },
+ {
+  "check": "table_equals_results",
+  "title": "The published table equals the results",
+  "kind": "reconcile",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 2,
+  "known": 2,
+  "finding": "440 of 442 rows are equal. The other two are the Premier League of 2023-24, where the published table leaves out the points taken from Everton (8) and Nottingham Forest (4). The warehouse takes them off.",
+  "seconds": 0.002,
+  "columns": [
+   "competition",
+   "season",
+   "team_name",
+   "points",
+   "published",
+   "goals_for",
+   "published_gf"
+  ],
+  "sample": [
+   [
+    "epl",
+    "2023-24",
+    "Everton",
+    40,
+    48,
+    40,
+    40
+   ],
+   [
+    "epl",
+    "2023-24",
+    "Nottingham Forest",
+    32,
+    36,
+    49,
+    49
+   ]
+  ]
+ },
+ {
+  "check": "unique_appearances",
+  "title": "A player is in a line-up once",
+  "kind": "unique",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.023,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "unique_matches",
+  "title": "Every match appears once",
+  "kind": "unique",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.002,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "unique_shots",
+  "title": "Every shot appears once",
+  "kind": "unique",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.016,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "unique_team_season",
+  "title": "A club has one row per season",
+  "kind": "unique",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.001,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "xg_adds_up",
+  "title": "A match's published xG equals the sum of its shots",
+  "kind": "reconcile",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.005,
+  "columns": [],
+  "sample": []
+ },
+ {
+  "check": "xg_calibrated",
+  "title": "Goals are within 2.5 standard deviations of xG",
+  "kind": "model",
+  "severity": "warn",
+  "status": "known finding",
+  "rows": 2,
+  "known": 2,
+  "finding": "Two of 17 competition seasons fall outside. Ligat HaAl 2026-27 scored 279 from 335 xG: its events come from another source and the model never saw it. The Premier League 2026-27 scored 435 from 485.",
+  "seconds": 0.006,
+  "columns": [
+   "competition",
+   "season",
+   "shots",
+   "goals",
+   "xg",
+   "z"
+  ],
+  "sample": [
+   [
+    "ligat",
+    "2026-27",
+    2975,
+    279,
+    335.1,
+    -3.73
+   ],
+   [
+    "epl",
+    "2026-27",
+    4446,
+    435,
+    485.0,
+    -2.74
+   ]
+  ]
+ },
+ {
+  "check": "xg_is_a_probability",
+  "title": "xG is above 0 and below 1",
+  "kind": "range",
+  "severity": "error",
+  "status": "pass",
+  "rows": 0,
+  "known": 0,
+  "finding": "",
+  "seconds": 0.001,
+  "columns": [],
+  "sample": []
+ }
+]
