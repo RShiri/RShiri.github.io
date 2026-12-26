@@ -451,6 +451,15 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Result</dt><dd>One place to ask football questions in SQL, guarded by 28 data checks. The page shows the tables and the queries.</dd></div>
       </dl></details>
     </li>
+    <li>
+      <a href="what-travels/" target="_blank" rel="noopener"><span class="bimg bimg--text" aria-hidden="true">A→B</span><span class="n">10</span><span class="bt">What travels with a player?</span><span class="bd">Which of a player's numbers survive a transfer, checked on 267 real moves</span><span class="bw">Python, SQL, DuckDB</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>A club buys a player for his numbers. Some of those numbers belong to his old team.</dd></div>
+        <div><dt>Data</dt><dd>20,075 player seasons from 12 leagues to learn from and forecast, and later matches from a second source to check against. Both are first compared, player by player.</dd></div>
+        <div><dt>Method</dt><dd>One ridge regression per number, in multiples of the league average. The gap between leagues is learned from players who crossed them. Every forecast has a range and is written to a file before it is scored.</dd></div>
+        <div><dt>Result</dt><dd>11% less error than repeating last season, over 267 moves of summer 2026. Against a simple rule the only clear gain is on passing, 17%.</dd></div>
+      </dl></details>
+    </li>
   </ol>
 </section>
 
