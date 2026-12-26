@@ -25,9 +25,11 @@ def utc_now():
 
 
 def source_version(root):
-    """The commit of the source, when it is a git clone. Which data was this? is the first question of any bug."""
+    """The last commit that changed the data, when the source is a git clone. Which data was this? is the first
+    question of any bug, and commits to the site's code do not answer it."""
     try:
-        out = subprocess.run(["git", "-C", root, "log", "-1", "--format=%h %cs", "--", "."], capture_output=True, text=True)
+        out = subprocess.run(["git", "-C", root, "log", "-1", "--format=%h %cs", "--",
+                              "leagues", ":(glob)*/data/*", ":(glob)*/matches_detail/*"], capture_output=True, text=True)
         return out.stdout.strip() or None
     except OSError:
         return None

@@ -8,7 +8,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.042,
+  "seconds": 0.029,
   "columns": [],
   "sample": []
  },
@@ -21,7 +21,7 @@
   "rows": 1,
   "known": 1,
   "finding": "Barcelona 4-0 Real Sociedad, March 2025: 33 shots to 0. The other counts of the match agree (0 shots, 1 touch in the box), so this is a real match and not missing data.",
-  "seconds": 0.005,
+  "seconds": 0.003,
   "columns": [
    "match_id",
    "competition",
@@ -52,7 +52,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.011,
+  "seconds": 0.006,
   "columns": [],
   "sample": []
  },
@@ -65,7 +65,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.006,
+  "seconds": 0.004,
   "columns": [],
   "sample": []
  },
@@ -78,7 +78,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.002,
+  "seconds": 0.001,
   "columns": [],
   "sample": []
  },
@@ -91,7 +91,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.007,
+  "seconds": 0.006,
   "columns": [],
   "sample": []
  },
@@ -104,7 +104,7 @@
   "rows": 65,
   "known": 65,
   "finding": "Premier League 2025-26, matchdays 25 to 37: all ten files of a matchday carry the same date, the one planned for the round. Moved matches are up to 53 days off. The warehouse takes the date from the kick-off time instead.",
-  "seconds": 0.003,
+  "seconds": 0.002,
   "columns": [
    "match_id",
    "competition",
@@ -143,7 +143,7 @@
     -4
    ],
    [
-    "4813708",
+    "4813705",
     "epl",
     "2025-26",
     34,
@@ -152,7 +152,7 @@
     -3
    ],
    [
-    "4813705",
+    "4813708",
     "epl",
     "2025-26",
     34,
@@ -171,7 +171,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.003,
+  "seconds": 0.002,
   "columns": [],
   "sample": []
  },
@@ -184,7 +184,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.003,
+  "seconds": 0.004,
   "columns": [],
   "sample": []
  },
@@ -210,7 +210,7 @@
   "rows": 3,
   "known": 3,
   "finding": "Three pairs share a photo, such as Andrey Santos and Danilo Santos, because photos were matched by name. That is why a photo id is the last step when a line-up name is matched to a player.",
-  "seconds": 0.01,
+  "seconds": 0.011,
   "columns": [
    "photo_id",
    "players"
@@ -345,7 +345,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.002,
+  "seconds": 0.001,
   "columns": [],
   "sample": []
  },
@@ -358,7 +358,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.003,
+  "seconds": 0.002,
   "columns": [],
   "sample": []
  },
@@ -371,7 +371,7 @@
   "rows": 5,
   "known": 5,
   "finding": "Four Champions League ties that went to extra time keep the score after 90 minutes: Inter 4-3 Barcelona is stored as 3-3. The fifth, Hapoel Petah Tikva 0-3 Maccabi Netanya, has a result but no line-up and no events. It looks like an awarded win, so it is flagged as one.",
-  "seconds": 0.014,
+  "seconds": 0.013,
   "columns": [
    "match_id",
    "competition",
@@ -517,7 +517,7 @@
   "rows": 3,
   "known": 3,
   "finding": "Three ties, the 2026 final among them. The fixture list has no penalty score for them, the match files do, so the warehouse reads it from there.",
-  "seconds": 0.026,
+  "seconds": 0.031,
   "columns": [
    "match_id",
    "season",
@@ -558,7 +558,7 @@
   "rows": 1,
   "known": 1,
   "finding": "Real Sociedad v Espanyol, August 2026: the summary says 18 home shots, the list has 17. One shot is missing from the list and the reason is not known yet.",
-  "seconds": 0.017,
+  "seconds": 0.015,
   "columns": [
    "match_id",
    "competition",
@@ -638,7 +638,7 @@
   "rows": 2,
   "known": 2,
   "finding": "440 of 442 rows are equal. The other two are the Premier League of 2023-24, where the published table leaves out the points taken from Everton (8) and Nottingham Forest (4). The warehouse takes them off.",
-  "seconds": 0.004,
+  "seconds": 0.003,
   "columns": [
    "competition",
    "season",
@@ -678,7 +678,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.027,
+  "seconds": 0.021,
   "columns": [],
   "sample": []
  },
@@ -691,7 +691,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.003,
+  "seconds": 0.002,
   "columns": [],
   "sample": []
  },
@@ -730,7 +730,7 @@
   "rows": 0,
   "known": 0,
   "finding": "",
-  "seconds": 0.004,
+  "seconds": 0.006,
   "columns": [],
   "sample": []
  },
@@ -743,7 +743,7 @@
   "rows": 2,
   "known": 2,
   "finding": "Two of 17 competition seasons fall outside. Ligat HaAl 2026-27 scored 279 from 335 xG: its events come from another source, and the xG model was trained on La Liga, the Premier League and the World Cup. The Premier League 2026-27 scored 435 from 485.",
-  "seconds": 0.004,
+  "seconds": 0.005,
   "columns": [
    "competition",
    "season",

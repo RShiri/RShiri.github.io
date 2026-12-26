@@ -1,7 +1,7 @@
 {
- "run_id": "20261226T021258Z",
- "started_utc": "2026-12-26T02:12:58",
- "source": "20b8b7d8 2026-12-26",
+ "run_id": "20261226T021429Z",
+ "started_utc": "2026-12-26T02:14:29",
+ "source": "7f31ff56 2026-12-25",
  "files": {
   "files": 4401,
   "new": 0,
@@ -10,18 +10,18 @@
   "removed": 0,
   "bytes": 348216884
  },
- "models_built": 14,
- "models_unchanged": 7,
+ "models_built": 0,
+ "models_unchanged": 21,
  "checks": {
   "pass": 16,
   "known finding": 12,
   "fail": 0
  },
  "seconds": {
-  "load": 1.2,
-  "models": 3.8,
+  "load": 0.4,
+  "models": 0.0,
   "checks": 0.2,
-  "total": 5.2
+  "total": 0.6
  },
  "duckdb": "2.0.1",
  "python": "3.13.18",
@@ -72,7 +72,7 @@
    "model": "silver.competitions",
    "status": "unchanged",
    "rows": 7,
-   "seconds": 0.004,
+   "seconds": 0.006,
    "description": "One row per competition, with where its match events come from.",
    "grain": "competition",
    "inputs": [
@@ -92,7 +92,7 @@
    "model": "silver.team_names",
    "status": "unchanged",
    "rows": 166,
-   "seconds": 0.034,
+   "seconds": 0.045,
    "description": "Every spelling of a club found in the files, mapped to one team_id.",
    "grain": "source spelling",
    "inputs": [
@@ -102,9 +102,9 @@
   },
   {
    "model": "silver.matches",
-   "status": "built",
+   "status": "unchanged",
    "rows": 5746,
-   "seconds": 0.208,
+   "seconds": 0.164,
    "description": "One row per fixture: who, when, the score, and whether its events were collected.",
    "grain": "match_id",
    "inputs": [
@@ -118,7 +118,7 @@
    "model": "silver.player_seasons_published",
    "status": "unchanged",
    "rows": 9869,
-   "seconds": 0.152,
+   "seconds": 0.164,
    "description": "The season totals RSoccer publishes per player, typed. Used for player ids and to check our own totals.",
    "grain": "competition, season, club, player_id",
    "inputs": [
@@ -131,7 +131,7 @@
    "model": "silver.points_deductions",
    "status": "unchanged",
    "rows": 3,
-   "seconds": 0.006,
+   "seconds": 0.007,
    "description": "Points taken off a club by its league.",
    "grain": "competition, season, team_id",
    "inputs": [
@@ -143,7 +143,7 @@
    "model": "silver.standings_published",
    "status": "unchanged",
    "rows": 442,
-   "seconds": 0.006,
+   "seconds": 0.005,
    "description": "The league table as RSoccer publishes it, to check the one we compute.",
    "grain": "competition, season, club",
    "inputs": [
@@ -155,7 +155,7 @@
    "model": "silver.teams",
    "status": "unchanged",
    "rows": 161,
-   "seconds": 0.005,
+   "seconds": 0.004,
    "description": "One row per club, whatever the files call it.",
    "grain": "team_id",
    "inputs": [
@@ -164,9 +164,9 @@
   },
   {
    "model": "silver.appearances",
-   "status": "built",
+   "status": "unchanged",
    "rows": 134979,
-   "seconds": 0.91,
+   "seconds": 0.969,
    "description": "One row per player per match, with the player resolved to one id.",
    "grain": "match_id, side, source_name",
    "inputs": [
@@ -178,9 +178,9 @@
   },
   {
    "model": "silver.goals",
-   "status": "built",
+   "status": "unchanged",
    "rows": 12711,
-   "seconds": 0.058,
+   "seconds": 0.048,
    "description": "One row per goal, own goals included. The team is the one that gains from it.",
    "grain": "goal_id",
    "inputs": [
@@ -191,9 +191,9 @@
   },
   {
    "model": "silver.passes",
-   "status": "built",
+   "status": "unchanged",
    "rows": 4286808,
-   "seconds": 0.781,
+   "seconds": 1.05,
    "description": "One row per pass, with the passer resolved to an id.",
    "grain": "match_id, pass_no",
    "inputs": [
@@ -203,9 +203,9 @@
   },
   {
    "model": "silver.players",
-   "status": "built",
+   "status": "unchanged",
    "rows": 4750,
-   "seconds": 0.039,
+   "seconds": 0.038,
    "description": "One row per player, with the latest spelling of the name.",
    "grain": "player_id",
    "inputs": [
@@ -215,9 +215,9 @@
   },
   {
    "model": "silver.shots",
-   "status": "built",
+   "status": "unchanged",
    "rows": 114104,
-   "seconds": 1.075,
+   "seconds": 0.843,
    "description": "One row per shot: who, where, when, the chance (xG) and what came of it.",
    "grain": "shot_id",
    "inputs": [
@@ -228,9 +228,9 @@
   },
   {
    "model": "gold.collection_summary",
-   "status": "built",
+   "status": "unchanged",
    "rows": 7,
-   "seconds": 0.035,
+   "seconds": 0.024,
    "description": "What the warehouse holds, per competition: the counts used on the site.",
    "grain": "competition",
    "inputs": [
@@ -243,9 +243,9 @@
   },
   {
    "model": "gold.game_states",
-   "status": "built",
+   "status": "unchanged",
    "rows": 18396,
-   "seconds": 0.084,
+   "seconds": 0.059,
    "description": "Time and shots of every side while ahead, level and behind.",
    "grain": "match_id, team_id, state",
    "inputs": [
@@ -256,9 +256,9 @@
   },
   {
    "model": "gold.player_finishing",
-   "status": "built",
+   "status": "unchanged",
    "rows": 3828,
-   "seconds": 0.025,
+   "seconds": 0.019,
    "description": "Goals against expected goals per player over every season, without penalties.",
    "grain": "player_id",
    "inputs": [
@@ -269,9 +269,9 @@
   },
   {
    "model": "gold.player_seasons",
-   "status": "built",
+   "status": "unchanged",
    "rows": 9984,
-   "seconds": 0.104,
+   "seconds": 0.077,
    "description": "A player's season at one club, counted from the matches (a mid-season move gives two rows).",
    "grain": "competition, season, team_id, player_id",
    "inputs": [
@@ -285,9 +285,9 @@
   },
   {
    "model": "gold.team_matches",
-   "status": "built",
+   "status": "unchanged",
    "rows": 9250,
-   "seconds": 0.02,
+   "seconds": 0.021,
    "description": "Two rows per played match, one from each side: result, xG, shots, pressing.",
    "grain": "match_id, team_id",
    "inputs": [
@@ -297,7 +297,7 @@
   },
   {
    "model": "gold.xg_calibration",
-   "status": "built",
+   "status": "unchanged",
    "rows": 6,
    "seconds": 0.008,
    "description": "Chances grouped by their xG: how often they should go in, and how often they did.",
@@ -308,9 +308,9 @@
   },
   {
    "model": "gold.season_totals_at_wrong_club",
-   "status": "built",
+   "status": "unchanged",
    "rows": 74,
-   "seconds": 0.021,
+   "seconds": 0.015,
    "description": "Published season totals that credit a mid-season mover's whole year to the club with fewer of the minutes.",
    "grain": "competition, season, player_id",
    "inputs": [
@@ -320,7 +320,7 @@
   },
   {
    "model": "gold.team_seasons",
-   "status": "built",
+   "status": "unchanged",
    "rows": 442,
    "seconds": 0.013,
    "description": "The table rebuilt from results, next to what each side created and allowed.",
