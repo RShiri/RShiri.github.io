@@ -70,7 +70,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
   <div class="hero-copy">
     <p class="sys"><span class="blink" aria-hidden="true"></span>Online · open to football data, recruitment and data engineering roles</p>
     <h1 data-he-html="ניתוח גיוס שחקנים,<br /><span class=&quot;hl&quot;>על הדאטה</span><br />והמודלים שלי.">Football recruitment,<br /><span class="hl">on my own</span><br />data and models.</h1>
-    <p class="lead">I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model tested on a season it never saw, and live analytics for seven competitions. Data and football are what I build even when nobody asks.</p>
+    <p class="lead">I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model checked against the goals of a new season, and live analytics for seven competitions. Data and football are what I build even when nobody asks.</p>
     <div class="readouts">
       <div><b>3,880</b><span>Players scouted</span></div>
       <div><b>4,000+</b><span>Matches analysed</span></div>
@@ -188,7 +188,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
     </a>
     <a class="proj proj--wide" href="xg-model/" target="_blank" rel="noopener">
       <img src="assets/img/xg-model.png?v=2" alt="" loading="lazy" />
-      <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked on almost 15,000 shots from a season it never saw.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
+      <span class="meta"><span class="tag">Machine learning</span><span class="pt">xG model<svg class="ic"><use href="#i-arrow"/></svg></span><span class="pd">The model behind every xG number here: 77,627 real shots and 2.4M passes, explained step by step with a live calculator, and checked against real goals on 14,955 shots from the new season.</span><span class="stack">Scikit-learn · LightGBM · Calibration</span></span>
     </a>
   </div>
 </section>
@@ -403,7 +403,7 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Problem</dt><dd>Public xG numbers are black boxes. I wanted a model I built myself and can explain line by line.</dd></div>
         <div><dt>Data</dt><dd>77,627 real shots with 23 features each, and 2.4 million passes with 19 features for xA.</dd></div>
         <div><dt>Method</dt><dd>Three blended models: a transparent logistic score, a gradient-boosted model forced to respect distance and angle, and a light nudge toward public xG shapes. Then calibration against real goals and a small per-competition adjustment. xA is two stages: will a shot follow this pass, and how good would it be.</dd></div>
-        <div><dt>Result</dt><dd>Every xG and xA number on this site and in RSoccer. On 14,955 shots from 2026-27, a season it never saw, it predicted 1,618 goals; 1,590 were scored.</dd></div>
+        <div><dt>Result</dt><dd>Every xG and xA number on this site and in RSoccer. Checked on 14,955 shots from the 2026-27 season, all but 752 of them new to it: it predicted 1,618 goals and 1,590 were scored.</dd></div>
       </dl></details>
     </li>
     <li>
@@ -440,6 +440,15 @@ document.documentElement.setAttribute("data-style",v);})();</script>
         <div><dt>Data</dt><dd>The official NBA stats API (via nba_api): game logs, career and advanced stats, every shot location, refreshed daily by a GitHub Action.</dd></div>
         <div><dt>Method</dt><dd>Python builds the data into JSON; a static JavaScript front end draws season cards with deltas, career per-36 trends and 14-zone shot maps.</dd></div>
         <div><dt>Result</dt><dd>A live dashboard on GitHub Pages, in English or Hebrew, that stays current without a server.</dd></div>
+      </dl></details>
+    </li>
+    <li>
+      <a href="data-platform/" target="_blank" rel="noopener"><span class="bimg bimg--text" aria-hidden="true">SQL</span><span class="n">09</span><span class="bt">Football data warehouse</span><span class="bd">RSoccer's files turned into tables you can question in SQL: 4,374 matches</span><span class="bw">SQL, DuckDB, Python</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <details class="notes"><summary>How I built it</summary><dl>
+        <div><dt>Problem</dt><dd>A site needs files that load fast; an analyst needs tables that join. Questions that cross seasons and competitions were slow to answer from one file per match.</dd></div>
+        <div><dt>Data</dt><dd>The match, shot, pass and line-up files that RSoccer publishes for its competitions.</dd></div>
+        <div><dt>Method</dt><dd>Three layers in SQL: the records as they came, cleaned tables with one name per club and player, and tables shaped for the questions. A second run skips what did not change.</dd></div>
+        <div><dt>Result</dt><dd>One place to ask football questions in SQL, guarded by 28 data checks. The page shows the tables and the queries.</dd></div>
       </dl></details>
     </li>
   </ol>
