@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://rshiri.github.io/" />
 <meta property="og:image" content="https://rshiri.github.io/assets/img/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#050b14" />
+<meta name="theme-color" content="#11140f" />
 <link rel="stylesheet" href="assets/brand/brand.css" />
 <script src="assets/i18n-he.js"></script>
 <script src="assets/brand/brand.js"></script>
@@ -22,13 +22,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet" />
 <script>document.documentElement.setAttribute("data-theme","dark");</script>
-<link rel="stylesheet" id="styleC" href="styles.css?v=27" />
-<link rel="stylesheet" id="styleA" href="style-a.css?v=6" />
+<link rel="stylesheet" id="styleC" href="styles.css?v=28" />
+<link rel="stylesheet" id="styleA" href="style-a.css?v=7" />
 <link rel="stylesheet" href="sampler.css?v=2" />
-<link rel="stylesheet" id="styleD" href="style-d.css?v=2" />
-<script>/* three looks: C (HUD, default), A (Matchday), D (Daylight: A's layout + style-d.css); the switch in the nav turns them */
-(function(){var q=/[?&]style=([acd])\b/.exec(location.search),v=q?q[1]:"c";try{if(q)localStorage.setItem("site-style",v);else v=localStorage.getItem("site-style")||"c"}catch(e){}
-if(!/^[acd]$/.test(v))v="c";
+<link rel="stylesheet" id="styleD" href="style-d.css?v=3" />
+<script>/* three looks: D (Daylight, default: A's layout + style-d.css), C (HUD), A (Matchday); the switch in the nav turns them */
+(function(){var q=/[?&]style=([acd])\b/.exec(location.search),v=q?q[1]:"d";try{if(q)localStorage.setItem("site-style",v);else v=localStorage.getItem("site-style")||"d"}catch(e){}
+if(!/^[acd]$/.test(v))v="d";
 document.getElementById("styleA").disabled=v==="c";document.getElementById("styleC").disabled=v!=="c";document.getElementById("styleD").disabled=v!=="d";
 document.documentElement.setAttribute("data-style",v);})();</script>
 </head>
@@ -68,7 +68,13 @@ document.documentElement.setAttribute("data-style",v);})();</script>
 <span id="top"></span>
 <section class="hero wrap">
   <div class="hero-copy">
-    <p class="sys"><span class="blink" aria-hidden="true"></span>Online · open to football data, recruitment and data engineering roles</p>
+    <div class="hero-id">
+      <img src="assets/img/ram.webp" alt="Drawn portrait of Ram Shiri" width="480" height="480" fetchpriority="high" />
+      <div>
+        <b>Ram Shiri</b>
+        <p class="sys"><span class="blink" aria-hidden="true"></span><span>Online · open to football data, recruitment and data engineering roles</span></p>
+      </div>
+    </div>
     <h1 data-he-html="ניתוח גיוס שחקנים,<br /><span class=&quot;hl&quot;>על הדאטה</span><br />והמודלים שלי.">Football recruitment,<br /><span class="hl">on my own</span><br />data and models.</h1>
     <p class="lead">I'm Ram Shiri, a third-year Data Engineering student at Ben-Gurion University. I build football recruitment tools on data I collect and models I train: a player-scouting engine across 12 leagues, an xG model checked against the goals of a new season, and live analytics for seven competitions. Data and football are what I build even when nobody asks.</p>
     <div class="readouts">
@@ -502,6 +508,6 @@ document.documentElement.setAttribute("data-style",v);})();</script>
 </footer>
 
 <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
-<script src="main.js?v=26" defer></script>
+<script src="main.js?v=27" defer></script>
 </body>
 </html>

@@ -33,14 +33,16 @@ body { background-image: none; overflow-x: clip; }
 .nav { --ink: #f7f9f3; --body: #d3d8cc; --muted: #a9b0a1; --line: #343a30; --line-strong: #4b5346; --bg: #11140f; --bg-soft: #1a1e17; --plate: #1a1e17;
   --c: #d5e3a1; --accent: #d5e3a1; --accent-ink: #11140f; color-scheme: dark; background: #11140f; color: var(--body); }
 .nav :focus-visible { outline-color: #d5e3a1; }
-.nav .btn--solid:hover { background: #e6ff7a; }
+.nav .btn--solid:hover { background: #e6efc3; }
 
 /* hero: one flat field of lime, edge to edge */
 .hero { position: relative; isolation: isolate; padding-bottom: clamp(40px, 6vh, 72px); }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #d5e3a1; }
 .hero-copy { --c: #11140f; --accent-ink: #d5e3a1; --line: rgba(17, 20, 15, .28); --line-strong: #11140f; --muted: #2c3127; --body: #11140f; }
 .hero-copy .btn--solid:hover { background: #2c3127; }
-.hero-copy .hl { color: #11140f; box-shadow: inset 0 -.12em #11140f; }
+/* the underline sits right under its own words: lower, it ran into the line below */
+.hero h1 { line-height: .95; }
+.hero-copy .hl { color: #11140f; text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .045em; text-decoration-skip-ink: none; }
 .hero-panel { background: #fff; }
 
 /* featured work: the caption sits on a dark strip over the picture */

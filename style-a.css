@@ -70,8 +70,13 @@ img { max-width: 100%; display: block; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(32px, 4vw, 64px); align-items: center; padding-top: clamp(48px, 7vh, 88px); padding-bottom: 24px; }
 .sys { display: flex; align-items: center; gap: 10px; margin: 0; font: 700 12.5px/1 var(--text); letter-spacing: .24em; text-transform: uppercase; color: var(--c); }
 .blink { width: 10px; height: 22px; background: var(--c); transform: skewX(-18deg); }
-.hero h1 { font-size: clamp(60px, 7.4vw, 120px); line-height: .86; margin-top: 20px; }
+.hero h1 { font-size: clamp(54px, 6.4vw, 104px); line-height: .88; margin-top: 20px; }
 .hl { color: var(--c); }
+.hero-id { display: flex; align-items: center; gap: 18px; }
+.hero-id img { flex: none; display: block; width: clamp(84px, 8vw, 116px); height: auto; background: #fff; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.hero-id b { display: block; margin-bottom: 8px; font: italic 900 34px/1 var(--font); text-transform: uppercase; color: var(--ink); }
+.hero-id .sys { align-items: flex-start; line-height: 1.4; letter-spacing: .1em; }
+.hero-id .blink { flex: none; height: 16px; margin-top: 1px; }
 .lead { max-width: 56ch; margin: 22px 0 0; font-size: 18px; color: var(--body); }
 .readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 30px; border-top: 1px solid var(--line); }
 .readouts div { position: relative; padding: 16px 18px 0 0; }

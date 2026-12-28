@@ -70,8 +70,13 @@ img { max-width: 100%; display: block; }
 .blink { width: 8px; height: 8px; background: var(--c); }
 @media (prefers-reduced-motion: no-preference) { .blink { animation: blink 1.2s steps(2) infinite; } }
 @keyframes blink { 50% { opacity: 0; } }
-.hero h1 { font-size: clamp(46px, 6vw, 92px); line-height: .94; margin-top: 22px; }
+.hero h1 { font-size: clamp(46px, 5.2vw, 84px); line-height: .94; margin-top: 22px; }
 .hl { color: var(--c); }
+.hero-id { display: flex; align-items: center; gap: 18px; }
+.hero-id img { flex: none; display: block; width: clamp(84px, 8vw, 116px); height: auto; border: 1px solid var(--c); background: #fff; }
+.hero-id b { display: block; margin-bottom: 9px; font: 700 28px/1 var(--font); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+.hero-id .sys { align-items: flex-start; line-height: 1.4; letter-spacing: .12em; }
+.hero-id .blink { flex: none; margin-top: 5px; }
 .lead { max-width: 56ch; margin: 22px 0 0; font-size: 17px; color: var(--body); }
 .readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
 .readouts div { position: relative; border: 1px solid var(--line); padding: 13px 15px; }

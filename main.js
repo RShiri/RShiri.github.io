@@ -800,7 +800,7 @@
   /* design switch: C (styles.css), A (style-a.css), D (style-a.css + style-d.css) */
   var styleBtn = $("#styleSwitch");
   if (styleBtn) styleBtn.addEventListener("click", function () {
-    var next = { c: "a", a: "d", d: "c" }[document.documentElement.getAttribute("data-style")] || "c";
+    var next = { c: "a", a: "d", d: "c" }[document.documentElement.getAttribute("data-style")] || "d";
     $("#styleA").disabled = next === "c"; $("#styleC").disabled = next !== "c"; $("#styleD").disabled = next !== "d";
     document.documentElement.setAttribute("data-style", next);
     try { localStorage.setItem("site-style", next); } catch (e) {}

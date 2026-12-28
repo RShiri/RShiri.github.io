@@ -38,7 +38,8 @@
      Sites that load this file from elsewhere keep C and A until they add their own light colours. */
   var STYLES = (root.getAttribute("data-rs-styles") || "c a").split(" ");
   var NAMES = { c: "HUD", a: "Matchday", d: "Daylight" };
-  root.setAttribute("data-site-style", pref("site-style", "style", STYLES, "c"));
+  /* D is the default (Ram, 2026-12-29) wherever a page has it; a reader's own choice is kept */
+  root.setAttribute("data-site-style", pref("site-style", "style", STYLES, STYLES.indexOf("d") >= 0 ? "d" : "c"));
   /* Hebrew is parked for now (Ram, 2026-12-09): the switch is hidden and every page opens in
      English. The translations stay; ?lang=he still shows them for a check. Set true to bring it back. */
   var LANG_UI = false;
